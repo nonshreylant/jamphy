@@ -11,20 +11,35 @@ function factorial(n) {
   return res;
 }
 
+function cleanTrigZero(val) {
+  return Math.abs(val) < 1e-12 ? 0 : val;
+}
+
 function tokenize(expr) {
   const tokens = [];
+  // Normalize all display symbols to ASCII BEFORE tokenizing so 1.6E−19 works!
+  const s = expr
+    .replace(/\s+/g, "")
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/−/g, "-");
+
   let i = 0;
-  const s = expr.replace(/\s+/g, "");
   while (i < s.length) {
     const ch = s[i];
-    // Number (including scientific notation like 1.6e-19 or 3E8)
+    // Number (including scientific notation like 1.6E-19 or 3e8)
     if (/[0-9.]/.test(ch)) {
       let numStr = "";
       while (i < s.length && /[0-9.]/.test(s[i])) numStr += s[i++];
-      if (i < s.length && (s[i] === "e" || s[i] === "E")) {
+      if (i < s.length && (s[i] === "E" || s[i] === "e")) {
         const next = s[i + 1];
-        if (next && (/[0-9]/.test(next) || ((next === "+" || next === "-") && /[0-9]/.test(s[i + 2] || "")))) {
-          numStr += s[i++];
+        if (
+          next &&
+          (/[0-9]/.test(next) ||
+            ((next === "+" || next === "-") && /[0-9]/.test(s[i + 2] || "")))
+        ) {
+          numStr += "e";
+          i++;
           if (s[i] === "+" || s[i] === "-") numStr += s[i++];
           while (i < s.length && /[0-9]/.test(s[i])) numStr += s[i++];
         }
@@ -42,9 +57,8 @@ function tokenize(expr) {
       continue;
     }
     // Operators & punctuation
-    if ("+-*/^()!×÷−".includes(ch)) {
-      const normalized = ch === "×" ? "*" : ch === "÷" ? "/" : ch === "−" ? "-" : ch;
-      tokens.push({ type: "op", value: normalized });
+    if ("+-*/^()!".includes(ch)) {
+      tokens.push({ type: "op", value: ch });
       i++;
       continue;
     }
@@ -55,10 +69,17 @@ function tokenize(expr) {
 
 function insertImplicitMul(tokens) {
   const out = [];
+  const CONSTS = new Set(["π", "pi", "e", "Ans"]);
   const isValEnd = (t) =>
-    t && (t.type === "num" || (t.type === "op" && (t.value === ")" || t.value === "!")) || (t.type === "id" && ["π", "pi", "e", "Ans"].includes(t.value)));
+    t &&
+    (t.type === "num" ||
+      (t.type === "op" && (t.value === ")" || t.value === "!")) ||
+      (t.type === "id" && CONSTS.has(t.value)));
   const isValStart = (t) =>
-    t && (t.type === "num" || (t.type === "op" && t.value === "(") || t.type === "id");
+    t &&
+    (t.type === "num" ||
+      (t.type === "op" && t.value === "(") ||
+      t.type === "id");
 
   for (let i = 0; i < tokens.length; i++) {
     if (i > 0 && isValEnd(tokens[i - 1]) && isValStart(tokens[i])) {
@@ -69,7 +90,7 @@ function insertImplicitMul(tokens) {
   return out;
 }
 
-function evaluateExpression(expr, { isDeg, ans }) {
+export function evaluateExpression(expr, { isDeg, ans }) {
   const rawTokens = tokenize(expr);
   if (rawTokens.length === 0) return 0;
   const tokens = insertImplicitMul(rawTokens);
@@ -82,12 +103,16 @@ function evaluateExpression(expr, { isDeg, ans }) {
   const fromRad = (x) => (isDeg ? (x * 180) / Math.PI : x);
 
   const FUNCTIONS = {
-    sin: (x) => Math.sin(toRad(x)),
-    cos: (x) => Math.cos(toRad(x)),
-    tan: (x) => Math.tan(toRad(x)),
-    asin: (x) => fromRad(Math.asin(x)),
-    acos: (x) => fromRad(Math.acos(x)),
-    atan: (x) => fromRad(Math.atan(x)),
+    sin: (x) => cleanTrigZero(Math.sin(toRad(x))),
+    cos: (x) => cleanTrigZero(Math.cos(toRad(x))),
+    tan: (x) => {
+      const r = toRad(x);
+      if (Math.abs(Math.cos(r)) < 1e-12) return NaN;
+      return cleanTrigZero(Math.tan(r));
+    },
+    asin: (x) => cleanTrigZero(fromRad(Math.asin(x))),
+    acos: (x) => cleanTrigZero(fromRad(Math.acos(x))),
+    atan: (x) => cleanTrigZero(fromRad(Math.atan(x))),
     sinh: (x) => Math.sinh(x),
     cosh: (x) => Math.cosh(x),
     tanh: (x) => Math.tanh(x),
@@ -172,7 +197,6 @@ function evaluateExpression(expr, { isDeg, ans }) {
         if (peek()?.type === "op" && peek().value === ")") consume();
         return fn(arg);
       }
-      // Allow shorthand like sin 30
       return fn(parseUnary());
     }
 
@@ -191,19 +215,30 @@ function evaluateExpression(expr, { isDeg, ans }) {
   return result;
 }
 
-function formatResult(num) {
-  if (!Number.isFinite(num)) return Number.isNaN(num) ? "Error" : num > 0 ? "∞" : "-∞";
-  if (Object.is(num, -0)) return "0";
+export function formatResult(num) {
+  if (!Number.isFinite(num)) return "Error";
+  if (Object.is(num, -0) || Math.abs(num) === 0) return "0";
   const abs = Math.abs(num);
-  if (abs !== 0 && (abs >= 1e10 || abs < 1e-6)) {
-    return num.toExponential(6).replace(/\.?0+e/, "e");
+  if (abs >= 1e10 || abs < 1e-6) {
+    return num.toExponential(6).replace(/\.?0+e/, "E");
   }
   return Number(num.toPrecision(10)).toString();
 }
 
+const TOKEN_ENDINGS = [
+  "asinh(", "acosh(", "atanh(",
+  "sinh(", "cosh(", "tanh(",
+  "asin(", "acos(", "atan(",
+  "sqrt(", "cbrt(",
+  "sin(", "cos(", "tan(",
+  "log(", "exp(", "abs(", "10^(",
+  "ln(", "Ans",
+];
+
 export default function JamCalculator({ isOpen, onClose }) {
+  // Single source of truth for input/display
   const [expression, setExpression] = useState("");
-  const [display, setDisplay] = useState("0");
+  const [isError, setIsError] = useState(false);
   const [lastExpr, setLastExpr] = useState("");
   const [ans, setAns] = useState(0);
   const [memory, setMemory] = useState(0);
@@ -212,13 +247,21 @@ export default function JamCalculator({ isOpen, onClose }) {
   const [justEvaluated, setJustEvaluated] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Desktop draggable state
+  // Desktop draggable state (clamped to viewport)
+  const containerRef = useRef(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const dragRef = useRef({ dragging: false, startX: 0, startY: 0, origX: 0, origY: 0 });
 
-  const handlePointerDown = (e) => {
-    if (window.innerWidth < 640) return; // Don't drag on mobile
-    if (e.target?.closest?.("button")) return; // Let DEG/RAD/Close buttons receive clicks normally
+  // Reset drag position cleanly whenever reopened so it never starts off-screen
+  useEffect(() => {
+    if (isOpen) {
+      setPos({ x: 0, y: 0 });
+      dragRef.current.dragging = false;
+    }
+  }, [isOpen]);
+
+  const handleGripPointerDown = (e) => {
+    if (window.innerWidth < 640) return;
     dragRef.current = {
       dragging: true,
       startX: e.clientX,
@@ -229,64 +272,82 @@ export default function JamCalculator({ isOpen, onClose }) {
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
 
-  const handlePointerMove = (e) => {
+  const handleGripPointerMove = (e) => {
     if (!dragRef.current.dragging) return;
+    const rawX = dragRef.current.origX + (e.clientX - dragRef.current.startX);
+    const rawY = dragRef.current.origY + (e.clientY - dragRef.current.startY);
+    const rect = containerRef.current?.getBoundingClientRect();
+    const w = rect?.width || 360;
+    const h = rect?.height || 520;
+    // Anchored at bottom-6 right-6 (24px inset): clamp within visible window
+    const minX = -(window.innerWidth - w - 36);
+    const maxX = 12;
+    const minY = -(window.innerHeight - h - 36);
+    const maxY = 12;
     setPos({
-      x: dragRef.current.origX + (e.clientX - dragRef.current.startX),
-      y: dragRef.current.origY + (e.clientY - dragRef.current.startY),
+      x: Math.min(maxX, Math.max(minX, rawX)),
+      y: Math.min(maxY, Math.max(minY, rawY)),
     });
   };
 
-  const handlePointerUp = () => {
+  const handleGripPointerUp = (e) => {
     dragRef.current.dragging = false;
+    if (e?.currentTarget?.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
   };
+
+  const display = isError ? "Error" : expression || "0";
 
   const append = useCallback(
     (token, isOperator = false) => {
-      setExpression((prev) => {
-        if (justEvaluated) {
-          setJustEvaluated(false);
-          if (isOperator) {
-            return (display === "Error" ? "0" : display) + token;
-          }
-          return token;
+      if (isError) {
+        setIsError(false);
+        setJustEvaluated(false);
+        setExpression(isOperator ? `0${token}` : token);
+        return;
+      }
+      if (justEvaluated) {
+        setJustEvaluated(false);
+        if (isOperator) {
+          setExpression((expression || "0") + token);
+        } else {
+          setExpression(token);
         }
-        return prev + token;
-      });
-      setDisplay((prev) => {
-        if (justEvaluated) {
-          return isOperator ? (prev === "Error" ? "0" : prev) + token : token;
-        }
-        return expression === "" ? token : expression + token;
-      });
+        return;
+      }
+      setExpression((prev) => prev + token);
     },
-    [justEvaluated, display, expression]
+    [isError, justEvaluated, expression]
   );
 
   const handleClear = useCallback(() => {
     setExpression("");
-    setDisplay("0");
+    setIsError(false);
     setLastExpr("");
     setJustEvaluated(false);
   }, []);
 
   const handleBackspace = useCallback(() => {
-    if (justEvaluated) {
+    if (isError || justEvaluated) {
       handleClear();
       return;
     }
     setExpression((prev) => {
-      const next = prev.slice(0, -1);
-      setDisplay(next || "0");
-      return next;
+      if (!prev) return "";
+      for (const ending of TOKEN_ENDINGS) {
+        if (prev.endsWith(ending)) {
+          return prev.slice(0, -ending.length);
+        }
+      }
+      return prev.slice(0, -1);
     });
-  }, [justEvaluated, handleClear]);
+  }, [isError, justEvaluated, handleClear]);
 
   const handleEvaluate = useCallback(() => {
-    const target = expression || display;
-    if (!target || target === "Error") return;
+    if (isError) return;
+    const target = expression || "0";
     try {
-      // Auto-close unmatched open parentheses
       const opens = (target.match(/\(/g) || []).length;
       const closes = (target.match(/\)/g) || []).length;
       const balanced = opens > closes ? target + ")".repeat(opens - closes) : target;
@@ -294,68 +355,133 @@ export default function JamCalculator({ isOpen, onClose }) {
       const val = evaluateExpression(balanced, { isDeg, ans });
       const formatted = formatResult(val);
       setLastExpr(`${balanced} =`);
-      setDisplay(formatted);
-      setExpression(formatted === "Error" ? "" : formatted);
-      if (Number.isFinite(val)) setAns(val);
+      if (formatted === "Error") {
+        setIsError(true);
+        setExpression("");
+      } else {
+        setIsError(false);
+        setExpression(formatted);
+        setAns(val);
+      }
       setJustEvaluated(true);
     } catch {
       setLastExpr(target);
-      setDisplay("Error");
+      setIsError(true);
       setExpression("");
       setJustEvaluated(true);
     }
-  }, [expression, display, isDeg, ans]);
+  }, [isError, expression, isDeg, ans]);
 
-  const applyInstantFn = (fnName) => {
-    // If just evaluated or expression is a plain number, wrap it; otherwise insert fn(
-    const current = expression || (display !== "0" && display !== "Error" ? display : "");
-    if (justEvaluated && current && current !== "Error") {
+  const applyFn = (fnName) => {
+    if (justEvaluated && !isError && expression) {
       try {
-        const expr = `${fnName}(${current})`;
+        const expr = `${fnName}(${expression})`;
         const val = evaluateExpression(expr, { isDeg, ans });
         const formatted = formatResult(val);
         setLastExpr(`${expr} =`);
-        setDisplay(formatted);
-        setExpression(formatted === "Error" ? "" : formatted);
-        if (Number.isFinite(val)) setAns(val);
+        if (formatted === "Error") {
+          setIsError(true);
+          setExpression("");
+        } else {
+          setExpression(formatted);
+          setAns(val);
+        }
         setJustEvaluated(true);
         return;
       } catch {
-        // Fallback to inserting
+        // Fallback to inserting function call
       }
     }
     append(`${fnName}(`, false);
   };
 
   const applyUnaryOp = (op) => {
-    const current = expression || display;
-    if (!current || current === "Error") return;
+    if (isError) return;
+    const current = expression || "0";
+
+    // When mid-expression, postfix ops append cleanly instead of squaring the whole expression
+    if (!justEvaluated && expression) {
+      if (op === "sq") {
+        setExpression((prev) => `${prev}^2`);
+        return;
+      }
+      if (op === "cube") {
+        setExpression((prev) => `${prev}^3`);
+        return;
+      }
+      if (op === "fact") {
+        setExpression((prev) => `${prev}!`);
+        return;
+      }
+      if (op === "inv") {
+        setExpression((prev) => `${prev}^(-1)`);
+        return;
+      }
+    }
+
+    // Immediate evaluation when justEvaluated or for neg / 10^x / e^x
     try {
       let expr = "";
       if (op === "sq") expr = `(${current})^2`;
       else if (op === "cube") expr = `(${current})^3`;
       else if (op === "inv") expr = `1/(${current})`;
-      else if (op === "neg") expr = `-(${current})`;
-      else if (op === "fact") expr = `(${current})!`;
+      else if (op === "neg") {
+        if (!justEvaluated && expression) {
+          // Toggle sign of plain number or wrap expression
+          if (/^-?\d*\.?\d*(E[+-]?\d+)?$/.test(expression)) {
+            setExpression(expression.startsWith("-") ? expression.slice(1) : `-${expression}`);
+            return;
+          }
+          setExpression(`-(${expression})`);
+          return;
+        }
+        expr = `-(${current})`;
+      } else if (op === "fact") expr = `(${current})!`;
       else if (op === "tenx") expr = `10^(${current})`;
       else if (op === "expx") expr = `exp(${current})`;
+
       const val = evaluateExpression(expr, { isDeg, ans });
       const formatted = formatResult(val);
       setLastExpr(`${expr} =`);
-      setDisplay(formatted);
-      setExpression(formatted === "Error" ? "" : formatted);
-      if (Number.isFinite(val)) setAns(val);
+      if (formatted === "Error") {
+        setIsError(true);
+        setExpression("");
+      } else {
+        setExpression(formatted);
+        setAns(val);
+      }
       setJustEvaluated(true);
     } catch {
-      setDisplay("Error");
+      setIsError(true);
       setExpression("");
       setJustEvaluated(true);
     }
   };
 
+  const handleExpButton = () => {
+    if (isError) {
+      setIsError(false);
+      setJustEvaluated(false);
+      setExpression("1E");
+      return;
+    }
+    if (justEvaluated) {
+      setJustEvaluated(false);
+      setExpression(`${expression || "1"}E`);
+      return;
+    }
+    // If empty or after an operator, start with 1E; otherwise append E to current number
+    if (!expression || /[+\-×÷^(−]$/.test(expression)) {
+      setExpression((prev) => `${prev}1E`);
+    } else {
+      setExpression((prev) => `${prev}E`);
+    }
+  };
+
   const getCurrentNumeric = () => {
+    if (isError) return 0;
     try {
-      const val = evaluateExpression(expression || display, { isDeg, ans });
+      const val = evaluateExpression(expression || "0", { isDeg, ans });
       return Number.isFinite(val) ? val : 0;
     } catch {
       return 0;
@@ -363,7 +489,7 @@ export default function JamCalculator({ isOpen, onClose }) {
   };
 
   const handleCopy = () => {
-    if (!display || display === "Error") return;
+    if (isError) return;
     navigator.clipboard?.writeText(display);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
@@ -381,7 +507,7 @@ export default function JamCalculator({ isOpen, onClose }) {
         append(e.key, false);
       } else if (["+", "-", "*", "/", "^"].includes(e.key)) {
         e.preventDefault();
-        const sym = e.key === "*" ? "×" : e.key === "/" ? "÷" : e.key;
+        const sym = e.key === "*" ? "×" : e.key === "/" ? "÷" : e.key === "-" ? "−" : e.key;
         append(sym, true);
       } else if (e.key === "(" || e.key === ")") {
         e.preventDefault();
@@ -412,36 +538,36 @@ export default function JamCalculator({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-6 sm:right-6 z-[140] sm:w-[360px] bg-zinc-950/95 backdrop-blur-2xl border border-white/15 rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.75)] text-white overflow-hidden"
+      ref={containerRef}
+      className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-6 sm:right-6 z-[200] sm:w-[360px] bg-zinc-950/95 backdrop-blur-2xl border border-white/15 rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.8)] text-white overflow-hidden"
       style={{
         transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
       }}
     >
-      {/* Draggable Header */}
-      <div
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03] sm:cursor-grab sm:active:cursor-grabbing select-none"
-      >
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-300">
+      {/* Header: ONLY the left grip area drags; right controls are 100% isolated from drag handlers */}
+      <div className="flex items-center justify-between px-3 py-2 border-b border-white/10 bg-white/[0.03] select-none gap-2">
+        <div
+          onPointerDown={handleGripPointerDown}
+          onPointerMove={handleGripPointerMove}
+          onPointerUp={handleGripPointerUp}
+          onPointerCancel={handleGripPointerUp}
+          className="flex-1 flex items-center gap-2 py-1 pl-1 sm:cursor-grab sm:active:cursor-grabbing touch-none min-w-0"
+          title="Drag to move"
+        >
+          <span className="text-zinc-600 text-xs hidden sm:inline">⋮⋮</span>
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-300 truncate">
             JAM Scientific
           </span>
           {memory !== 0 && (
-            <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[9px] font-bold">
+            <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[9px] font-bold shrink-0">
               M
             </span>
           )}
         </div>
 
-        <div
-          className="flex items-center gap-1.5"
-          onPointerDown={(e) => e.stopPropagation()}
-        >
+        <div className="flex items-center gap-1.5 shrink-0">
           {/* DEG / RAD toggle */}
-          <div className="flex items-center rounded-md bg-white/[0.05] border border-white/10 p-0.5 text-[10px]">
+          <div className="flex items-center rounded-md bg-white/[0.06] border border-white/10 p-0.5 text-[10px]">
             <button
               type="button"
               onClick={() => setIsDeg(true)}
@@ -466,7 +592,7 @@ export default function JamCalculator({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close calculator"
-            className="w-7 h-7 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition cursor-pointer"
+            className="w-7 h-7 rounded-lg hover:bg-white/15 active:scale-95 text-zinc-300 hover:text-white flex items-center justify-center transition cursor-pointer"
           >
             ✕
           </button>
@@ -477,7 +603,7 @@ export default function JamCalculator({ isOpen, onClose }) {
       <div className="px-4 py-3 bg-black/50 border-b border-white/10">
         <div className="flex items-center justify-between gap-2 min-h-[18px]">
           <div className="text-[11px] text-zinc-500 font-mono truncate flex-1">
-            {lastExpr || "\u00A0"}
+            {lastExpr || (isDeg ? "Degrees" : "Radians")}
           </div>
           <button
             type="button"
@@ -494,7 +620,7 @@ export default function JamCalculator({ isOpen, onClose }) {
 
       {/* Keypad */}
       <div className="p-3 space-y-1.5">
-        {/* Memory + INV Row */}
+        {/* Memory + 2nd Row */}
         <div className="grid grid-cols-5 gap-1.5">
           <button
             type="button"
@@ -535,35 +661,43 @@ export default function JamCalculator({ isOpen, onClose }) {
 
         {/* Scientific Functions Rows */}
         <div className="grid grid-cols-5 gap-1.5">
-          <button type="button" onClick={() => applyInstantFn(isInv ? "asin" : "sin")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn(isInv ? "asin" : "sin")} className={sciBtn}>
             {isInv ? "sin⁻¹" : "sin"}
           </button>
-          <button type="button" onClick={() => applyInstantFn(isInv ? "acos" : "cos")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn(isInv ? "acos" : "cos")} className={sciBtn}>
             {isInv ? "cos⁻¹" : "cos"}
           </button>
-          <button type="button" onClick={() => applyInstantFn(isInv ? "atan" : "tan")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn(isInv ? "atan" : "tan")} className={sciBtn}>
             {isInv ? "tan⁻¹" : "tan"}
           </button>
-          <button type="button" onClick={() => applyInstantFn("ln")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn("ln")} className={sciBtn}>
             ln
           </button>
-          <button type="button" onClick={() => applyInstantFn("log")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn("log")} className={sciBtn}>
             log₁₀
           </button>
 
-          <button type="button" onClick={() => applyInstantFn(isInv ? "asinh" : "sinh")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn(isInv ? "asinh" : "sinh")} className={sciBtn}>
             {isInv ? "sinh⁻¹" : "sinh"}
           </button>
-          <button type="button" onClick={() => applyInstantFn(isInv ? "acosh" : "cosh")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn(isInv ? "acosh" : "cosh")} className={sciBtn}>
             {isInv ? "cosh⁻¹" : "cosh"}
           </button>
-          <button type="button" onClick={() => applyInstantFn(isInv ? "atanh" : "tanh")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn(isInv ? "atanh" : "tanh")} className={sciBtn}>
             {isInv ? "tanh⁻¹" : "tanh"}
           </button>
-          <button type="button" onClick={() => (justEvaluated ? applyUnaryOp("expx") : append("exp(", false))} className={sciBtn}>
+          <button
+            type="button"
+            onClick={() => (justEvaluated ? applyUnaryOp("expx") : append("exp(", false))}
+            className={sciBtn}
+          >
             eˣ
           </button>
-          <button type="button" onClick={() => (justEvaluated ? applyUnaryOp("tenx") : append("10^(", false))} className={sciBtn}>
+          <button
+            type="button"
+            onClick={() => (justEvaluated ? applyUnaryOp("tenx") : append("10^(", false))}
+            className={sciBtn}
+          >
             10ˣ
           </button>
 
@@ -576,20 +710,20 @@ export default function JamCalculator({ isOpen, onClose }) {
           <button type="button" onClick={() => append("^", true)} className={sciBtn}>
             xʸ
           </button>
-          <button type="button" onClick={() => applyInstantFn("sqrt")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn("sqrt")} className={sciBtn}>
             √x
           </button>
-          <button type="button" onClick={() => applyInstantFn("cbrt")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn("cbrt")} className={sciBtn}>
             ∛x
           </button>
 
           <button type="button" onClick={() => applyUnaryOp("inv")} className={sciBtn}>
             1/x
           </button>
-          <button type="button" onClick={() => (justEvaluated ? applyUnaryOp("fact") : append("!", true))} className={sciBtn}>
+          <button type="button" onClick={() => applyUnaryOp("fact")} className={sciBtn}>
             n!
           </button>
-          <button type="button" onClick={() => applyInstantFn("abs")} className={sciBtn}>
+          <button type="button" onClick={() => applyFn("abs")} className={sciBtn}>
             |x|
           </button>
           <button type="button" onClick={() => append("(", false)} className={sciBtn}>
@@ -630,8 +764,13 @@ export default function JamCalculator({ isOpen, onClose }) {
 
           <button type="button" onClick={() => append("0")} className={numBtn}>0</button>
           <button type="button" onClick={() => append(".")} className={numBtn}>.</button>
-          <button type="button" onClick={() => append("e", false)} className={`${sciBtn} !h-10`} title="Euler's number or scientific exponent (e.g. 1.6e-19)">
-            EXP / e
+          <button
+            type="button"
+            onClick={handleExpButton}
+            className={`${sciBtn} !h-10`}
+            title="Scientific notation ×10^ (e.g. 1.6E−19)"
+          >
+            EXP
           </button>
           <button type="button" onClick={() => append("π", false)} className={`${sciBtn} !h-10`}>
             π
@@ -645,12 +784,15 @@ export default function JamCalculator({ isOpen, onClose }) {
           </button>
         </div>
 
-        {/* Quick bottom row: ± and Ans */}
-        <div className="grid grid-cols-2 gap-1.5 pt-0.5">
-          <button type="button" onClick={() => applyUnaryOp("neg")} className={`${sciBtn} !h-8 text-[11px]`}>
-            ± Negate
+        {/* Bottom Utility Row: e, ±, Ans */}
+        <div className="grid grid-cols-3 gap-1.5 pt-0.5">
+          <button type="button" onClick={() => append("e", false)} className={`${sciBtn} !h-8 text-[11px] italic font-serif`}>
+            e
           </button>
-          <button type="button" onClick={() => append("Ans", false)} className={`${sciBtn} !h-8 text-[11px] font-mono`}>
+          <button type="button" onClick={() => applyUnaryOp("neg")} className={`${sciBtn} !h-8 text-[11px]`}>
+            ±
+          </button>
+          <button type="button" onClick={() => append("Ans", false)} className={`${sciBtn} !h-8 text-[11px] font-mono truncate px-1`}>
             Ans ({formatResult(ans)})
           </button>
         </div>
