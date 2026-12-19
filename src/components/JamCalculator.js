@@ -218,6 +218,7 @@ export default function JamCalculator({ isOpen, onClose }) {
 
   const handlePointerDown = (e) => {
     if (window.innerWidth < 640) return; // Don't drag on mobile
+    if (e.target?.closest?.("button")) return; // Let DEG/RAD/Close buttons receive clicks normally
     dragRef.current = {
       dragging: true,
       startX: e.clientX,
@@ -421,6 +422,7 @@ export default function JamCalculator({ isOpen, onClose }) {
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
         className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03] sm:cursor-grab sm:active:cursor-grabbing select-none"
       >
         <div className="flex items-center gap-2">
@@ -434,7 +436,10 @@ export default function JamCalculator({ isOpen, onClose }) {
           )}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div
+          className="flex items-center gap-1.5"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
           {/* DEG / RAD toggle */}
           <div className="flex items-center rounded-md bg-white/[0.05] border border-white/10 p-0.5 text-[10px]">
             <button
