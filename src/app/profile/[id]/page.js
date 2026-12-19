@@ -82,7 +82,8 @@ export default function PublicProfilePage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
+      <div className="min-h-screen bg-transparent text-white flex items-center justify-center relative z-0">
+        <div className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.68)), url('/bgpicdarker.png')" }} />
         <div className="w-8 h-8 border border-white/20 border-t-white rounded-full animate-spin"></div>
       </div>
     );
@@ -90,9 +91,10 @@ export default function PublicProfilePage() {
 
   if (!profileData?.user) {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center">
-        <h1 className="text-3xl font-bold mb-4">User not found</h1>
-        <Link href="/" className="px-6 py-3 bg-cyan-600 text-white rounded-xl font-bold">Go Home</Link>
+      <div className="min-h-screen bg-transparent text-white flex flex-col items-center justify-center relative z-0 p-6">
+        <div className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.68)), url('/bgpicdarker.png')" }} />
+        <h1 className="text-2xl font-light tracking-wide mb-4">User not found</h1>
+        <Link href="/" onClick={(e) => { e.preventDefault(); navigateWithTransition("/"); }} className="px-6 py-2.5 bg-white text-black rounded-xl text-xs uppercase tracking-[0.15em] font-medium hover:bg-zinc-200 transition">Back to Jamphy</Link>
       </div>
     );
   }
@@ -109,22 +111,32 @@ export default function PublicProfilePage() {
   const hasStreak = stats.currentStreak !== undefined;
 
   return (
-    <div className="min-h-screen bg-black text-white pb-24">
+    <div className="min-h-screen bg-transparent text-white pb-24 font-sans relative z-0 overflow-x-hidden">
+      <div className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.68)), url('/bgpicdarker.png')" }} />
       {/* Navbar */}
-      <nav className="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-between">
-          <Link 
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateWithTransition("/");
-            }}
-            className="shrink-0"
-          >
-            <Image src="/jamphy2sized.png" alt="Logo" width={148} height={40} className="h-auto w-32 object-contain shrink-0" priority />
-          </Link>
-          <InlineLofiPlayer />
+      <nav className="border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <Link
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateWithTransition("/");
+              }}
+              className="shrink-0"
+              aria-label="Jamphy Home"
+            >
+              <Image src="/jamphy2sized.png" alt="Jamphy" width={148} height={40} className="h-auto w-24 sm:w-32 object-contain shrink-0" priority />
+            </Link>
+            <span className="h-4 w-px bg-white/15 hidden sm:block" />
+            <span className="font-light tracking-[0.2em] text-xs uppercase text-zinc-400 hidden sm:block">
+              Profile
+            </span>
+          </div>
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <InlineLofiPlayer />
             <UserMenu session={session} />
+          </div>
         </div>
       </nav>
 

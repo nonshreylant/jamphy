@@ -1,16 +1,21 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { useSession } from "next-auth/react";
+import { useSession, signIn } from "next-auth/react";
 import Link from "next/link";
+import Image from "next/image";
 import TestInterface from "@/components/test/TestInterface";
 import TestResult from "@/components/test/TestResult";
+import UserMenu from "@/components/UserMenu";
+import InlineLofiPlayer from "@/components/InlineLofiPlayer";
+import { useTransitionContext } from "@/components/TransitionProvider";
 
 export default function VaultPage() {
   const { data: session, status } = useSession();
+  const { navigateWithTransition } = useTransitionContext();
   const [vaultItems, setVaultItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  
+
   const [testState, setTestState] = useState("overview"); // overview, active, result
   const [dueQuestions, setDueQuestions] = useState([]);
   const [answers, setAnswers] = useState(null);
@@ -21,7 +26,6 @@ export default function VaultPage() {
       fetch("/api/vault")
         .then((res) => res.json())
         .then((data) => {
-          console.log("Raw Vault API Response:", data);
           if (data.vaultItems) {
             setVaultItems(data.vaultItems);
           }
@@ -50,26 +54,19 @@ export default function VaultPage() {
   }, [vaultItems]);
 
   const handleStartReview = () => {
-    // We need to load the actual question data for due items
-    // Dynamic import to avoid loading massive data on initial render if not needed
     import("@/data/questions").then((module) => {
       const allQuestions = [...module.questions, ...dbQuestions];
-      console.log("Sample question id from data:", allQuestions[0]?.id);
-      
-      const loaded = dueItems.map(item => {
-        console.log("Checking vault item questionId:", item.questionId);
-        
-        // Match the string "year-id" format, e.g., "2024-1" or just "1"
-        const found = allQuestions.find(q => {
-          const qStrId = String(q.id);
-          const qYearId = `${q.year}-${q.id}`;
-          return String(item.questionId) === qStrId || String(item.questionId) === qYearId;
-        });
-        
-        if (!found) console.warn("Question not found for vault item:", item.questionId);
-        return found;
-      }).filter(Boolean); // remove undefined
-      
+
+      const loaded = dueItems
+        .map((item) => {
+          return allQuestions.find((q) => {
+            const qStrId = String(q.id);
+            const qYearId = `${q.year}-${q.id}`;
+            return String(item.questionId) === qStrId || String(item.questionId) === qYearId;
+          });
+        })
+        .filter(Boolean);
+
       setDueQuestions(loaded);
       setTestState("active");
     });
@@ -79,10 +76,9 @@ export default function VaultPage() {
     setAnswers(finalAnswers);
     setTestState("result");
   };
-  
+
   const handleClose = () => {
     setTestState("overview");
-    // Reload vault items
     setLoading(true);
     fetch("/api/vault")
       .then((res) => res.json())
@@ -92,24 +88,97 @@ export default function VaultPage() {
       });
   };
 
+  const backdrop = (
+    <div
+      className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.68)), url('/bgpicdarker.png')",
+      }}
+    />
+  );
+
+  const navbar = (
+    <nav className="border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+          <Link
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateWithTransition("/");
+            }}
+            className="shrink-0"
+            aria-label="Jamphy Home"
+          >
+            <Image
+              src="/jamphy2sized.png"
+              alt="Jamphy"
+              width={148}
+              height={40}
+              className="h-auto w-24 sm:w-32 object-contain shrink-0"
+              priority
+            />
+          </Link>
+          <span className="h-4 w-px bg-white/15 hidden sm:block" />
+          <span className="font-light tracking-[0.2em] text-xs uppercase text-zinc-400 hidden sm:block">
+            Mistakes Vault
+          </span>
+        </div>
+
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          <Link
+            href="/questions"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateWithTransition("/questions");
+            }}
+            className="text-xs font-light tracking-wider uppercase text-zinc-400 hover:text-white transition hidden md:inline-flex items-center gap-1.5"
+          >
+            <span>Questions</span>
+            <span className="text-zinc-600">→</span>
+          </Link>
+          <InlineLofiPlayer />
+          <UserMenu session={session} />
+        </div>
+      </div>
+    </nav>
+  );
+
   if (loading || status === "loading") {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="text-zinc-500 font-medium">Loading Vault...</div>
+      <div className="min-h-screen bg-transparent text-white flex items-center justify-center relative z-0">
+        {backdrop}
+        <div className="w-8 h-8 border border-white/20 border-t-white rounded-full animate-spin" />
       </div>
     );
   }
 
   if (status === "unauthenticated") {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center p-6 text-center">
-        <h1 className="text-3xl font-black text-white mb-4">Mistakes Vault</h1>
-        <p className="text-zinc-400 mb-8 max-w-md">
-          Log in to track your mistakes and review them using spaced repetition.
-        </p>
-        <Link href="/" className="px-6 py-3 bg-white text-black font-bold rounded-xl hover:bg-zinc-200 transition">
-          Go Home
-        </Link>
+      <div className="min-h-screen bg-transparent text-white flex flex-col font-sans relative z-0">
+        {backdrop}
+        {navbar}
+        <div className="flex-1 flex items-center justify-center p-6">
+          <div className="bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl p-10 text-center max-w-md w-full space-y-6">
+            <div className="space-y-2">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+                Spaced Repetition
+              </p>
+              <h1 className="text-2xl font-light tracking-wide text-white">Mistakes Vault</h1>
+              <p className="text-sm font-light text-zinc-400">
+                Sign in with Google to track your mistakes and review them using spaced repetition.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => signIn("google", { callbackUrl: "/vault" })}
+              className="w-full py-3 rounded-xl bg-white text-black font-medium text-xs uppercase tracking-[0.15em] hover:bg-zinc-200 transition cursor-pointer"
+            >
+              Sign in with Google
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
@@ -117,85 +186,95 @@ export default function VaultPage() {
   if (testState === "active") {
     return (
       <div className="bg-black min-h-screen">
-        <TestInterface 
+        <TestInterface
           questions={dueQuestions}
-          durationMins={dueQuestions.length * 3} 
+          durationMins={dueQuestions.length * 3}
           onSubmit={handleSubmit}
         />
       </div>
     );
   }
-  
+
   if (testState === "result") {
     return (
       <div className="bg-black min-h-screen">
-        <TestResult 
-          questions={dueQuestions}
-          answers={answers}
-          onClose={handleClose}
-        />
+        <TestResult questions={dueQuestions} answers={answers} onClose={handleClose} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black p-6 md:p-12">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center justify-between mb-12">
-          <div>
-            <h1 className="text-4xl font-black text-white mb-2">Mistakes Vault</h1>
-            <p className="text-zinc-400">Review your past mistakes and solidify your concepts.</p>
-          </div>
-          <Link href="/questions" className="text-sm font-bold text-zinc-500 hover:text-white transition">
-            &larr; Back to Questions
-          </Link>
-        </div>
+    <div className="min-h-screen bg-transparent text-white pb-24 font-sans relative z-0 overflow-x-hidden">
+      {backdrop}
+      {navbar}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-[32px]">
-            <div className="text-zinc-500 font-bold uppercase text-xs tracking-wider mb-2">Total Saved</div>
-            <div className="text-5xl font-black text-white">{totalItems}</div>
-            <p className="text-sm text-zinc-400 mt-4">Questions in your vault</p>
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 space-y-10">
+        <header className="border-b border-white/10 pb-8 space-y-2">
+          <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-500">
+            Spaced Repetition
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-light tracking-wide text-white">
+            Mistakes Vault
+          </h1>
+          <p className="text-sm font-light text-zinc-400">
+            Revisit missed IIT JAM problems at optimal intervals until they stick.
+          </p>
+        </header>
+
+        <section className="grid grid-cols-2 gap-6 sm:gap-8">
+          <div className="border-b border-white/10 pb-5">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 mb-2">
+              Total Saved
+            </div>
+            <div className="text-4xl font-light text-white tabular-nums">{totalItems}</div>
+            <p className="text-xs font-light text-zinc-500 mt-2">Questions in your vault</p>
           </div>
-          
-          <div className="bg-orange-500/10 border border-orange-500/30 p-8 rounded-[32px] relative overflow-hidden">
-            <div className="text-orange-500/70 font-bold uppercase text-xs tracking-wider mb-2">Due for Review</div>
-            <div className="text-5xl font-black text-orange-400">{dueItems.length}</div>
-            <p className="text-sm text-orange-500/70 mt-4">Ready to be practiced now</p>
-            
-            {dueItems.length > 0 && (
-              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/20 rounded-full blur-3xl -mr-10 -mt-10"></div>
-            )}
+
+          <div className="border-b border-white/10 pb-5">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-amber-400/80 mb-2">
+              Due for Review
+            </div>
+            <div className="text-4xl font-light text-amber-300 tabular-nums">{dueItems.length}</div>
+            <p className="text-xs font-light text-zinc-500 mt-2">Ready to practice now</p>
           </div>
-        </div>
+        </section>
 
         {dueItems.length > 0 ? (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-[32px] p-8 md:p-12 text-center">
-            <h2 className="text-2xl font-black text-white mb-4">Ready to Review?</h2>
-            <p className="text-zinc-400 mb-8 max-w-lg mx-auto">
-              You have {dueItems.length} questions due. We&apos;ll set up a quick practice session for you to review them.
-            </p>
+          <section className="bg-black/45 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8 sm:p-12 text-center space-y-6">
+            <div className="space-y-2">
+              <h2 className="text-2xl font-light tracking-wide text-white">Ready to Review?</h2>
+              <p className="text-sm font-light text-zinc-400 max-w-md mx-auto">
+                You have {dueItems.length} question{dueItems.length === 1 ? "" : "s"} due. Start a focused spaced-repetition session now.
+              </p>
+            </div>
             <button
+              type="button"
               onClick={handleStartReview}
-              className="px-10 py-5 bg-white text-black font-black text-lg rounded-2xl hover:bg-zinc-200 transition transform hover:scale-105"
+              className="px-8 py-3.5 bg-white text-black font-medium text-xs uppercase tracking-[0.16em] rounded-xl hover:bg-zinc-200 transition cursor-pointer"
             >
-              Start Review Session
+              Start Review Session →
             </button>
-          </div>
+          </section>
         ) : (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-[32px] p-12 text-center">
-            <div className="w-20 h-20 bg-green-500/10 text-green-400 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+          <section className="bg-black/45 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-10 sm:p-12 text-center space-y-3">
+            <div className="w-12 h-12 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto mb-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-2xl font-black text-white mb-4">All caught up!</h2>
-            <p className="text-zinc-400 max-w-md mx-auto">
-              You have no questions due for review right now. Check back later or keep practicing to add more.
+            <h2 className="text-xl font-light tracking-wide text-white">All caught up</h2>
+            <p className="text-sm font-light text-zinc-400 max-w-md mx-auto">
+              No questions are due for review right now. Keep practicing to build your vault.
             </p>
-          </div>
+          </section>
         )}
-      </div>
+      </main>
     </div>
   );
 }
