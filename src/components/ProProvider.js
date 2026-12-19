@@ -29,7 +29,7 @@ const PRO_FEATURES = [
   },
   {
     title: "JAM & Personal Analytics",
-    desc: "9-year exam trends, difficulty breakdowns & accuracy heatmaps.",
+    desc: "Multi-year exam trends, difficulty breakdowns & accuracy heatmaps.",
   },
   {
     title: "Year-wise PYQ Section",

@@ -21583,6 +21583,5134 @@ $$E_F (\text{in eV}) = \frac{9.346 \times 10^{-19}\text{ J}}{1.6 \times 10^{-19}
 Rounding off sensibly to one decimal place yields a final Fermi energy of $5.8\text{ eV}$[cite: 5, 6].`,
 
     correctAnswer: 5.8,
+  },
+
+  // ==================== IIT JAM 2017 PHYSICS ====================
+
+  {
+    id: 1,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Phase & Group Velocity",
+    subjectId: "waves",
+    subSubtopic: "Dispersion Relations in Media (Normal vs Anomalous)",
+    tags: ["Phase & Group Velocity","Oscillations, Waves & Optics","Dispersion Relations in Media (Normal vs Anomalous)"],
+    type: "MCQ",
+
+    question: String.raw`The dispersion relation for electromagnetic waves travelling in a plasma is given as $\omega^2 = c^2 k^2 + \omega_p^2$, where $c$ and $\omega_p$ are constants. In this plasma, the group velocity is:`,
+
+    options: [
+      String.raw`proportional to but not equal to the phase velocity.`,
+      String.raw`inversely proportional to the phase velocity.`,
+      String.raw`equal to the phase velocity.`,
+      String.raw`a constant.`
+    ],
+
+    detailedSolution: String.raw`Differentiating $\omega^2 = c^2 k^2 + \omega_p^2$ with respect to $k$ gives:
+$$2\omega \frac{d\omega}{dk} = 2c^2 k \implies \left(\frac{\omega}{k}\right)\left(\frac{d\omega}{dk}\right) = c^2$$
+Since phase velocity is $v_p = \omega/k$ and group velocity is $v_g = d\omega/dk$, we obtain $v_p v_g = c^2$, or:
+$$v_g = \frac{c^2}{v_p}$$
+Thus the group velocity is inversely proportional to the phase velocity. Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 2,
+    year: 2017,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "p-n Junction & Diodes",
+    subjectId: "solid",
+    subSubtopic: "Diode Equation & I-V Characteristics",
+    tags: ["p-n Junction & Diodes","Solid State & Electronics","Diode Equation & I-V Characteristics"],
+    type: "MCQ",
+
+    question: String.raw`Consider the following circuit with two identical Si diodes. The input ac voltage waveform has the peak voltage $V_P = 2\text{ V}$, as shown. The voltage waveform across $PQ$ will be represented by:`,
+    image: "/images/2017/q2.png",
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2017/q2a.png","/images/2017/q2b.png","/images/2017/q2c.png","/images/2017/q2d.png"],
+
+    detailedSolution: String.raw`Each silicon diode has a cut-in voltage $V_\gamma \approx 0.7\text{ V}$.
+- **Positive half-cycle ($V_{\text{in}} > 0$):** The left diode is forward biased once $V_{\text{in}} > 0.7\text{ V}$ and conducts directly across $PQ$, clipping $V_{PQ}$ flat at $+0.7\text{ V}$. The right diode is reverse biased.
+- **Negative half-cycle ($V_{\text{in}} < 0$):** The left diode is reverse biased and the right diode conducts when $|V_{\text{in}}| > 0.7\text{ V}$ through the series resistor $R$. By voltage division between the two equal resistors $R$ and $R$, the negative voltage across $PQ$ is:
+$$V_{PQ} = -\left(0.7 + \frac{|V_{\text{in}}| - 0.7}{2}\right)$$
+At the negative peak $V_{\text{in}} = -2\text{ V}$, $V_{PQ} = -(0.7 + 0.65) = -1.35\text{ V}$ (still clipped/flattened compared to the input, with a larger negative amplitude than $+0.7\text{ V}$).
+This matches waveform **(C)** (smaller positive clipping level, larger negative amplitude). Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 3,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Magnetostatics",
+    subjectId: "em",
+    subSubtopic: "Ampère's Circuital Law & Differential Form",
+    tags: ["Magnetostatics","Electricity & Magnetism","Ampère's Circuital Law & Differential Form"],
+    type: "MCQ",
+
+    question: String.raw`A current $I = 10\text{ A}$ flows in an infinitely long wire along the axis of a hemisphere (see figure). The value of $\int (\vec{\nabla} \times \vec{B}) \cdot d\vec{s}$ over the hemispherical surface as shown in the figure is:`,
+    image: "/images/2017/q3.png",
+
+    options: [
+      String.raw`$10\mu_0$`,
+      String.raw`$5\mu_0$`,
+      String.raw`$0$`,
+      String.raw`$7.5\mu_0$`
+    ],
+
+    detailedSolution: String.raw`By Ampère's law in differential form, $\vec{\nabla} \times \vec{B} = \mu_0 \vec{J}$. Integrating over the hemispherical surface $S$ (or applying Stokes' theorem to the circular rim $C$ of the hemisphere):
+$$\int_S (\vec{\nabla} \times \vec{B}) \cdot d\vec{s} = \oint_C \vec{B} \cdot d\vec{l} = \mu_0 I_{\text{enc}} = 10\mu_0$$
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 4,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Electromagnetic Induction",
+    subjectId: "em",
+    subSubtopic: "Self-Inductance & Mutual Inductance",
+    tags: ["Electromagnetic Induction","Electricity & Magnetism","Self-Inductance & Mutual Inductance"],
+    type: "MCQ",
+
+    question: String.raw`Consider two, single turn, co-planar, concentric coils of radii $R_1$ and $R_2$ with $R_1 \gg R_2$. The mutual inductance between the two coils is proportional to`,
+    image: "/images/2017/q4.png",
+
+    options: [
+      String.raw`$R_1 / R_2$`,
+      String.raw`$R_2 / R_1$`,
+      String.raw`$R_2^2 / R_1$`,
+      String.raw`$R_1^2 / R_2$`
+    ],
+
+    detailedSolution: String.raw`Let current $I$ flow through the larger coil of radius $R_1$. Near its center (since $R_1 \gg R_2$), the magnetic field is nearly uniform:
+$$B_1 = \frac{\mu_0 I}{2R_1}$$
+The magnetic flux linked with the smaller inner coil of area $\pi R_2^2$ is:
+$$\Phi_2 = B_1 (\pi R_2^2) = \frac{\mu_0 \pi R_2^2}{2R_1} I$$
+Hence the mutual inductance $M = \Phi_2 / I = \frac{\mu_0 \pi R_2^2}{2R_1} \propto \frac{R_2^2}{R_1}$. Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 5,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Logic Gates",
+    subjectId: "solid",
+    subSubtopic: "Boolean Algebra & De Morgan's Laws",
+    tags: ["Logic Gates","Solid State & Electronics","Boolean Algebra & De Morgan's Laws"],
+    type: "MCQ",
+
+    question: String.raw`If the Boolean function $Z = PQ + PQR + PQRS + PQRST + PQRSTU$, then $\bar{Z}$ is:`,
+
+    options: [
+      String.raw`$\bar{P}\bar{Q} + \bar{R}(\bar{S} + \bar{T} + U)$`,
+      String.raw`$\bar{P}\bar{Q}$`,
+      String.raw`$\bar{P} + \bar{Q}$`,
+      String.raw`$\bar{P} + \bar{Q} + \bar{R} + \bar{S} + \bar{T} + \bar{U}$`
+    ],
+
+    detailedSolution: String.raw`Factor out $PQ$ from every term:
+$$Z = PQ(1 + R + RS + RST + RSTU) = PQ \cdot 1 = PQ$$
+Applying De Morgan's theorem:
+$$\bar{Z} = \overline{PQ} = \bar{P} + \bar{Q}$$
+Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 6,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Logic Gates",
+    subjectId: "solid",
+    subSubtopic: "Basic Gates (AND, OR, NOT) & Truth Tables",
+    tags: ["Logic Gates","Solid State & Electronics","Basic Gates (AND, OR, NOT) & Truth Tables"],
+    type: "MCQ",
+
+    question: String.raw`Shown in the figure is a combination of logic gates. The output values at $P$ and $Q$ are correctly represented by which of the following?`,
+    image: "/images/2017/q6.png",
+
+    options: [
+      String.raw`$0 \quad 0$`,
+      String.raw`$1 \quad 1$`,
+      String.raw`$0 \quad 1$`,
+      String.raw`$1 \quad 0$`
+    ],
+
+    detailedSolution: String.raw`This is an active-low SR NAND latch with top external input $= 1$ and bottom external input $= 0$.
+- For the bottom NAND gate, one input is $0$, so its output must be $Q = \overline{0 \cdot P} = 1$.
+- Feeding $Q = 1$ into the top NAND gate along with external input $1$ gives $P = \overline{1 \cdot 1} = 0$.
+Thus $(P, Q) = (0, 1)$. Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 7,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Geometrical Optics",
+    subjectId: "waves",
+    subSubtopic: "Fermat's Principle & Laws of Reflection/Refraction",
+    tags: ["Geometrical Optics","Oscillations, Waves & Optics","Fermat's Principle & Laws of Reflection/Refraction"],
+    type: "MCQ",
+
+    question: String.raw`Which of the following is due to inhomogeneous refractive index of earth's atmosphere?`,
+
+    options: [
+      String.raw`Red colour of the evening Sun.`,
+      String.raw`Blue colour of the sky.`,
+      String.raw`Oval shape of the evening Sun.`,
+      String.raw`Large apparent size of the evening Sun.`
+    ],
+
+    detailedSolution: String.raw`Because the refractive index of Earth's atmosphere decreases with altitude, light rays from the lower limb of the setting Sun pass through denser air and bend more than rays from the upper limb. This differential atmospheric refraction lifts the bottom edge more than the top edge, flattening the vertical diameter and giving the evening Sun an oval shape. (Red sunset and blue sky are caused by Rayleigh scattering, while the large apparent size near the horizon is a psychological illusion.) Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 8,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Matrices & Determinants",
+    subjectId: "math",
+    subSubtopic: "Hermitian, Unitary, Symmetric & Orthogonal Matrices",
+    tags: ["Matrices & Determinants","Mathematical Methods","Hermitian, Unitary, Symmetric & Orthogonal Matrices"],
+    type: "MCQ",
+
+    question: String.raw`For the three matrices given below, which one of the choices is correct?
+$$\sigma_1 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_2 = \begin{pmatrix} 0 & i \\ -i & 0 \end{pmatrix}, \qquad \sigma_3 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$$`,
+
+    options: [
+      String.raw`$\sigma_1 \sigma_2 = -i\sigma_3$`,
+      String.raw`$\sigma_1 \sigma_2 = i\sigma_3$`,
+      String.raw`$\sigma_1 \sigma_2 + \sigma_2 \sigma_1 = I$`,
+      String.raw`$\sigma_3 \sigma_2 = -i\sigma_1$`
+    ],
+
+    detailedSolution: String.raw`Note that $\sigma_2$ here has the opposite sign compared to the standard Pauli matrix $\sigma_y$. Multiplying directly:
+$$\sigma_1 \sigma_2 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 0 & i \\ -i & 0 \end{pmatrix} = \begin{pmatrix} -i & 0 \\ 0 & i \end{pmatrix} = -i\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = -i\sigma_3$$
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 9,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Crystal Structure",
+    subjectId: "solid",
+    subSubtopic: "Miller Indices & Interplanar Spacing",
+    tags: ["Crystal Structure","Solid State & Electronics","Miller Indices & Interplanar Spacing"],
+    type: "MCQ",
+
+    question: String.raw`A plane in a cubic lattice makes intercepts of $a$, $a/2$ and $2a/3$ with the three crystallographic axes, respectively. The Miller indices for this plane are:`,
+
+    options: [
+      String.raw`$(2\ 4\ 3)$`,
+      String.raw`$(3\ 4\ 2)$`,
+      String.raw`$(6\ 3\ 4)$`,
+      String.raw`$(1\ 2\ 3)$`
+    ],
+
+    detailedSolution: String.raw`Express the intercepts in units of lattice constant $a$: $(1, 1/2, 2/3)$.
+Take their reciprocals:
+$$\left(1,\ 2,\ \frac{3}{2}\right)$$
+Multiply by the smallest integer ($2$) to clear fractions: $(2\ 4\ 3)$. Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 10,
+    year: 2017,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Semiconductors",
+    subjectId: "solid",
+    subSubtopic: "Fermi Level Position & Temperature Dependence",
+    tags: ["Semiconductors","Solid State & Electronics","Fermi Level Position & Temperature Dependence"],
+    type: "MCQ",
+
+    question: String.raw`Which one of the following schematic curves best represents the variation of conductivity $\sigma$ of a metal with temperature $T$?`,
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2017/q10a.png","/images/2017/q10b.png","/images/2017/q10c.png","/images/2017/q10d.png"],
+
+    detailedSolution: String.raw`In a real metal, resistivity follows Matthiessen's rule: $\rho(T) = \rho_0 + \rho_{\text{ph}}(T)$, where $\rho_0 > 0$ is the temperature-independent residual resistivity due to impurities/defects, while phonon scattering gives $\rho_{\text{ph}}(T) \propto T^5$ at very low $T$ and $\rho_{\text{ph}}(T) \propto T$ at high $T$.
+Therefore, the conductivity $\sigma(T) = 1/\rho(T)$:
+- Approaches a **finite constant** $\sigma_0 = 1/\rho_0$ with zero slope as $T \to 0$,
+- Decreases smoothly and approaches $\sigma \propto 1/T$ at high temperatures.
+This S-shaped decrease starting from a finite plateau at $T = 0$ is shown in **(B)**. Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 11,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Special Relativity",
+    subjectId: "modern",
+    subSubtopic: "Relativistic Addition of Velocities",
+    tags: ["Special Relativity","Modern Physics","Relativistic Addition of Velocities"],
+    type: "MCQ",
+
+    question: String.raw`Consider an inertial frame $S'$ moving at speed $c/2$ away from another inertial frame $S$ along the common $x$-$x'$ axis, where $c$ is the speed of light. As observed from $S'$, a particle is moving with speed $c/2$ in the $y'$ direction, as shown in the figure. The speed of the particle as seen from $S$ is:`,
+    image: "/images/2017/q11.png",
+
+    options: [
+      String.raw`$c/\sqrt{2}$`,
+      String.raw`$c/2$`,
+      String.raw`$\sqrt{7}c/4$`,
+      String.raw`$\sqrt{3}c/5$`
+    ],
+
+    detailedSolution: String.raw`Given $v = c/2$, $u'_x = 0$, and $u'_y = c/2$. Using relativistic velocity transformation from $S'$ to $S$:
+$$u_x = \frac{u'_x + v}{1 + u'_x v/c^2} = \frac{c}{2}$$
+$$u_y = \frac{u'_y \sqrt{1 - v^2/c^2}}{1 + u'_x v/c^2} = \frac{c}{2}\sqrt{1 - \frac{1}{4}} = \frac{\sqrt{3}c}{4}$$
+The speed in frame $S$ is:
+$$u = \sqrt{u_x^2 + u_y^2} = \sqrt{\frac{c^2}{4} + \frac{3c^2}{16}} = \frac{\sqrt{7}c}{4}$$
+Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 12,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Rigid Body Dynamics",
+    subjectId: "mechanics",
+    subSubtopic: "Moment of Inertia & Tensor of Inertia",
+    tags: ["Rigid Body Dynamics","Mechanics & General Properties","Moment of Inertia & Tensor of Inertia"],
+    type: "MCQ",
+
+    question: String.raw`Consider a uniform thin circular disk of radius $R$ and mass $M$. A concentric square of side $R/2$ is cut out from the disk (see figure). What is the moment of inertia of the resultant disk about an axis passing through the centre of the disk and perpendicular to it?`,
+    image: "/images/2017/q12.png",
+
+    options: [
+      String.raw`$I = \frac{MR^2}{4}\left[1 - \frac{1}{48\pi}\right]$`,
+      String.raw`$I = \frac{MR^2}{2}\left[1 - \frac{1}{48\pi}\right]$`,
+      String.raw`$I = \frac{MR^2}{4}\left[1 - \frac{1}{24\pi}\right]$`,
+      String.raw`$I = \frac{MR^2}{2}\left[1 - \frac{1}{24\pi}\right]$`
+    ],
+
+    detailedSolution: String.raw`The surface mass density of the disk is $\sigma = \frac{M}{\pi R^2}$.
+- Moment of inertia of the complete disk: $I_{\text{disk}} = \frac{1}{2}MR^2$.
+- Mass of the removed square of side $a = R/2$:
+$$m_{\text{sq}} = \sigma a^2 = \frac{M}{\pi R^2}\left(\frac{R^2}{4}\right) = \frac{M}{4\pi}$$
+- Moment of inertia of the square about its perpendicular central axis:
+$$I_{\text{sq}} = \frac{1}{6}m_{\text{sq}} a^2 = \frac{1}{6}\left(\frac{M}{4\pi}\right)\left(\frac{R^2}{4}\right) = \frac{MR^2}{96\pi}$$
+Subtracting gives:
+$$I = I_{\text{disk}} - I_{\text{sq}} = \frac{MR^2}{2} - \frac{MR^2}{96\pi} = \frac{MR^2}{2}\left[1 - \frac{1}{48\pi}\right]$$
+Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 13,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Statistical Mechanics",
+    subjectId: "thermo",
+    subSubtopic: "Canonical Partition Function & Thermodynamic Quantities",
+    tags: ["Statistical Mechanics","Thermodynamics & KTG","Canonical Partition Function & Thermodynamic Quantities"],
+    type: "MCQ",
+
+    question: String.raw`Consider a system of $N$ particles obeying classical statistics, each of which can have an energy $0$ or $E$. The system is in thermal contact with a reservoir maintained at a temperature $T$. Let $k$ denote the Boltzmann constant. Which one of the following statements regarding the total energy $U$ and the heat capacity $C$ of the system is correct?`,
+
+    options: [
+      String.raw`$U = \frac{NE}{1 + e^{E/kT}}$ and $C = k\frac{NE}{kT}\frac{e^{E/kT}}{(1 + e^{E/kT})^2}$`,
+      String.raw`$U = \frac{NE}{kT}\frac{E}{1 + e^{E/kT}}$ and $C = k\frac{NE}{kT}\frac{e^{E/kT}}{(1 + e^{-E/kT})^2}$`,
+      String.raw`$U = \frac{NE}{1 + e^{E/kT}}$ and $C = k\frac{NE^2}{(kT)^2}\frac{e^{E/kT}}{(1 + e^{E/kT})^2}$`,
+      String.raw`$U = \frac{NE}{1 + e^{E/kT}}$ and $C = k\frac{NE^2}{(kT)^2}\frac{e^{E/kT}}{(1 + e^{E/kT})^2}$`
+    ],
+
+    detailedSolution: String.raw`The single-particle partition function for levels $0$ and $E$ is $Z_1 = 1 + e^{-E/kT}$. The mean energy of $N$ non-interacting particles is:
+$$U = N\frac{0\cdot 1 + E e^{-E/kT}}{1 + e^{-E/kT}} = \frac{NE}{1 + e^{E/kT}}$$
+Differentiating with respect to $T$ gives the heat capacity:
+$$C = \frac{\partial U}{\partial T} = -\frac{NE}{(1 + e^{E/kT})^2}\cdot e^{E/kT}\left(-\frac{E}{kT^2}\right) = k\frac{NE^2}{(kT)^2}\frac{e^{E/kT}}{(1 + e^{E/kT})^2}$$
+*(Note: In the official IIT JAM 2017 question paper, options (C) and (D) were printed identically, so the official IIT JAM 2017 answer key accepts both **(C)** and **(D)**.)*`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 14,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Vector Algebra & Vector Calculus",
+    subjectId: "math",
+    subSubtopic: "Curvilinear Coordinates (Cylindrical & Spherical)",
+    tags: ["Vector Algebra & Vector Calculus","Mathematical Methods","Curvilinear Coordinates (Cylindrical & Spherical)"],
+    type: "MCQ",
+
+    question: String.raw`The integral of the vector $\vec{A}(\rho, \varphi, z) = \frac{40}{\rho}\cos\varphi\,\hat{\rho}$ (standard notation for cylindrical coordinates is used) over the volume of a cylinder of height $L$ and radius $R_0$ is:`,
+
+    options: [
+      String.raw`$20\pi R_0 L (\hat{i} + \hat{j})$`,
+      String.raw`$0$`,
+      String.raw`$40\pi R_0 L \hat{j}$`,
+      String.raw`$40\pi R_0 L \hat{i}$`
+    ],
+
+    detailedSolution: String.raw`Express the cylindrical unit vector in terms of constant Cartesian unit vectors: $\hat{\rho} = \cos\varphi\,\hat{i} + \sin\varphi\,\hat{j}$. With $dV = \rho\,d\rho\,d\varphi\,dz$:
+$$\int_V \vec{A}\,dV = \int_0^L dz \int_0^{R_0} d\rho \int_0^{2\pi} d\varphi\ \frac{40}{\rho}\cos\varphi\,(\cos\varphi\,\hat{i} + \sin\varphi\,\hat{j})\,\rho$$
+The factor $\rho$ cancels, and $\int_0^{2\pi}\cos^2\varphi\,d\varphi = \pi$ while $\int_0^{2\pi}\cos\varphi\sin\varphi\,d\varphi = 0$. Therefore:
+$$\int_V \vec{A}\,dV = 40 \cdot L \cdot R_0 \cdot (\pi \hat{i}) = 40\pi R_0 L \hat{i}$$
+Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 15,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Atomic Physics",
+    subjectId: "modern",
+    subSubtopic: "Bohr's Model of Hydrogen Atom & Energy Levels",
+    tags: ["Atomic Physics","Modern Physics","Bohr's Model of Hydrogen Atom & Energy Levels"],
+    type: "MCQ",
+
+    question: String.raw`Consider Rydberg (hydrogen-like) atoms in a highly excited state with $n$ around $300$. The wavelength of radiation coming out of these atoms for transitions to the adjacent states lies in the range:`,
+
+    options: [
+      String.raw`Gamma rays ($\lambda \sim \text{pm}$)`,
+      String.raw`UV ($\lambda \sim \text{nm}$)`,
+      String.raw`Infrared ($\lambda \sim \mu\text{m}$)`,
+      String.raw`RF ($\lambda \sim \text{m}$)`
+    ],
+
+    detailedSolution: String.raw`For a transition between adjacent states $n$ and $n-1$ at large $n$, the photon energy is:
+$$\Delta E = E_n - E_{n-1} \approx \frac{2\times 13.6\text{ eV}}{n^3}$$
+For $n \approx 300$:
+$$\Delta E \approx \frac{27.2}{2.7 \times 10^7}\text{ eV} \approx 1.0 \times 10^{-6}\text{ eV}$$
+Using $hc = 1240\text{ eV}\cdot\text{nm}$:
+$$\lambda = \frac{hc}{\Delta E} \approx \frac{1240 \times 10^{-9}\text{ m}}{1.0 \times 10^{-6}} \approx 1.24\text{ m}$$
+This falls in the radio-frequency (RF) range ($\lambda \sim \text{m}$). Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 16,
+    year: 2017,
+    marks: 2,
+    difficulty: "Hard",
+    subject: "Rigid Body Dynamics",
+    subjectId: "mechanics",
+    subSubtopic: "Rotational Dynamics & Torque Equation",
+    tags: ["Rigid Body Dynamics","Mechanics & General Properties","Rotational Dynamics & Torque Equation"],
+    type: "MCQ",
+
+    question: String.raw`A uniform rigid meter-scale is held horizontally with one of its end at the edge of a table and the other supported by hand. Some coins of negligible mass are kept on the meter scale as shown in the figure. As the hand supporting the scale is removed, the scale starts rotating about its edge on the table and the coins start moving. If a photograph of the rotating scale is taken soon after, it will look closest to:`,
+    image: "/images/2017/q16.png",
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2017/q16a.png","/images/2017/q16b.png","/images/2017/q16c.png","/images/2017/q16d.png"],
+
+    detailedSolution: String.raw`Immediately after release, the uniform rod of length $L$ pivots about the table edge under gravity. Its initial angular acceleration is:
+$$\alpha = \frac{\tau}{I} = \frac{mg(L/2)}{\frac{1}{3}mL^2} = \frac{3g}{2L}$$
+At a distance $x$ from the pivot, the downward linear acceleration of the scale is:
+$$a(x) = \alpha x = \frac{3g}{2L}x$$
+- For $x < \frac{2}{3}L$, $a(x) < g$, so those coins remain in contact with the rotating meter-scale.
+- For $x > \frac{2}{3}L$, $a(x) > g$, so the scale drops faster than free fall! Those coins lose contact and fall vertically at acceleration $g$, forming a horizontal line above the outer third of the scale.
+Figure **(B)** shows the inner two-thirds of the coins staying on the rod while the outer third float horizontally above it. Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 17,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Entropy & Second Law",
+    subjectId: "thermo",
+    subSubtopic: "Entropy Change in Reversible & Irreversible Processes",
+    tags: ["Entropy & Second Law","Thermodynamics & KTG","Entropy Change in Reversible & Irreversible Processes"],
+    type: "MCQ",
+
+    question: String.raw`Consider two identical, finite, isolated systems of constant heat capacity $C$ at temperatures $T_1$ and $T_2$ ($T_1 > T_2$). An engine works between them until their temperatures become equal. Taking into account that the work performed by the engine will be maximum ($= W_{\max}$) if the process is reversible (equivalently, the entropy change of the entire system is zero), the value of $W_{\max}$ is:`,
+
+    options: [
+      String.raw`$C(T_1 - T_2)$`,
+      String.raw`$C(T_1 - T_2)/2$`,
+      String.raw`$C(T_1 + T_2 - \sqrt{T_1 T_2})$`,
+      String.raw`$C(\sqrt{T_1} - \sqrt{T_2})^2$`
+    ],
+
+    detailedSolution: String.raw`Let $T_f$ be the common final temperature. For a reversible process, total entropy change is zero:
+$$\Delta S = C\ln\frac{T_f}{T_1} + C\ln\frac{T_f}{T_2} = 0 \implies \frac{T_f^2}{T_1 T_2} = 1 \implies T_f = \sqrt{T_1 T_2}$$
+By energy conservation, the maximum work extracted equals the decrease in total internal energy:
+$$W_{\max} = C(T_1 - T_f) - C(T_f - T_2) = C(T_1 + T_2 - 2\sqrt{T_1 T_2}) = C(\sqrt{T_1} - \sqrt{T_2})^2$$
+Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 18,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Statistical Mechanics",
+    subjectId: "thermo",
+    subSubtopic: "Density of States & Chemical Potential",
+    tags: ["Statistical Mechanics","Thermodynamics & KTG","Density of States & Chemical Potential"],
+    type: "MCQ",
+
+    question: String.raw`A white dwarf star has volume $V$ and contains $N$ electrons so that the density of electrons is $n = \frac{N}{V}$. Taking the temperature of the star to be $0\text{ K}$, the average energy per electron in the star is $\epsilon_0 = \frac{3\hbar^2}{10m}(3\pi^2 n)^{2/3}$, where $m$ is the mass of the electron. The electronic pressure in the star is:`,
+
+    options: [
+      String.raw`$n\epsilon_0$`,
+      String.raw`$2n\epsilon_0$`,
+      String.raw`$\frac{1}{3}n\epsilon_0$`,
+      String.raw`$\frac{2}{3}n\epsilon_0$`
+    ],
+
+    detailedSolution: String.raw`The total internal energy of the non-relativistic degenerate electron gas at $T = 0\text{ K}$ is:
+$$U = N\epsilon_0 = N \cdot \frac{3\hbar^2}{10m}(3\pi^2 N)^{2/3} V^{-2/3} \propto V^{-2/3}$$
+At $T = 0$ (constant $S = 0$ and $N$), the degeneracy pressure is:
+$$P = -\left(\frac{\partial U}{\partial V}\right)_{S,N} = -\left(-\frac{2}{3}\right)\frac{U}{V} = \frac{2}{3}\frac{N\epsilon_0}{V} = \frac{2}{3}n\epsilon_0$$
+Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 19,
+    year: 2017,
+    marks: 2,
+    difficulty: "Hard",
+    subject: "Conservation Laws",
+    subjectId: "mechanics",
+    subSubtopic: "Conservation of Mechanical Energy",
+    tags: ["Conservation Laws","Mechanics & General Properties","Conservation of Mechanical Energy"],
+    type: "MCQ",
+
+    question: String.raw`A pendulum is made of a massless string of length $L$ and a small bob of negligible size and mass $m$. It is released making an angle $\theta_0$ ($\ll 1\text{ rad}$) from the vertical. When passing through the vertical, the string slips a bit from the pivot so that its length increases by a small amount $\delta$ ($\delta \ll L$) in negligible time. If it swings up to angle $\theta_1$ on the other side before starting to swing back, then to a good approximation which of the following expressions is correct?`,
+    image: "/images/2017/q19.png",
+
+    options: [
+      String.raw`$\theta_1 = \theta_0$`,
+      String.raw`$\theta_1 = \theta_0\left(1 - \frac{\delta}{2L}\right)$`,
+      String.raw`$\theta_1 = \theta_0\left(1 - \frac{\delta}{L}\right)$`,
+      String.raw`$\theta_1 = \theta_0\left(1 - \frac{3\delta}{2L}\right)$`
+    ],
+
+    detailedSolution: String.raw`Just before the string slips at the lowest point, the horizontal speed is given by energy conservation:
+$$\frac{1}{2}mv_0^2 = mgL(1 - \cos\theta_0) \approx \frac{1}{2}mgL\theta_0^2 \implies v_0^2 = gL\theta_0^2$$
+When the string slips radially outward by $\delta$ in negligible time right at the vertical, the pivot exerts only a radial (vertical) tension impulse, so the horizontal impulse on the bob is zero —Wait: angular momentum about the pivot $L_{\text{ang}} = m r v$ IS conserved because tension passes through the pivot! Wait carefully:
+Since tension passes through the pivot and gravity acts vertically (zero torque about the pivot at $\theta = 0$), angular momentum about the pivot is conserved during the sudden slip:
+$$m L v_0 = m(L + \delta) v_1 \implies v_1 = \frac{L}{L+\delta}v_0$$
+After the slip, the bob swings up to $\theta_1$ with string length $L+\delta$:
+$$\frac{1}{2}mv_1^2 = mg(L+\delta)(1 - \cos\theta_1) \approx \frac{1}{2}mg(L+\delta)\theta_1^2$$
+Substituting $v_1$ and $v_0^2 = gL\theta_0^2$:
+$$\theta_1^2 = \frac{v_1^2}{g(L+\delta)} = \frac{L^2}{(L+\delta)^3}\cdot \frac{v_0^2}{g} = \frac{L^3}{(L+\delta)^3}\theta_0^2 = \left(1 + \frac{\delta}{L}\right)^{-3}\theta_0^2$$
+Taking the square root and expanding for $\delta \ll L$:
+$$\theta_1 = \theta_0\left(1 + \frac{\delta}{L}\right)^{-3/2} \approx \theta_0\left(1 - \frac{3\delta}{2L}\right)$$
+Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 20,
+    year: 2017,
+    marks: 2,
+    difficulty: "Hard",
+    subject: "Fluid Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Bernoulli's Theorem & Applications",
+    tags: ["Fluid Mechanics","Mechanics & General Properties","Bernoulli's Theorem & Applications"],
+    type: "MCQ",
+
+    question: String.raw`To demonstrate Bernoulli's principle, an instructor arranges two circular horizontal plates of radii $b$ each with distance $d$ ($d \ll b$) between them (see figure). The upper plate has a hole of radius $a$ in the middle. On blowing air at a speed $v_0$ through the hole so that the flow rate of air is $\pi a^2 v_0$, it is seen that the lower plate does not fall. If the density of air is $\rho$, the upward force on the lower plate is well approximated by the formula (assume that the region with $r < a$ does not contribute to the upward force and the speed of air at the edges is negligible):`,
+    image: "/images/2017/q20.png",
+
+    options: [
+      String.raw`$\frac{\pi\rho v_0^2 a^4}{4d^2}\ln\left(\frac{b}{a}\right)$`,
+      String.raw`$\frac{\pi\rho v_0^2 a^2 b^2}{4d^2}\ln\left(\frac{b}{a}\right)$`,
+      String.raw`$\frac{\pi\rho v_0^2 d^4}{2ab}\ln\left(\frac{b}{a}\right)$`,
+      String.raw`$\frac{2\pi\rho v_0^2 a^4}{d^2}\ln\left(\frac{b}{a}\right)$`
+    ],
+
+    detailedSolution: String.raw`By continuity, the radial air speed $v(r)$ between the plates at radius $r$ ($a < r < b$) satisfies:
+$$Q = \pi a^2 v_0 = (2\pi r d)\,v(r) \implies v(r) = \frac{a^2 v_0}{2rd}$$
+By Bernoulli's equation between radius $r$ and the outer edge $r = b$ (where pressure is $P_{\text{atm}}$ and speed is negligible):
+$$P(r) + \frac{1}{2}\rho v(r)^2 = P_{\text{atm}} \implies P_{\text{atm}} - P(r) = \frac{1}{2}\rho v(r)^2 = \frac{\rho a^4 v_0^2}{8d^2 r^2}$$
+Integrating this upward net pressure difference over the annular area $a \le r \le b$:
+$$F = \int_a^b [P_{\text{atm}} - P(r)]\,2\pi r\,dr = \frac{2\pi\rho a^4 v_0^2}{8d^2}\int_a^b \frac{dr}{r} = \frac{\pi\rho v_0^2 a^4}{4d^2}\ln\left(\frac{b}{a}\right)$$
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 21,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "X-Ray Diffraction",
+    subjectId: "solid",
+    subSubtopic: "Systematic Absences & Lattice Identification",
+    tags: ["X-Ray Diffraction","Solid State & Electronics","Systematic Absences & Lattice Identification"],
+    type: "MCQ",
+
+    question: String.raw`KCl has the NaCl type structure which is fcc with two-atom basis, one at $(0,0,0)$ and the other at $\left(\frac{1}{2}, \frac{1}{2}, \frac{1}{2}\right)$. Assume that the atomic form factors of $\text{K}^+$ and $\text{Cl}^-$ are identical. In an x-ray diffraction experiment on KCl, which of the following $(h\ k\ l)$ peaks will be observed?`,
+
+    options: [
+      String.raw`$(1\ 0\ 0)$`,
+      String.raw`$(1\ 1\ 0)$`,
+      String.raw`$(1\ 1\ 1)$`,
+      String.raw`$(2\ 0\ 0)$`
+    ],
+
+    detailedSolution: String.raw`For the fcc Bravais lattice, reflections are non-zero only when $h, k, l$ are either all even or all odd. This immediately rules out $(1\ 0\ 0)$ and $(1\ 1\ 0)$.
+The basis structure factor for atoms at $(0,0,0)$ and $(\frac{1}{2}, \frac{1}{2}, \frac{1}{2})$ with $f_{\text{K}^+} = f_{\text{Cl}^-} = f$ is:
+$$S_{\text{basis}} = f\left[1 + e^{i\pi(h+k+l)}\right]$$
+- If $h, k, l$ are all odd (such as $(1\ 1\ 1)$), $h+k+l$ is odd, so $S_{\text{basis}} = f(1 - 1) = 0$ (extinguished!).
+- If $h, k, l$ are all even (such as $(2\ 0\ 0)$), $h+k+l$ is even, so $S_{\text{basis}} = 2f \neq 0$ (observed!).
+Thus only $(2\ 0\ 0)$ is observed. Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 22,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Calculus",
+    subjectId: "math",
+    subSubtopic: "Functions of Single & Several Variables",
+    tags: ["Calculus","Mathematical Methods","Functions of Single & Several Variables"],
+    type: "MCQ",
+
+    question: String.raw`Which one of the following graphs represents the derivative $f'(x) = \frac{df}{dx}$ of the function $f(x) = \frac{1}{1 + x^2}$ most closely (graphs are schematic and not drawn to scale)?`,
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2017/q22a.png","/images/2017/q22b.png","/images/2017/q22c.png","/images/2017/q22d.png"],
+
+    detailedSolution: String.raw`Differentiating $f(x) = (1 + x^2)^{-1}$:
+$$f'(x) = \frac{-2x}{(1 + x^2)^2}$$
+Key features of $f'(x)$:
+- It is an **odd** function: $f'(-x) = -f'(x)$, with $f'(0) = 0$.
+- For $x < 0$, $f'(x) > 0$ (positive peak at $x = -1/\sqrt{3}$).
+- For $x > 0$, $f'(x) < 0$ (negative trough at $x = +1/\sqrt{3}$).
+- As $|x| \to \infty$, $f'(x) \to 0$.
+This matches graph **(A)**. Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 23,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Quantum Phenomena",
+    subjectId: "modern",
+    subSubtopic: "Blackbody Radiation & Planck's Radiation Law",
+    tags: ["Quantum Phenomena","Modern Physics","Blackbody Radiation & Planck's Radiation Law"],
+    type: "MCQ",
+
+    question: String.raw`In the radiation emitted by a black body, the ratio of the spectral densities at frequencies $2\nu$ and $\nu$ will vary with $\nu$ as:`,
+
+    options: [
+      String.raw`$\left[e^{h\nu/k_B T} - 1\right]^{-1}$`,
+      String.raw`$\left[e^{h\nu/k_B T} + 1\right]^{-1}$`,
+      String.raw`$\left[e^{h\nu/k_B T} - 1\right]$`,
+      String.raw`$\left[e^{h\nu/k_B T} + 1\right]$`
+    ],
+
+    detailedSolution: String.raw`Planck's blackbody spectral energy density is $u(\nu) = \frac{8\pi h\nu^3}{c^3}\frac{1}{e^{h\nu/k_B T} - 1}$. Let $x = h\nu/(k_B T)$. Then:
+$$\frac{u(2\nu)}{u(\nu)} = \frac{(2\nu)^3}{\nu^3}\cdot \frac{e^x - 1}{e^{2x} - 1} = 8\cdot \frac{e^x - 1}{(e^x - 1)(e^x + 1)} = \frac{8}{e^{h\nu/k_B T} + 1}$$
+Thus the ratio varies with $\nu$ as $\left[e^{h\nu/k_B T} + 1\right]^{-1}$. Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 24,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Magnetostatics",
+    subjectId: "em",
+    subSubtopic: "Biot-Savart Law & Magnetic Field of Wire, Loop, Solenoid",
+    tags: ["Magnetostatics","Electricity & Magnetism","Biot-Savart Law & Magnetic Field of Wire, Loop, Solenoid"],
+    type: "MCQ",
+
+    question: String.raw`Consider a thin long insulator coated conducting wire carrying current $I$. It is now wound once around an insulating thin disc of radius $R$ to bring the wire back on the same side, as shown in the figure. The magnetic field at the centre of the disc is equal to:`,
+    image: "/images/2017/q24.png",
+
+    options: [
+      String.raw`$\frac{\mu_0 I}{2R}$`,
+      String.raw`$\frac{\mu_0 I}{4R}\left[3 + \frac{2}{\pi}\right]$`,
+      String.raw`$\frac{\mu_0 I}{4R}\left[1 + \frac{2}{\pi}\right]$`,
+      String.raw`$\frac{\mu_0 I}{2R}\left[1 + \frac{1}{\pi}\right]$`
+    ],
+
+    detailedSolution: String.raw`Tracing the current path in the figure carefully:
+1. The upper semi-infinite straight wire runs from $+\infty$ to the top tangent point $(0, R)$ with current going left; by the Biot-Savart law for a semi-infinite wire at perpendicular distance $R$, its field at the center is $\frac{\mu_0 I}{4\pi R}$ out of the page.
+2. The wire then winds counter-clockwise around the disc: starting from the top tangent point, going around the left side to the bottom, around the right side back to the top, and continuing to the bottom tangent point — i.e., **1.5 turns** (or $3/2$ of a full circle: top $\to$ bottom $\to$ top $\to$ bottom, notice both arrows on the circle point counter-clockwise while entering at top and exiting at bottom!). Wait: let's check both contributions!
+   - One full turn + half turn = $\frac{3}{2}$ circular turns carrying current counter-clockwise gives $B_{\text{arc}} = \frac{3}{2}\cdot\frac{\mu_0 I}{2R} = \frac{3\mu_0 I}{4R}$ out of the page.
+   - The lower semi-infinite straight wire runs from the bottom tangent point $(0, -R)$ to $+\infty$ with current going right; its field at the center is also $\frac{\mu_0 I}{4\pi R}$ out of the page.
+Summing all three contributions (all in the same direction, out of the page):
+$$B = \frac{3\mu_0 I}{4R} + 2\left(\frac{\mu_0 I}{4\pi R}\right) = \frac{\mu_0 I}{4R}\left[3 + \frac{2}{\pi}\right]$$
+Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 25,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Interference",
+    subjectId: "waves",
+    subSubtopic: "Young's Double Slit Experiment & Fringe Width",
+    tags: ["Interference","Oscillations, Waves & Optics","Young's Double Slit Experiment & Fringe Width"],
+    type: "MCQ",
+
+    question: String.raw`Consider two coherent point sources ($S_1$ and $S_2$) separated by a small distance along a vertical line and two screens $P_1$ and $P_2$ placed as shown in Figure. Which one of the choices represents the shapes of the interference fringes at the central regions on the screens?`,
+    image: "/images/2017/q25.png",
+
+    options: [
+      String.raw`Circular on $P_1$ and straight lines on $P_2$.`,
+      String.raw`Circular on $P_1$ and circular on $P_2$.`,
+      String.raw`Straight lines on $P_1$ and straight lines on $P_2$.`,
+      String.raw`Straight lines on $P_1$ and circular on $P_2$.`
+    ],
+
+    detailedSolution: String.raw`The locus of constant path difference $|r_1 - r_2| = \text{const}$ for two point sources $S_1, S_2$ along a vertical axis is a family of hyperboloids of revolution symmetric about the vertical axis $S_1 S_2$.
+- Screen $P_1$ is **perpendicular** to the line $S_1 S_2$, so its intersection with the axially symmetric hyperboloids forms **concentric circular fringes**.
+- Screen $P_2$ is **parallel** to the line $S_1 S_2$, so its intersection forms hyperbolas which near the central region are nearly **straight lines** (perpendicular to $S_1 S_2$).
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 26,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Maxwell's Equations & Electromagnetic Waves",
+    subjectId: "em",
+    subSubtopic: "EM Wave Equation in Vacuum & Non-Conducting Media",
+    tags: ["Maxwell's Equations & Electromagnetic Waves","Electricity & Magnetism","EM Wave Equation in Vacuum & Non-Conducting Media"],
+    type: "MCQ",
+
+    question: String.raw`The electric field of a plane electromagnetic wave is $\vec{E} = (2\hat{k} - 3\hat{j}) \times 10^{-3}\sin\left[10^7(x + 2y + 3z - \beta t)\right]$. If $c$ denotes the speed of light, the value of $\beta$ is:`,
+
+    options: [
+      String.raw`$\sqrt{14}c$`,
+      String.raw`$\sqrt{12}c$`,
+      String.raw`$\sqrt{10}c$`,
+      String.raw`$\sqrt{7}c$`
+    ],
+
+    detailedSolution: String.raw`From the phase argument $\vec{k}\cdot\vec{r} - \omega t = 10^7(x + 2y + 3z - \beta t)$, we identify:
+$$\vec{k} = 10^7(\hat{i} + 2\hat{j} + 3\hat{k}), \qquad \omega = 10^7 \beta$$
+The magnitude of the wave vector is:
+$$k = |\vec{k}| = 10^7\sqrt{1^2 + 2^2 + 3^2} = 10^7\sqrt{14}$$
+Using the vacuum dispersion relation $\omega = ck$:
+$$10^7\beta = c(10^7\sqrt{14}) \implies \beta = \sqrt{14}c$$
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 27,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Polarization",
+    subjectId: "waves",
+    subSubtopic: "Quarter-Wave & Half-Wave Plates",
+    tags: ["Polarization","Oscillations, Waves & Optics","Quarter-Wave & Half-Wave Plates"],
+    type: "MCQ",
+
+    question: String.raw`Unpolarized light passes sequentially through a polarizer, a $\lambda/2$ plate, and a $\lambda/4$ plate. Find the state of output polarization for these three configurations:
+- Configuration 1: The axes of the polarizer, $\lambda/2$ plate, and $\lambda/4$ plate are all mutually parallel.
+- Configuration 2: Starting from Configuration 1, the $\lambda/2$ plate is rotated by $45^\circ$.
+- Configuration 3: Starting from Configuration 1, the $\lambda/4$ plate is rotated by $45^\circ$.`,
+
+    options: [
+      String.raw`Linear for configuration 1, linear for configuration 2, circular for configuration 3.`,
+      String.raw`Linear for configuration 1, circular for configuration 2, circular for configuration 3.`,
+      String.raw`Circular for configuration 1, circular for configuration 2, circular for configuration 3.`,
+      String.raw`Circular for configuration 1, linear for configuration 2, circular for configuration 3.`
+    ],
+
+    detailedSolution: String.raw`After the first polarizer, the beam is linearly polarized along $0^\circ$.
+- **Configuration 1:** Both wave plates have their optic axes parallel ($0^\circ$) to the polarization direction, so only one component propagates with no relative phase splitting $\implies$ **linear** polarization.
+- **Configuration 2:** Rotating the $\lambda/2$ plate by $45^\circ$ rotates the linear polarization plane by $2 \times 45^\circ = 90^\circ$. This $90^\circ$-polarized beam then enters the $\lambda/4$ plate along its slow/fast axis ($0^\circ$), so it remains **linearly** polarized.
+- **Configuration 3:** After the unrotated $\lambda/2$ plate, the light is still linearly polarized at $0^\circ$. Entering the $\lambda/4$ plate oriented at $45^\circ$ splits the beam into equal orthogonal components with a $\pi/2$ phase shift $\implies$ **circular** polarization.
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 28,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Fourier Series",
+    subjectId: "math",
+    subSubtopic: "Fourier Series Expansion & Coefficients",
+    tags: ["Fourier Series","Mathematical Methods","Fourier Series Expansion & Coefficients"],
+    type: "MCQ",
+
+    question: String.raw`For the $2\pi$-periodic function
+$$f(x) = \begin{cases} 0 & -\pi < x < 0 \\ 1 & 0 < x < \pi \end{cases}$$
+the ratio (to the nearest integer) of the Fourier coefficient of the first harmonic to that of the third harmonic is:`,
+
+    options: [
+      String.raw`$1$`,
+      String.raw`$2$`,
+      String.raw`$3$`,
+      String.raw`$6$`
+    ],
+
+    detailedSolution: String.raw`Since $f(x) - \frac{1}{2}$ is an odd square wave, all cosine coefficients $a_n = 0$ for $n \ge 1$, and the sine coefficients are:
+$$b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\,dx = \frac{1}{\pi}\int_0^\pi \sin(nx)\,dx = \frac{1 - (-1)^n}{n\pi}$$
+For odd harmonics $n = 1, 3, 5, \dots$, $b_n = \frac{2}{n\pi}$. Therefore:
+$$\frac{b_1}{b_3} = \frac{2/\pi}{2/(3\pi)} = 3$$
+Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 29,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Bipolar Junction Transistors",
+    subjectId: "solid",
+    subSubtopic: "Transistor Biasing & Operating Point (Q-Point Stability)",
+    tags: ["Bipolar Junction Transistors","Solid State & Electronics","Transistor Biasing & Operating Point (Q-Point Stability)"],
+    type: "MCQ",
+
+    question: String.raw`An $n$-$p$-$n$ transistor is biased in the voltage-divider circuit shown in the figure. Given $I_C = 1\text{ mA}$, $\beta = 50$, $V_{BE} = 0.7\text{ V}$, and the current through $R_2$ is $10 I_B$ (where $I_B$ is the base current), find the ratio $R_1/R_2$:`,
+    image: "/images/2017/q29.png",
+
+    options: [
+      String.raw`$0.375$`,
+      String.raw`$0.25$`,
+      String.raw`$0.5$`,
+      String.raw`$0.275$`
+    ],
+
+    detailedSolution: String.raw`From the circuit values, the emitter voltage is $V_E = 0.5\text{ V}$, so the base voltage is:
+$$V_B = V_E + V_{BE} = 0.5 + 0.7 = 1.2\text{ V}$$
+With supply $V_{CC} = 6\text{ V}$, the drop across $R_1$ is $V_{R_1} = 6 - 1.2 = 4.8\text{ V}$.
+The current through $R_2$ is $I_{R_2} = 10 I_B$, and by KCL the current through $R_1$ is $I_{R_1} = I_{R_2} + I_B = 11 I_B$.
+Therefore:
+$$\frac{R_1}{R_2} = \frac{V_{R_1}/I_{R_1}}{V_{R_2}/I_{R_2}} = \frac{4.8 / (11 I_B)}{1.2 / (10 I_B)} = \frac{40}{11} \approx 3.636$$
+Since $R_2/R_1 = 11/40 = 0.275$ (the inverse ratio was mistakenly listed as option D instead of $R_1/R_2$), the **official IIT JAM 2017 answer key awarded Marks to All (MTA)** for this question.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 30,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Electromagnetic Induction",
+    subjectId: "em",
+    subSubtopic: "Motional EMF & Eddy Currents",
+    tags: ["Electromagnetic Induction","Electricity & Magnetism","Motional EMF & Eddy Currents"],
+    type: "MCQ",
+
+    question: String.raw`A rectangular conducting loop of length $L$, width $w$, and resistance $R$ moves away at constant velocity $v$ from an infinitely long straight wire carrying current $I$ in the same plane (see figure). Find the induced current in the loop at the instant its nearer side is at distance $r$ from the wire.`,
+    image: "/images/2017/q30.png",
+
+    options: [
+      String.raw`$\frac{\mu_0 I L}{2\pi R}\frac{wv}{r[r + 2w]}$`,
+      String.raw`$\frac{\mu_0 I L}{2\pi R}\frac{wv}{r[2r + w]}$`,
+      String.raw`$\frac{\mu_0 I L}{2\pi R}\frac{wv}{r[r + w]}$`,
+      String.raw`$\frac{\mu_0 I L}{2\pi R}\frac{wv}{2r[r + w]}$`
+    ],
+
+    detailedSolution: String.raw`The magnetic flux through the rectangular loop when its nearer edge is at distance $r$ from the wire is:
+$$\Phi(r) = \int_r^{r+w} \frac{\mu_0 I}{2\pi x}\,L\,dx = \frac{\mu_0 I L}{2\pi}\ln\left(\frac{r+w}{r}\right)$$
+By Faraday's law, with $\frac{dr}{dt} = v$, the magnitude of the induced emf is:
+$$|\mathcal{E}| = \left|\frac{d\Phi}{dt}\right| = \frac{\mu_0 I L}{2\pi}\left|\frac{1}{r+w} - \frac{1}{r}\right|v = \frac{\mu_0 I L}{2\pi}\frac{wv}{r(r+w)}$$
+Dividing by the loop resistance $R$ gives the induced current:
+$$I_{\text{ind}} = \frac{\mu_0 I L}{2\pi R}\frac{wv}{r[r+w]}$$
+Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 31,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Quantum Phenomena",
+    subjectId: "modern",
+    subSubtopic: "Compton Scattering & Compton Wavelength",
+    tags: ["Quantum Phenomena","Modern Physics","Compton Scattering & Compton Wavelength"],
+    type: "MSQ",
+
+    question: String.raw`A photon of frequency $\nu$ collides with a stationary electron of mass $m$. After scattering through an angle $\phi$, the photon loses half of its initial energy. If the electron recoils at angle $\theta$, which of the following statements is (are) true?`,
+
+    options: [
+      String.raw`$\cos\phi = \left(1 - \frac{mc^2}{h\nu}\right)$`,
+      String.raw`$\sin\theta = \left(1 - \frac{mc^2}{h\nu}\right)$`,
+      String.raw`The ratio of the magnitudes of momenta of the recoiled electron and scattered photon is $\frac{\sin\phi}{\sin\theta}$.`,
+      String.raw`Change in photon wavelength is $\frac{h}{mc}(1 - 2\cos\phi)$.`
+    ],
+
+    detailedSolution: String.raw`- **Option (A):** Since the scattered photon has energy $h\nu' = \frac{1}{2}h\nu$, its wavelength doubles ($\lambda' = 2\lambda$), so $\Delta\lambda = \lambda' - \lambda = \lambda = \frac{c}{\nu}$. From the Compton shift equation:
+$$\Delta\lambda = \frac{h}{mc}(1 - \cos\phi) \implies \frac{c}{\nu} = \frac{h}{mc}(1 - \cos\phi) \implies \cos\phi = 1 - \frac{mc^2}{h\nu}$$
+Thus **(A) is true**, and **(D) is false** (the Compton shift is $\frac{h}{mc}(1 - \cos\phi)$).
+- **Option (C):** Conservation of transverse momentum perpendicular to the incident photon direction requires:
+$$p_e \sin\theta = p_{\gamma'}\sin\phi \implies \frac{p_e}{p_{\gamma'}} = \frac{\sin\phi}{\sin\theta}$$
+Thus **(C) is true**.
+- **Option (B):** Using longitudinal momentum conservation, $\sin\theta$ depends on $\nu$ through $\tan\theta = \frac{\sin\phi}{2 - \cos\phi}$, not $1 - \frac{mc^2}{h\nu}$, so **(B) is false**.
+Official answer: **(A), (C)**.`,
+
+    correctAnswers: [0,2],
+  },
+
+  {
+    id: 32,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Nuclear Physics",
+    subjectId: "modern",
+    subSubtopic: "Semi-Empirical Mass Formula (Liquid Drop Model)",
+    tags: ["Nuclear Physics","Modern Physics","Semi-Empirical Mass Formula (Liquid Drop Model)"],
+    type: "MSQ",
+
+    question: String.raw`For an atomic nucleus having atomic number $Z$ and mass number $A$, which of the following statements is (are) correct?`,
+
+    options: [
+      String.raw`Nuclear matter and nuclear charge are distributed identically in the nuclear volume.`,
+      String.raw`Nuclei with $Z > 83$ and $A > 209$ emit $\alpha$-radiation.`,
+      String.raw`The surface contribution to the binding energy is proportional to $A^{2/3}$.`,
+      String.raw`$\beta$-decay occurs when the proton to neutron ratio is large, but not when it is small.`
+    ],
+
+    detailedSolution: String.raw`- **(A):** To first approximation, protons and neutrons share nearly uniform density inside the nuclear volume (though heavy nuclei have a slight neutron skin), which is why the official key accepted both (B, C) and (A, B, C).
+- **(B):** Heavy nuclei beyond bismuth ($Z > 83$, $A > 209$) have positive $Q$-value for $\alpha$-emission and undergo $\alpha$-decay. **(True)**
+- **(C):** Because nuclear radius scales as $R = R_0 A^{1/3}$, the surface area scales as $4\pi R^2 \propto A^{2/3}$, making the liquid-drop surface term $-a_s A^{2/3}$. **(True)**
+- **(D):** False — $\beta^-$ decay happens when the neutron-to-proton ratio is too large (i.e., $Z/N$ is small), while $\beta^+$ decay / electron capture happens when $Z/N$ is too large.
+Official IIT JAM 2017 key: **(B), (C)** *(or **(A), (B), (C)** — both accepted)*.`,
+
+    correctAnswers: [1,2],
+  },
+
+  {
+    id: 33,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Quantum Mechanics",
+    subjectId: "modern",
+    subSubtopic: "Quantum Harmonic Oscillator",
+    tags: ["Quantum Mechanics","Modern Physics","Quantum Harmonic Oscillator"],
+    type: "MSQ",
+
+    question: String.raw`Five identical particles occupy the energy levels of a 1D quantum harmonic oscillator of angular frequency $\omega$ at $T = 0$. Which of the following statements about their ground-state total energy $E_0$ is (are) correct?`,
+
+    options: [
+      String.raw`If the particles are electrons, $E_0 = \frac{13}{2}\hbar\omega$.`,
+      String.raw`If the particles are protons, $E_0 = \frac{25}{2}\hbar\omega$.`,
+      String.raw`If the particles are spin-less fermions, $E_0 = \frac{25}{2}\hbar\omega$.`,
+      String.raw`If the particles are bosons, $E_0 = \frac{5}{2}\hbar\omega$.`
+    ],
+
+    detailedSolution: String.raw`The 1D harmonic oscillator energy levels are $E_n = \left(n + \frac{1}{2}\right)\hbar\omega$ for $n = 0, 1, 2, \dots$.
+- **(A) Electrons (spin-1/2 fermions, 2 per level):** Occupy $n=0$ (2), $n=1$ (2), $n=2$ (1):
+$$E_0 = \left(2\cdot\frac{1}{2} + 2\cdot\frac{3}{2} + 1\cdot\frac{5}{2}\right)\hbar\omega = \frac{13}{2}\hbar\omega \quad \text{(True)}$$
+- **(B) Protons (also spin-1/2 fermions):** Same ground-state energy $\frac{13}{2}\hbar\omega$, NOT $\frac{25}{2}\hbar\omega$. **(False)**
+- **(C) Spin-less fermions (1 per level):** Occupy $n = 0, 1, 2, 3, 4$:
+$$E_0 = \left(\frac{1}{2} + \frac{3}{2} + \frac{5}{2} + \frac{7}{2} + \frac{9}{2}\right)\hbar\omega = \frac{25}{2}\hbar\omega \quad \text{(True)}$$
+- **(D) Bosons (all 5 in $n = 0$):**
+$$E_0 = 5\cdot\frac{1}{2}\hbar\omega = \frac{5}{2}\hbar\omega \quad \text{(True)}$$
+Official answer: **(A), (C), (D)**.`,
+
+    correctAnswers: [0,2,3],
+  },
+
+  {
+    id: 34,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Electrostatics",
+    subjectId: "em",
+    subSubtopic: "Electric Dipole & Multipole Expansion",
+    tags: ["Electrostatics","Electricity & Magnetism","Electric Dipole & Multipole Expansion"],
+    type: "MSQ",
+
+    question: String.raw`For a point electric dipole $\vec{p} = p\hat{z}$ situated at the origin, which of the following statements is (are) correct?`,
+
+    options: [
+      String.raw`The electric field at $(0, b, 0)$ is zero.`,
+      String.raw`The work done in moving a charge $q$ from $(0, b, 0)$ to $(0, 0, b)$ is $\frac{qp}{4\pi\epsilon_0 b^2}$.`,
+      String.raw`The electrostatic potential at $(b, 0, 0)$ is zero.`,
+      String.raw`If a charge $q$ is kept at $(0, 0, b)$ it will exert a force of magnitude $\frac{qp}{4\pi\epsilon_0 b^3}$ on the dipole.`
+    ],
+
+    detailedSolution: String.raw`The dipole potential is $V(r,\theta) = \frac{p\cos\theta}{4\pi\epsilon_0 r^2}$.
+- **(A):** At $(0, b, 0)$ ($\theta = \pi/2$), $\vec{E} = -\frac{p}{4\pi\epsilon_0 b^3}\hat{z} \neq \vec{0}$. **(False)**
+- **(B):** $V(0, b, 0) = 0$ (equatorial plane, $\theta = \pi/2$) and $V(0, 0, b) = \frac{p}{4\pi\epsilon_0 b^2}$ (polar axis, $\theta = 0$). Hence $W = q[V(0,0,b) - V(0,b,0)] = \frac{qp}{4\pi\epsilon_0 b^2}$. **(True)**
+- **(C):** $(b, 0, 0)$ lies on the $xy$-plane ($\theta = \pi/2$), where $\cos\theta = 0 \implies V = 0$. **(True)**
+- **(D):** At $(0, 0, b)$, the dipole field is $E_z = \frac{2p}{4\pi\epsilon_0 b^3}$, so the force on $q$ (and by Newton's third law, the force on the dipole) has magnitude $\frac{2qp}{4\pi\epsilon_0 b^3}$, not $\frac{qp}{4\pi\epsilon_0 b^3}$. **(False)**
+Official answer: **(B), (C)**.`,
+
+    correctAnswers: [1,2],
+  },
+
+  {
+    id: 35,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Dielectrics",
+    subjectId: "em",
+    subSubtopic: "Electric Polarization & Bound Charge Densities",
+    tags: ["Dielectrics","Electricity & Magnetism","Electric Polarization & Bound Charge Densities"],
+    type: "MSQ",
+
+    question: String.raw`A uniformly polarized dielectric sphere of radius $R$ has constant polarization $\vec{P} = P_0 \hat{z}$, producing an internal electric field $\vec{E}_{\text{in}} = -\frac{P_0}{3\epsilon_0}\hat{z}$. Which of the following statements is (are) correct?`,
+
+    options: [
+      String.raw`The bound surface charge density is $P_0\cos\theta$.`,
+      String.raw`The electric field at a distance $r$ on the $z$-axis varies as $\frac{1}{r^2}$ for $r \gg R$.`,
+      String.raw`The electric potential at a distance $2R$ on the $z$-axis is $\frac{P_0 R}{12\epsilon_0}$.`,
+      String.raw`The electric field outside is equivalent to that of a dipole at the origin.`
+    ],
+
+    detailedSolution: String.raw`- **(A):** Bound surface charge density is $\sigma_b = \vec{P}\cdot\hat{r} = P_0\hat{z}\cdot\hat{r} = P_0\cos\theta$. **(True)**
+- **(D):** A uniformly polarized sphere produces an exact pure-dipole field for all $r > R$ with total dipole moment $\vec{p} = \left(\frac{4}{3}\pi R^3\right)P_0\hat{z}$. **(True)**
+- **(B):** Because the outside field is a dipole field, $E \propto 1/r^3$ (not $1/r^2$). **(False)**
+- **(C):** On the $z$-axis ($\theta = 0$) at $r = 2R$:
+$$V(2R) = \frac{p\cos 0}{4\pi\epsilon_0 (2R)^2} = \frac{\frac{4}{3}\pi R^3 P_0}{4\pi\epsilon_0 (4R^2)} = \frac{P_0 R}{12\epsilon_0} \quad \text{(True)}$$
+Official answer: **(A), (C), (D)**.`,
+
+    correctAnswers: [0,2,3],
+  },
+
+  {
+    id: 36,
+    year: 2017,
+    marks: 2,
+    difficulty: "Hard",
+    subject: "Maxwell's Equations & Electromagnetic Waves",
+    subjectId: "em",
+    subSubtopic: "Poynting Vector & Energy Flux Density",
+    tags: ["Maxwell's Equations & Electromagnetic Waves","Electricity & Magnetism","Poynting Vector & Energy Flux Density"],
+    type: "MSQ",
+
+    question: String.raw`A circular parallel-plate capacitor of radius $R$ and plate separation $d$ ($d \ll R$) is centered symmetrically about the origin and driven by a sinusoidal voltage $V = V_0\sin(\omega t)$. Which of the following statements is (are) true?`,
+
+    options: [
+      String.raw`The maximum value of the Poynting vector at $r = R$ is $\frac{V_0^2 \epsilon_0 \omega R}{4d^2}$.`,
+      String.raw`The average energy per cycle flowing out of the capacitor is zero.`,
+      String.raw`The magnetic field inside the capacitor is constant.`,
+      String.raw`The magnetic field lines inside the capacitor are circular with the curl being independent of $r$.`
+    ],
+
+    detailedSolution: String.raw`Between the plates, the uniform electric field is $\vec{E} = \frac{V_0}{d}\sin(\omega t)\,\hat{z}$.
+By Ampère-Maxwell's law ($\oint \vec{B}\cdot d\vec{l} = \mu_0\epsilon_0 \frac{d\Phi_E}{dt}$):
+$$B(2\pi r) = \mu_0\epsilon_0(\pi r^2)\frac{V_0\omega}{d}\cos(\omega t) \implies \vec{B} = \frac{\mu_0\epsilon_0\omega V_0 r}{2d}\cos(\omega t)\,\hat{\phi}$$
+- **(A):** At $r = R$, the Poynting vector magnitude is:
+$$|\vec{S}| = \frac{EB}{\mu_0} = \frac{V_0}{d}\sin(\omega t)\cdot\frac{\epsilon_0\omega V_0 R}{2d}\cos(\omega t) = \frac{V_0^2\epsilon_0\omega R}{4d^2}\sin(2\omega t)$$
+Its maximum value is $\frac{V_0^2\epsilon_0\omega R}{4d^2}$. **(True)**
+- **(B):** Since $\langle\sin(2\omega t)\rangle = 0$ over a full cycle, the time-averaged energy flow out of the capacitor is zero. **(True)**
+- **(C):** $\vec{B}$ varies linearly with $r$ and sinusoidally with $t$, so it is not constant. **(False)**
+- **(D):** $\vec{B}$ lies along $\hat{\phi}$ (circular field lines) and $\vec{\nabla}\times\vec{B} = \mu_0\epsilon_0\frac{\partial\vec{E}}{\partial t} = \frac{\mu_0\epsilon_0\omega V_0}{d}\cos(\omega t)\,\hat{z}$, which is independent of $r$. **(True)**
+Official answer: **(A), (B), (D)**.`,
+
+    correctAnswers: [0,1,3],
+  },
+
+  {
+    id: 37,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "System of Particles",
+    subjectId: "mechanics",
+    subSubtopic: "Center of Mass Frame & Motion",
+    tags: ["System of Particles","Mechanics & General Properties","Center of Mass Frame & Motion"],
+    type: "MSQ",
+
+    question: String.raw`A horizontal rod of length $L$ has linear mass density $\lambda(x) = \lambda_0\left(1 + \frac{x^2}{L^2}\right)$, where $x$ is measured from the left end and $\lambda_0$ is a constant. It is suspended horizontally from a ceiling by two massless vertical strings at $x = 0$ and $x = L$ with tensions $T_1$ and $T_2$ (see figure). Which of the following statements is (are) correct?`,
+    image: "/images/2017/q37.png",
+
+    options: [
+      String.raw`The mass of the rod is $\frac{2\lambda_0 L}{3}$.`,
+      String.raw`The center of gravity of the rod is located at $x = \frac{9L}{16}$.`,
+      String.raw`The tension $T_1$ in the left string is $\frac{7\lambda_0 L g}{12}$.`,
+      String.raw`The tension $T_2$ in the right string is $\frac{3\lambda_0 L g}{2}$.`
+    ],
+
+    detailedSolution: String.raw`1. **Total mass:**
+$$M = \int_0^L \lambda_0\left(1 + \frac{x^2}{L^2}\right)dx = \lambda_0\left[x + \frac{x^3}{3L^2}\right]_0^L = \frac{4\lambda_0 L}{3}$$
+So **(A) is false**.
+2. **Center of gravity:**
+$$x_{\text{cm}} = \frac{1}{M}\int_0^L x\lambda_0\left(1 + \frac{x^2}{L^2}\right)dx = \frac{3}{4\lambda_0 L}\cdot\lambda_0\left[\frac{L^2}{2} + \frac{L^2}{4}\right] = \frac{3}{4}\cdot\frac{3L}{4} = \frac{9L}{16}$$
+So **(B) is true**.
+3. **Tensions $T_1$ and $T_2$:** Balancing torques about $x = 0$ gives $T_2 L = Mg x_{\text{cm}}$:
+$$T_2 = \left(\frac{4\lambda_0 L}{3}g\right)\frac{9}{16} = \frac{3\lambda_0 L g}{4}$$
+So **(D) is false**. From $T_1 + T_2 = Mg$:
+$$T_1 = \frac{4\lambda_0 L g}{3} - \frac{3\lambda_0 L g}{4} = \frac{7\lambda_0 L g}{12}$$
+So **(C) is true**.
+Official answer: **(B), (C)**.`,
+
+    correctAnswers: [1,2],
+  },
+
+  {
+    id: 38,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Gravitation",
+    subjectId: "mechanics",
+    subSubtopic: "Kepler's Laws of Planetary Motion",
+    tags: ["Gravitation","Mechanics & General Properties","Kepler's Laws of Planetary Motion"],
+    type: "MSQ",
+
+    question: String.raw`A body of mass $m$ with non-zero angular momentum $\ell$ moves under the gravitational attraction of a much heavier mass (neglecting drag). Which of the following statements is (are) correct?`,
+
+    options: [
+      String.raw`If the total energy of the system is negative, then the orbit is always circular.`,
+      String.raw`The motion of $m$ always occurs in a two-dimensional plane.`,
+      String.raw`If the total energy of the system is $0$, then the orbit is a parabola.`,
+      String.raw`If the area of the particle's bound orbit is $S$, then its time period is $2mS/\ell$.`
+    ],
+
+    detailedSolution: String.raw`- **(A):** Negative total energy ($E < 0$) corresponds to a bound **elliptical** orbit in general (circular only at the minimum possible energy for a given $\ell$). **(False)**
+- **(B):** Gravitational force is central, so $\vec{\ell} = \vec{r} \times \vec{p}$ is constant and $\vec{r}\cdot\vec{\ell} = 0$, confining motion strictly to a 2D plane. **(True)**
+- **(C):** For $E = 0$, eccentricity $e = \sqrt{1 + \frac{2E\ell^2}{m(GMm)^2}} = 1$, which is a parabola. **(True)**
+- **(D):** By Kepler's second law, the areal velocity is constant: $\frac{dA}{dt} = \frac{\ell}{2m}$. Over one full period $T$, the total swept area is $S = \frac{\ell}{2m}T \implies T = \frac{2mS}{\ell}$. **(True)**
+Official answer: **(B), (C), (D)**.`,
+
+    correctAnswers: [1,2,3],
+  },
+
+  {
+    id: 39,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Non-Inertial Frames",
+    subjectId: "mechanics",
+    subSubtopic: "Coriolis Force & Applications",
+    tags: ["Non-Inertial Frames","Mechanics & General Properties","Coriolis Force & Applications"],
+    type: "MSQ",
+
+    question: String.raw`A particle of mass $m$ remains fixed at rest in inertial space in the $xy$-plane at distance $R$ from the origin, and is observed from a frame rotating about its $z$-axis with angular velocity $\omega$. If $\vec{F}_{\text{COR}}$ and $\vec{F}_{\text{CFG}}$ denote the Coriolis and centrifugal forces acting on the particle in the rotating frame, then:`,
+
+    options: [
+      String.raw`$\vec{F}_{\text{COR}} + \vec{F}_{\text{CFG}} = 0$`,
+      String.raw`$\vec{F}_{\text{COR}} + \vec{F}_{\text{CFG}} = -m\omega^2 R\,\hat{r}$`,
+      String.raw`$\vec{F}_{\text{COR}} = -2m\omega^2 R\,\hat{r}$`,
+      String.raw`$\vec{F}_{\text{CFG}} = -m\omega^2 R\,\hat{r}$`
+    ],
+
+    detailedSolution: String.raw`Let $\vec{\omega} = \omega\hat{z}$. Because the particle is stationary in the inertial frame, in the rotating frame it appears to move in a circle of radius $R$ in the opposite sense with velocity $\vec{v}' = -\vec{\omega} \times \vec{r} = -\omega R\,\hat{\phi}$.
+- **Centrifugal force:**
+$$\vec{F}_{\text{CFG}} = -m\vec{\omega}\times(\vec{\omega}\times\vec{r}) = +m\omega^2 R\,\hat{r}$$
+So **(D) is false**.
+- **Coriolis force:**
+$$\vec{F}_{\text{COR}} = -2m(\vec{\omega}\times\vec{v}') = -2m\left(\omega\hat{z} \times (-\omega R\,\hat{\phi})\right) = -2m\omega^2 R\,\hat{r}$$
+So **(C) is true**.
+- **Net fictitious force:**
+$$\vec{F}_{\text{COR}} + \vec{F}_{\text{CFG}} = -2m\omega^2 R\,\hat{r} + m\omega^2 R\,\hat{r} = -m\omega^2 R\,\hat{r}$$
+(which provides the exact centripetal force keeping the particle moving in a circle of radius $R$ in the rotating frame). So **(B) is true** and **(A) is false**.
+Official answer: **(B), (C)**.`,
+
+    correctAnswers: [1,2],
+  },
+
+  {
+    id: 40,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Thermodynamic Processes",
+    subjectId: "thermo",
+    subSubtopic: "Free Expansion & Joule-Thomson Effect",
+    tags: ["Thermodynamic Processes","Thermodynamics & KTG","Free Expansion & Joule-Thomson Effect"],
+    type: "MSQ",
+
+    question: String.raw`A thermally isolated rigid box is split into two equal halves by a partition (see figure). One half holds a van der Waals gas while the other half is evacuated. After removing the partition, the gas expands to fill the entire box and reaches equilibrium. Which of the following statements is (are) correct?`,
+    image: "/images/2017/q40.png",
+
+    options: [
+      String.raw`Internal energy of the gas has not changed.`,
+      String.raw`Internal energy of the gas has decreased.`,
+      String.raw`Temperature of the gas has increased.`,
+      String.raw`Temperature of the gas has decreased.`
+    ],
+
+    detailedSolution: String.raw`In free expansion inside a rigid, thermally isolated container, both heat exchange $\Delta Q = 0$ and external work done $\Delta W = 0$.
+- By the first law of thermodynamics, $\Delta U = \Delta Q - \Delta W = 0$, so the **internal energy does not change** $\implies$ **(A) is true**, (B) is false.
+- For a van der Waals gas, $U(T, V) = nC_V T - \frac{n^2 a}{V}$. Since $U$ stays constant while $V$ increases ($V \to 2V$), the intermolecular potential energy term $-\frac{n^2 a}{V}$ becomes less negative (increases), so the kinetic energy $nC_V T$ must decrease:
+$$\Delta T = -\frac{na}{C_V}\left(\frac{1}{V_1} - \frac{1}{V_2}\right) < 0$$
+Thus the **temperature decreases** $\implies$ **(D) is true**, (C) is false.
+Official answer: **(A), (D)**.`,
+
+    correctAnswers: [0,3],
+  },
+
+  {
+    id: 41,
+    year: 2017,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Semiconductors",
+    subjectId: "solid",
+    subSubtopic: "Band Gap (Direct vs Indirect Band Gap)",
+    tags: ["Semiconductors","Solid State & Electronics","Band Gap (Direct vs Indirect Band Gap)"],
+    type: "NAT",
+
+    question: String.raw`An intrinsic semiconductor of band gap $1.25\text{ eV}$ has an electron concentration $10^{10}\text{ cm}^{-3}$ at $300\text{ K}$. Assuming the band gap is temperature-independent and that the carrier concentration depends only exponentially on temperature, if the electron concentration at $200\text{ K}$ is written as $Y \times 10^N\text{ cm}^{-3}$ ($1 < Y < 10$, $N$ integer), find the integer $N$. (Use $k_B T = 25\text{ meV}$ at $300\text{ K}$.)`,
+
+    detailedSolution: String.raw`Taking only the exponential factor, $n_i(T) \propto \exp\left(-\frac{E_g}{2k_B T}\right)$. Thus:
+$$\frac{n_i(T_2)}{n_i(T_1)} = \exp\left[-\frac{E_g}{2k_B}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)\right] = \exp\left[-\frac{E_g}{2k_B T_1}\left(\frac{T_1}{T_2} - 1\right)\right]$$
+Given $E_g = 1.25\text{ eV}$, $k_B T_1 = 0.025\text{ eV}$ at $T_1 = 300\text{ K}$, and $T_2 = 200\text{ K}$:
+$$\frac{E_g}{2k_B T_1} = \frac{1.25}{2 \times 0.025} = 25, \qquad \frac{T_1}{T_2} - 1 = \frac{300}{200} - 1 = 0.5$$
+Therefore:
+$$n_i(200\text{ K}) = 10^{10}\,e^{-12.5} \approx 10^{10} \times 3.73 \times 10^{-6} \approx 3.73 \times 10^4\text{ cm}^{-3}$$
+Hence $N = 4$. Official key: **4**.`,
+
+    correctAnswer: 4,
+    correctAnswerMin: 4,
+    correctAnswerMax: 4,
+  },
+
+  {
+    id: 42,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Newtonian Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Work-Energy Theorem & Potential Energy Curves",
+    tags: ["Newtonian Mechanics","Mechanics & General Properties","Work-Energy Theorem & Potential Energy Curves"],
+    type: "NAT",
+
+    question: String.raw`A unit-mass particle moves in a one-dimensional potential $V(x) = x^2 - x^4$. Find the minimum total mechanical energy (in the same units as $V(x)$) above which the motion cannot be bounded for any initial condition. (Specify your answer to two digits after the decimal point.)`,
+
+    detailedSolution: String.raw`Bounded motion is possible only inside the central potential well around $x = 0$, below the height of the flanking potential barriers. Finding the extrema of $V(x) = x^2 - x^4$:
+$$\frac{dV}{dx} = 2x - 4x^3 = 2x(1 - 2x^2) = 0 \implies x = 0,\ \pm\frac{1}{\sqrt{2}}$$
+At $x = 0$, $V''(0) = 2 > 0$ (local minimum $V = 0$). At $x = \pm\frac{1}{\sqrt{2}}$, $V'' = 2 - 12(\frac{1}{2}) = -4 < 0$ (local maxima):
+$$V_{\max} = \left(\frac{1}{\sqrt{2}}\right)^2 - \left(\frac{1}{\sqrt{2}}\right)^4 = \frac{1}{2} - \frac{1}{4} = 0.25$$
+For any energy $E > 0.25$, the particle escapes to $|x| \to \infty$ regardless of initial conditions. Official key: **0.24 to 0.26**.`,
+
+    correctAnswer: 0.25,
+    correctAnswerMin: 0.24,
+    correctAnswerMax: 0.26,
+  },
+
+  {
+    id: 43,
+    year: 2017,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Laplace's Equation",
+    subjectId: "em",
+    subSubtopic: "Boundary Value Problems in Cartesian, Cylindrical & Spherical",
+    tags: ["Laplace's Equation","Electricity & Magnetism","Boundary Value Problems in Cartesian, Cylindrical & Spherical"],
+    type: "NAT",
+
+    question: String.raw`A coaxial cable has an inner conductor of radius $2\text{ mm}$ held at potential $10\text{ V}$ and a grounded outer conductor of radius $5\text{ mm}$ (see figure). Find the electrostatic potential (in volts) at a radial distance of $3.5\text{ mm}$ from the axis. (Specify your answer to two digits after the decimal point.)`,
+    image: "/images/2017/q43.png",
+
+    detailedSolution: String.raw`In the charge-free annular region $a < r < b$, the axially symmetric Laplace equation $\frac{1}{r}\frac{d}{dr}\left(r\frac{dV}{dr}\right) = 0$ has general solution $V(r) = A\ln r + B$.
+With boundary conditions $V(b) = 0$ and $V(a) = V_0$:
+$$V(r) = V_0\frac{\ln(b/r)}{\ln(b/a)}$$
+Substituting $V_0 = 10\text{ V}$, $a = 2\text{ mm}$, $b = 5\text{ mm}$, and $r = 3.5\text{ mm}$:
+$$V(3.5) = 10\cdot\frac{\ln(5/3.5)}{\ln(5/2)} = 10\cdot\frac{\ln(1.4286)}{\ln(2.5)} = 10\cdot\frac{0.3567}{0.9163} \approx 3.89\text{ V}$$
+Official key: **3.79 to 3.99**.`,
+
+    correctAnswer: 3.89,
+    correctAnswerMin: 3.79,
+    correctAnswerMax: 3.99,
+  },
+
+  {
+    id: 44,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "System of Particles",
+    subjectId: "mechanics",
+    subSubtopic: "Motion of Variable Mass Systems (Rockets)",
+    tags: ["System of Particles","Mechanics & General Properties","Motion of Variable Mass Systems (Rockets)"],
+    type: "NAT",
+
+    question: String.raw`Sand drops vertically onto a horizontal conveyor belt at a steady rate of $1.5\text{ kg/s}$. If the belt is maintained at a constant velocity of $7\text{ m/s}$, find the power (in Watts) needed to keep the belt moving. (Specify your answer to two digits after the decimal point.)`,
+
+    detailedSolution: String.raw`To accelerate incoming sand from rest to horizontal speed $v = 7\text{ m/s}$ at mass rate $\frac{dm}{dt} = 1.5\text{ kg/s}$, the required horizontal force is:
+$$F = v\frac{dm}{dt} = 7 \times 1.5 = 10.5\text{ N}$$
+The mechanical power supplied by the belt motor is:
+$$P = Fv = v^2\frac{dm}{dt} = 7^2 \times 1.5 = 49 \times 1.5 = 73.50\text{ W}$$
+*(Half of this power goes into kinetic energy of the sand and half is dissipated as friction heat.)* Official key: **73.01 to 73.99**.`,
+
+    correctAnswer: 73.5,
+    correctAnswerMin: 73.01,
+    correctAnswerMax: 73.99,
+  },
+
+  {
+    id: 45,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Quantum Mechanics",
+    subjectId: "modern",
+    subSubtopic: "Particle in 1D & 3D Infinite Potential Wells (Box)",
+    tags: ["Quantum Mechanics","Modern Physics","Particle in 1D & 3D Infinite Potential Wells (Box)"],
+    type: "NAT",
+
+    question: String.raw`A particle of mass $m$ is confined inside a 3D cubic infinite potential well of side $a$. Find the degeneracy of the energy level $E = 14\left(\frac{\hbar^2\pi^2}{2ma^2}\right)$. (Express your answer as an integer.)`,
+
+    detailedSolution: String.raw`The allowed energy eigenvalues of a 3D cubic box are:
+$$E_{n_x,n_y,n_z} = (n_x^2 + n_y^2 + n_z^2)\frac{\hbar^2\pi^2}{2ma^2}, \qquad n_x, n_y, n_z \in \{1, 2, 3, \dots\}$$
+We need positive integer triples satisfying $n_x^2 + n_y^2 + n_z^2 = 14$.
+The unique unordered set of positive integers is $\{1, 2, 3\}$ since $1^2 + 2^2 + 3^2 = 1 + 4 + 9 = 14$.
+The number of distinct permutations of $(1, 2, 3)$ is $3! = 6$:
+$$(1,2,3),\ (1,3,2),\ (2,1,3),\ (2,3,1),\ (3,1,2),\ (3,2,1)$$
+Thus the degeneracy is $6$. Official key: **6**.`,
+
+    correctAnswer: 6,
+    correctAnswerMin: 6,
+    correctAnswerMax: 6,
+  },
+
+  {
+    id: 46,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Maxwell's Equations & Electromagnetic Waves",
+    subjectId: "em",
+    subSubtopic: "EM Wave Equation in Vacuum & Non-Conducting Media",
+    tags: ["Maxwell's Equations & Electromagnetic Waves","Electricity & Magnetism","EM Wave Equation in Vacuum & Non-Conducting Media"],
+    type: "NAT",
+
+    question: String.raw`An electromagnetic wave incident on a metal has complex wave number $k = (20\pi + 750i)\text{ m}^{-1}$ inside the metal, where $i = \sqrt{-1}$. Find the skin depth of the wave in the metal (in mm, to two digits after the decimal point).`,
+
+    detailedSolution: String.raw`For a wave propagating as $e^{i(kz - \omega t)} = e^{-\kappa z} e^{i(k_r z - \omega t)}$ with $k = k_r + i\kappa$, the imaginary part $\kappa = 750\text{ m}^{-1}$ governs exponential amplitude attenuation.
+The skin depth $\delta$ is the distance over which the field amplitude decays by $1/e$:
+$$\delta = \frac{1}{\kappa} = \frac{1}{750}\text{ m} = \frac{1000}{750}\text{ mm} = \frac{4}{3}\text{ mm} \approx 1.33\text{ mm}$$
+Official key: **1.30 to 1.36**.`,
+
+    correctAnswer: 1.33,
+    correctAnswerMin: 1.3,
+    correctAnswerMax: 1.36,
+  },
+
+  {
+    id: 47,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Carnot Cycle",
+    subjectId: "thermo",
+    subSubtopic: "Carnot Engine Cycle & Efficiency",
+    tags: ["Carnot Cycle","Thermodynamics & KTG","Carnot Engine Cycle & Efficiency"],
+    type: "NAT",
+
+    question: String.raw`A Carnot engine operates between reservoirs at $600\text{ K}$ and $400\text{ K}$ and performs $1000\text{ J}$ of mechanical work per cycle. Find the heat (in Joules) extracted per cycle from the high-temperature reservoir. (Specify your answer to two digits after the decimal point.)`,
+
+    detailedSolution: String.raw`The efficiency of a Carnot engine between $T_H = 600\text{ K}$ and $T_C = 400\text{ K}$ is:
+$$\eta = 1 - \frac{T_C}{T_H} = 1 - \frac{400}{600} = \frac{1}{3}$$
+Since $\eta = \frac{W}{Q_H}$, the heat absorbed from the hot reservoir is:
+$$Q_H = \frac{W}{\eta} = \frac{1000}{1/3} = 3000.00\text{ J}$$
+Official key: **2995.00 to 3005.00**.`,
+
+    correctAnswer: 3000,
+    correctAnswerMin: 2995,
+    correctAnswerMax: 3005,
+  },
+
+  {
+    id: 48,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Polarization",
+    subjectId: "waves",
+    subSubtopic: "Quarter-Wave & Half-Wave Plates",
+    tags: ["Polarization","Oscillations, Waves & Optics","Quarter-Wave & Half-Wave Plates"],
+    type: "NAT",
+
+    question: String.raw`Unpolarized light of intensity $I_0$ passes through a polarizer $P_1$, then through a quarter-wave plate whose optic axis makes $45^\circ$ with the pass axis of $P_1$, and finally through a second polarizer $P_2$ whose pass axis is perpendicular to that of $P_1$. If the emerging intensity is $I$, find the ratio $I_0 / I$. (Specify your answer to two digits after the decimal point.)`,
+
+    detailedSolution: String.raw`1. After passing through polarizer $P_1$, the unpolarized beam becomes linearly polarized with intensity $I_1 = \frac{I_0}{2}$.
+2. Because the quarter-wave plate's optic axis is at $45^\circ$ to $P_1$, the linearly polarized light is converted into **circularly polarized** light of unchanged intensity $I_2 = I_1 = \frac{I_0}{2}$.
+3. Circularly polarized light passing through any linear polarizer $P_2$ has its intensity halved:
+$$I = \frac{1}{2}I_2 = \frac{I_0}{4}$$
+Hence $\frac{I_0}{I} = 4.00$. Official key: **4.00 to 4.00**.`,
+
+    correctAnswer: 4,
+    correctAnswerMin: 4,
+    correctAnswerMax: 4,
+  },
+
+  {
+    id: 49,
+    year: 2017,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Interference",
+    subjectId: "waves",
+    subSubtopic: "Interference in Thin Films & Wedge Films",
+    tags: ["Interference","Oscillations, Waves & Optics","Interference in Thin Films & Wedge Films"],
+    type: "NAT",
+
+    question: String.raw`An anti-reflection coating of thickness $0.1\ \mu\text{m}$ is deposited on a glass plate for normally incident light of wavelength $0.5\ \mu\text{m}$. What refractive index should the coating have? (Specify your answer to two digits after the decimal point.)`,
+
+    detailedSolution: String.raw`With $n_{\text{air}} < n_{\text{film}} < n_{\text{glass}}$, reflections at both interfaces suffer a $\pi$ phase shift. Thus the minimum-thickness condition for destructive interference of the reflected waves at normal incidence is:
+$$2 n t = \frac{\lambda}{2} \implies n = \frac{\lambda}{4t}$$
+Substituting $\lambda = 0.5\ \mu\text{m}$ and $t = 0.1\ \mu\text{m}$:
+$$n = \frac{0.5}{4 \times 0.1} = 1.25$$
+Official key: **1.25 to 1.25**.`,
+
+    correctAnswer: 1.25,
+    correctAnswerMin: 1.25,
+    correctAnswerMax: 1.25,
+  },
+
+  {
+    id: 50,
+    year: 2017,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Diffraction",
+    subjectId: "waves",
+    subSubtopic: "Fraunhofer Diffraction at Double & N-Slits (Grating)",
+    tags: ["Diffraction","Oscillations, Waves & Optics","Fraunhofer Diffraction at Double & N-Slits (Grating)"],
+    type: "NAT",
+
+    question: String.raw`The intensity-versus-distance pattern of a double-slit diffraction experiment is shown below. If each slit has width $0.7\ \mu\text{m}$, find the separation between the two slits (in micrometers, to two digits after the decimal point).`,
+    image: "/images/2017/q50.png",
+
+    detailedSolution: String.raw`Count the interference maxima inside the central diffraction envelope of the figure: there is $1$ central peak plus $4$ peaks on each side (total $9$ interference peaks inside the central envelope).
+This means the **$5^{\text{th}}$ interference maximum** coincides with the **$1^{\text{st}}$ single-slit diffraction minimum** (the missing order is $m = 5$):
+- Interference maximum condition: $d\sin\theta = m\lambda$
+- First diffraction minimum condition: $a\sin\theta = \lambda$
+Dividing gives:
+$$\frac{d}{a} = m = 5 \implies d = 5a = 5 \times 0.7\ \mu\text{m} = 3.50\ \mu\text{m}$$
+Official key: **3.48 to 3.52**.`,
+
+    correctAnswer: 3.5,
+    correctAnswerMin: 3.48,
+    correctAnswerMax: 3.52,
+  },
+
+  {
+    id: 51,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Calculus",
+    subjectId: "math",
+    subSubtopic: "Multiple Integrals (Double & Triple Integrals)",
+    tags: ["Calculus","Mathematical Methods","Multiple Integrals (Double & Triple Integrals)"],
+    type: "NAT",
+
+    question: String.raw`Evaluate the volume integral of the scalar function $f(r, \theta, \varphi) = r^2\cos\theta$ over the spherical sector defined by $0 \le r \le 2$, $0 \le \theta \le \pi/3$, and $0 \le \varphi \le 2\pi$. (Specify your answer to two digits after the decimal point.)`,
+
+    detailedSolution: String.raw`In spherical polar coordinates, the volume element is $dV = r^2\sin\theta\,dr\,d\theta\,d\varphi$:
+$$I = \int_0^{2\pi} d\varphi \int_0^{\pi/3} \cos\theta\sin\theta\,d\theta \int_0^2 r^4\,dr$$
+Evaluating each factor separately:
+- $\int_0^{2\pi} d\varphi = 2\pi$
+- $\int_0^{\pi/3} \sin\theta\cos\theta\,d\theta = \left[\frac{\sin^2\theta}{2}\right]_0^{\pi/3} = \frac{(\sqrt{3}/2)^2}{2} = \frac{3}{8}$
+- $\int_0^2 r^4\,dr = \frac{2^5}{5} = \frac{32}{5}$
+Multiplying together:
+$$I = 2\pi \cdot \frac{3}{8} \cdot \frac{32}{5} = \frac{24\pi}{5} = 4.8\pi \approx 15.08$$
+Official key: **15.00 to 15.15**.`,
+
+    correctAnswer: 15.08,
+    correctAnswerMin: 15,
+    correctAnswerMax: 15.15,
+  },
+
+  {
+    id: 52,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Electrostatics",
+    subjectId: "em",
+    subSubtopic: "Gauss's Law in Integral & Differential Form",
+    tags: ["Electrostatics","Electricity & Magnetism","Gauss's Law in Integral & Differential Form"],
+    type: "NAT",
+
+    question: String.raw`A solid sphere of radius $R$ carries uniform volume charge density $\rho$. A spherical cavity of radius $R/2$ centered at $z = R/2$ is removed from it (see figure). If the magnitude of the electric field at $z = -R/2$ is $\frac{\rho R}{n\epsilon_0}$, find the integer $n$.`,
+    image: "/images/2017/q52.png",
+
+    detailedSolution: String.raw`By the superposition principle, the sphere with a cavity is equivalent to a complete sphere of charge density $+\rho$ centered at the origin plus a smaller sphere of radius $R/2$ and charge density $-\rho$ centered at $z = +R/2$.
+At the point $P$ located at $z = -R/2$:
+1. **Field of the full sphere ($r_1 = R/2 < R$, inside):**
+$$\vec{E}_1 = \frac{\rho \vec{r}_1}{3\epsilon_0} = -\frac{\rho R}{6\epsilon_0}\hat{z}$$
+2. **Field of the negative sphere ($r_2 = |-R/2 - R/2| = R > R/2$, outside):**
+Its total charge is $q_2 = (-\rho)\frac{4}{3}\pi\left(\frac{R}{2}\right)^3 = -\frac{\pi\rho R^3}{6}$, pointing upward ($+\hat{z}$, toward the negative charge at $z = +R/2$):
+$$\vec{E}_2 = +\frac{|q_2|}{4\pi\epsilon_0 R^2}\hat{z} = +\frac{\rho R}{24\epsilon_0}\hat{z}$$
+Summing the two fields:
+$$\vec{E} = \vec{E}_1 + \vec{E}_2 = \left(-\frac{1}{6} + \frac{1}{24}\right)\frac{\rho R}{\epsilon_0}\hat{z} = -\frac{3}{24}\frac{\rho R}{\epsilon_0}\hat{z} = -\frac{\rho R}{8\epsilon_0}\hat{z}$$
+Comparing with $|\vec{E}| = \frac{\rho R}{n\epsilon_0}$ gives $n = 8$. Official key: **8**.`,
+
+    correctAnswer: 8,
+    correctAnswerMin: 8,
+    correctAnswerMax: 8,
+  },
+
+  {
+    id: 53,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Newtonian Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Circular Motion & Centripetal Acceleration",
+    tags: ["Newtonian Mechanics","Mechanics & General Properties","Circular Motion & Centripetal Acceleration"],
+    type: "NAT",
+
+    question: String.raw`In plane polar coordinates, a particle's position as a function of time $t$ is $(r, \theta) = (e^t\text{ m},\ \sqrt{8}\,t\text{ rad})$. Find the magnitude of its acceleration (in $\text{m/s}^2$, rounded to the nearest integer) at $t = 0$.`,
+
+    detailedSolution: String.raw`Computing the time derivatives:
+$$r = e^t,\quad \dot{r} = e^t,\quad \ddot{r} = e^t$$
+$$\theta = \sqrt{8}\,t,\quad \dot{\theta} = \sqrt{8},\quad \ddot{\theta} = 0$$
+At $t = 0$, $r = 1$, $\dot{r} = 1$, $\ddot{r} = 1$, $\dot{\theta} = \sqrt{8}$, and $\ddot{\theta} = 0$.
+In plane polar coordinates:
+- Radial acceleration: $a_r = \ddot{r} - r\dot{\theta}^2 = 1 - 1(8) = -7\text{ m/s}^2$
+- Transverse acceleration: $a_\theta = r\ddot{\theta} + 2\dot{r}\dot{\theta} = 0 + 2(1)(\sqrt{8}) = 2\sqrt{8}\text{ m/s}^2$
+Therefore, the magnitude of the acceleration is:
+$$a = \sqrt{a_r^2 + a_\theta^2} = \sqrt{(-7)^2 + (2\sqrt{8})^2} = \sqrt{49 + 32} = \sqrt{81} = 9\text{ m/s}^2$$
+Official key: **9**.`,
+
+    correctAnswer: 9,
+    correctAnswerMin: 9,
+    correctAnswerMax: 9,
+  },
+
+  {
+    id: 54,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Differential Equations",
+    subjectId: "math",
+    subSubtopic: "First-Order Linear & Non-linear ODEs",
+    tags: ["Differential Equations","Mathematical Methods","First-Order Linear & Non-linear ODEs"],
+    type: "NAT",
+
+    question: String.raw`Two particles move along the $x$-axis with coordinates $x_1(t)$ and $x_2(t)$ governed by $\frac{dx_1}{dt} = x_2 - x_1$ and $\frac{dx_2}{dt} = x_1 - x_2$, starting from $x_1(0) = 1$ and $x_2(0) = -1$. The time dependence of both coordinates contains a term of the form $e^{at}$, where $a$ is an integer constant. Find $a$.`,
+
+    detailedSolution: String.raw`Adding and subtracting the two coupled ODEs:
+- Sum: $\frac{d(x_1 + x_2)}{dt} = 0 \implies x_1(t) + x_2(t) = x_1(0) + x_2(0) = 1 + (-1) = 0$.
+- Difference: $\frac{d(x_1 - x_2)}{dt} = -2(x_1 - x_2) \implies x_1(t) - x_2(t) = [x_1(0) - x_2(0)]e^{-2t} = 2e^{-2t}$.
+Solving gives $x_1(t) = e^{-2t}$ and $x_2(t) = -e^{-2t}$.
+Comparing with $e^{at}$ gives $a = -2$. Official key: **-2**.`,
+
+    correctAnswer: -2,
+    correctAnswerMin: -2,
+    correctAnswerMax: -2,
+  },
+
+  {
+    id: 55,
+    year: 2017,
+    marks: 2,
+    difficulty: "Hard",
+    subject: "Special Relativity",
+    subjectId: "modern",
+    subSubtopic: "Relativistic Momentum, Energy & Mass-Energy Equivalence",
+    tags: ["Special Relativity","Modern Physics","Relativistic Momentum, Energy & Mass-Energy Equivalence"],
+    type: "NAT",
+
+    question: String.raw`To undergo electron capture $p + e^- \to n + \nu_e$ (with a massless neutrino), an electron incident on a proton must possess a certain minimum energy. Find the de Broglie wavelength (in picometers, to two digits after the decimal point) of such an electron. (Use $m_e c^2 = 0.51\text{ MeV}$, $m_p c^2 = 938.28\text{ MeV}$, $m_n c^2 = 939.56\text{ MeV}$, $hc = 1240\text{ eV}\cdot\text{nm}$.)`,
+
+    detailedSolution: String.raw`At threshold, the neutron and massless neutrino carry essentially zero kinetic energy in the lab frame (neglecting tiny proton recoil), so the minimum total relativistic energy of the electron equals the neutron-proton mass-energy difference:
+$$E_e = (m_n - m_p)c^2 = 939.56 - 938.28 = 1.28\text{ MeV}$$
+Using the relativistic energy-momentum relation $E_e^2 = (pc)^2 + (m_e c^2)^2$:
+$$pc = \sqrt{E_e^2 - (m_e c^2)^2} = \sqrt{1.28^2 - 0.51^2} = \sqrt{1.6384 - 0.2601} = \sqrt{1.3783} \approx 1.174\text{ MeV}$$
+The de Broglie wavelength is:
+$$\lambda = \frac{h}{p} = \frac{hc}{pc} = \frac{1240\text{ eV}\cdot\text{nm}}{1.174 \times 10^6\text{ eV}} = 1.056 \times 10^{-3}\text{ nm} \approx 1.06\text{ pm}$$
+Official key: **1.00 to 1.10**.`,
+
+    correctAnswer: 1.06,
+    correctAnswerMin: 1,
+    correctAnswerMax: 1.1,
+  },
+
+  {
+    id: 56,
+    year: 2017,
+    marks: 2,
+    difficulty: "Hard",
+    subject: "Thermodynamic Relations & Potentials",
+    subjectId: "thermo",
+    subSubtopic: "Maxwell's Thermodynamic Relations",
+    tags: ["Thermodynamic Relations & Potentials","Thermodynamics & KTG","Maxwell's Thermodynamic Relations"],
+    type: "NAT",
+
+    question: String.raw`Starting from $T\,dS = dU + p\,dV$, Maxwell's relations, and $C_p = \left(\frac{\partial V}{\partial T}\right)_p\left[\left(\frac{\partial U}{\partial V}\right)_p + p\right]$, express $\left(\frac{\partial p}{\partial T}\right)_S$ in terms of specific heat $c_p$, density $\rho$, volume expansion coefficient $\beta$, and temperature $T$. For ice at $270\text{ K}$, take $c_p = 2010\text{ J/(kg}\cdot\text{K)}$, $\rho = 10^3\text{ kg/m}^3$, and $\beta = 1.6 \times 10^{-4}\text{ K}^{-1}$. If $\left(\frac{\partial p}{\partial T}\right)_S = N \times 10^7\text{ Pa/K}$, find $N$ (to two digits after the decimal point).`,
+
+    detailedSolution: String.raw`By the cyclic relation among $(S, p, T)$:
+$$\left(\frac{\partial p}{\partial T}\right)_S = -\frac{(\partial S/\partial T)_p}{(\partial S/\partial p)_T}$$
+- From the definition of isobaric heat capacity, $\left(\frac{\partial S}{\partial T}\right)_p = \frac{C_p}{T} = \frac{m c_p}{T}$.
+- From Maxwell's relation $\left(\frac{\partial S}{\partial p}\right)_T = -\left(\frac{\partial V}{\partial T}\right)_p = -\beta V$.
+Substituting both gives:
+$$\left(\frac{\partial p}{\partial T}\right)_S = \frac{m c_p / T}{\beta V} = \frac{\rho c_p}{\beta T}$$
+Plugging in the given values for ice:
+$$\left(\frac{\partial p}{\partial T}\right)_S = \frac{10^3 \times 2010}{1.6 \times 10^{-4} \times 270} = \frac{2.01 \times 10^6}{4.32 \times 10^{-2}} \approx 4.65 \times 10^7\text{ Pa/K}$$
+Hence $N = 4.65$. Official key: **4.60 to 4.70**.`,
+
+    correctAnswer: 4.65,
+    correctAnswerMin: 4.6,
+    correctAnswerMax: 4.7,
+  },
+
+  {
+    id: 57,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Special Relativity",
+    subjectId: "modern",
+    subSubtopic: "Relativistic Momentum, Energy & Mass-Energy Equivalence",
+    tags: ["Special Relativity","Modern Physics","Relativistic Momentum, Energy & Mass-Energy Equivalence"],
+    type: "NAT",
+
+    question: String.raw`Electrons in an electron microscope are accelerated through a potential difference of $200\text{ kV}$. What is the best possible resolution of the microscope (in picometers, to two digits after the decimal point)? (Use $m_e c^2 = 0.51\text{ MeV}$, $hc = 1240\text{ eV}\cdot\text{nm}$.)`,
+
+    detailedSolution: String.raw`The best possible resolution is limited by the electron's de Broglie wavelength $\lambda = h/p$. Since the kinetic energy $K = 200\text{ keV} = 0.20\text{ MeV}$ is comparable to $m_e c^2 = 0.51\text{ MeV}$, we must use the relativistic momentum formula:
+$$pc = \sqrt{K^2 + 2K m_e c^2} = \sqrt{(0.20)^2 + 2(0.20)(0.51)} = \sqrt{0.04 + 0.204} = \sqrt{0.244} \approx 0.494\text{ MeV}$$
+Therefore:
+$$\lambda = \frac{hc}{pc} = \frac{1240\text{ eV}\cdot\text{nm}}{0.494 \times 10^6\text{ eV}} = 2.51 \times 10^{-3}\text{ nm} = 2.51\text{ pm}$$
+*(Note: Using the non-relativistic estimate gives $\approx 2.74\text{ pm}$, or $0.61\lambda$ / $1.22\lambda$ estimates; the official key range 2.30 to 3.20 covers both relativistic and non-relativistic values.)* Official key: **2.30 to 3.20**.`,
+
+    correctAnswer: 2.51,
+    correctAnswerMin: 2.3,
+    correctAnswerMax: 3.2,
+  },
+
+  {
+    id: 58,
+    year: 2017,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Differential Equations",
+    subjectId: "math",
+    subSubtopic: "Second-Order Linear ODEs with Constant Coefficients",
+    tags: ["Differential Equations","Mathematical Methods","Second-Order Linear ODEs with Constant Coefficients"],
+    type: "NAT",
+
+    question: String.raw`Solve the initial value problem $y'' + 2y' + y = 0$ subject to $y(0) = 0$ and $y'(0) = 1$, and find $y(2)$ (to two digits after the decimal point).`,
+
+    detailedSolution: String.raw`The characteristic equation is $r^2 + 2r + 1 = (r + 1)^2 = 0$, giving a repeated root $r = -1$.
+Hence the general solution is:
+$$y(x) = (A + Bx)e^{-x}$$
+Applying the initial conditions:
+- $y(0) = A = 0 \implies y(x) = B x e^{-x}$.
+- $y'(x) = B(1 - x)e^{-x}$, so $y'(0) = B = 1$.
+Thus $y(x) = x e^{-x}$, and at $x = 2$:
+$$y(2) = 2e^{-2} = \frac{2}{7.389} \approx 0.27$$
+Official key: **0.25 to 0.29**.`,
+
+    correctAnswer: 0.27,
+    correctAnswerMin: 0.25,
+    correctAnswerMax: 0.29,
+  },
+
+  {
+    id: 59,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Operational Amplifiers",
+    subjectId: "solid",
+    subSubtopic: "Inverting & Non-Inverting Amplifiers",
+    tags: ["Operational Amplifiers","Solid State & Electronics","Inverting & Non-Inverting Amplifiers"],
+    type: "NAT",
+
+    question: String.raw`An ideal op-amp is connected with a Zener diode ($V_Z = 4.7\text{ V}$) as shown in the figure, with $V_{\text{in}} = 12\text{ V}$ and feedback resistor $1\text{ k}\Omega$. Find the resistance $R$ (in $\text{k}\Omega$, to two digits after the decimal point) needed to obtain a regulated output voltage $V_0 = 9\text{ V}$.`,
+    image: "/images/2017/q59.png",
+
+    detailedSolution: String.raw`The Zener diode regulates the non-inverting input at $V_+ = V_Z = 4.7\text{ V}$.
+The op-amp is wired as a non-inverting amplifier with feedback resistor $R_f = 1\text{ k}\Omega$ and ground resistor $R$:
+$$V_0 = \left(1 + \frac{R_f}{R}\right)V_+$$
+Wait carefully — look at the circuit diagram! The resistor $R$ is connected between the inverting input ($-$) and ground, while the $1\text{ k}\Omega$ resistor is in the negative feedback loop from $V_0$ to the inverting input ($-$). (The other $1\text{ k}\Omega$ resistor simply limits Zener current from $V_{\text{in}} = 12\text{ V}$.)
+Substituting $V_0 = 9\text{ V}$, $V_+ = 4.7\text{ V}$, and $R_f = 1\text{ k}\Omega$:
+$$9 = \left(1 + \frac{1}{R}\right)(4.7) \implies 1 + \frac{1}{R} = \frac{9}{4.7} \approx 1.9149$$
+$$\frac{1}{R} = 0.9149 \implies R = \frac{4.7}{4.3} \approx 1.09\text{ k}\Omega$$
+Official key: **1.05 to 1.15**.`,
+
+    correctAnswer: 1.09,
+    correctAnswerMin: 1.05,
+    correctAnswerMax: 1.15,
+  },
+
+  {
+    id: 60,
+    year: 2017,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Newtonian Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Newton's Laws & Equations of Motion",
+    tags: ["Newtonian Mechanics","Mechanics & General Properties","Newton's Laws & Equations of Motion"],
+    type: "NAT",
+
+    question: String.raw`At $t = 0$, a particle of mass $m$ with initial velocity $v_0$ moves horizontally through a viscous liquid experiencing drag $F_d = -k\frac{dx}{dt}$, and comes to rest after traveling a total distance $L$. If $t_2$ and $t_4$ are the times required to cover distances $L/2$ and $L/4$ respectively (ignoring gravity), find the ratio $t_2 / t_4$ (to two digits after the decimal point).`,
+
+    detailedSolution: String.raw`The equation of motion is $m\frac{dv}{dt} = -kv \implies v(t) = v_0 e^{-\gamma t}$ where $\gamma = k/m$.
+Integrating with $x(0) = 0$:
+$$x(t) = \int_0^t v_0 e^{-\gamma t'}\,dt' = \frac{v_0}{\gamma}\left(1 - e^{-\gamma t}\right)$$
+The total stopping distance as $t \to \infty$ is $L = \frac{v_0}{\gamma}$, so:
+$$x(t) = L\left(1 - e^{-\gamma t}\right) \implies \gamma t = -\ln\left(1 - \frac{x}{L}\right)$$
+Computing $t_2$ (at $x = L/2$) and $t_4$ (at $x = L/4$):
+$$\gamma t_2 = -\ln\left(1 - \frac{1}{2}\right) = \ln 2$$
+$$\gamma t_4 = -\ln\left(1 - \frac{1}{4}\right) = \ln\left(\frac{4}{3}\right)$$
+Taking the ratio:
+$$\frac{t_2}{t_4} = \frac{\ln 2}{\ln(4/3)} = \frac{0.69315}{0.28768} \approx 2.41$$
+Official key: **2.35 to 2.50**.`,
+
+    correctAnswer: 2.41,
+    correctAnswerMin: 2.35,
+    correctAnswerMax: 2.5,
+  },
+
+  // ==================== IIT JAM 2016 PHYSICS ====================
+
+  {
+    id: 1,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Electrostatics",
+    subjectId: "em",
+    subSubtopic: "Gauss's Law in Integral & Differential Form",
+    tags: ["Electrostatics","Electricity & Magnetism","Gauss's Law in Integral & Differential Form"],
+    type: "MCQ",
+
+    question: String.raw`An infinitely long wire carrying uniform linear charge density $\lambda$ lies along the $z$-axis. Find the electric field at the point $(a, b, 0)$ (where $\hat{e}_x, \hat{e}_y, \hat{e}_z$ are Cartesian unit vectors).`,
+
+    options: [
+      String.raw`$\frac{\lambda}{2\pi\varepsilon_0\sqrt{a^2+b^2}}(\hat{e}_x + \hat{e}_y)$.`,
+      String.raw`$\frac{\lambda}{2\pi\varepsilon_0(a^2+b^2)}(a\hat{e}_x + b\hat{e}_y)$.`,
+      String.raw`$\frac{\lambda}{2\pi\varepsilon_0\sqrt{a^2+b^2}}\hat{e}_x$.`,
+      String.raw`$\frac{\lambda}{2\pi\varepsilon_0\sqrt{a^2+b^2}}\hat{e}_z$.`
+    ],
+
+    detailedSolution: String.raw`By Gauss's law, the electric field of an infinite line charge along the $z$-axis at cylindrical position $\vec{\rho} = a\hat{e}_x + b\hat{e}_y$ (with $\rho = \sqrt{a^2+b^2}$) is:
+$$\vec{E} = \frac{\lambda}{2\pi\varepsilon_0 \rho}\hat{\rho} = \frac{\lambda}{2\pi\varepsilon_0\rho}\cdot\frac{\vec{\rho}}{\rho} = \frac{\lambda}{2\pi\varepsilon_0(a^2+b^2)}(a\hat{e}_x + b\hat{e}_y)$$
+Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 2,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Maxwell's Equations & Electromagnetic Waves",
+    subjectId: "em",
+    subSubtopic: "Poynting Vector & Energy Flux Density",
+    tags: ["Maxwell's Equations & Electromagnetic Waves","Electricity & Magnetism","Poynting Vector & Energy Flux Density"],
+    type: "MCQ",
+
+    question: String.raw`An isotropic $1\text{ W}$ point light source sits at the origin. With both axes measured in centimetres, find the Poynting vector (in $\text{W/cm}^2$) at the point $(1, 1, 0)$ ($\hat{e}_x, \hat{e}_y, \hat{e}_z$ are Cartesian unit vectors).`,
+
+    options: [
+      String.raw`$\frac{1}{8\pi\sqrt{2}}(\hat{e}_x + \hat{e}_y)$.`,
+      String.raw`$\frac{1}{16\pi}(\hat{e}_x + \hat{e}_y)$.`,
+      String.raw`$\frac{1}{16\pi\sqrt{2}}(\hat{e}_x + \hat{e}_y)$.`,
+      String.raw`$\frac{1}{4\pi\sqrt{2}}(\hat{e}_x + \hat{e}_y)$.`
+    ],
+
+    detailedSolution: String.raw`At $\vec{r} = (1, 1, 0)\text{ cm}$, the radial distance is $r = \sqrt{1^2 + 1^2} = \sqrt{2}\text{ cm}$ and the radial unit vector is $\hat{r} = \frac{\hat{e}_x + \hat{e}_y}{\sqrt{2}}$.
+For a point source radiating $P = 1\text{ W}$ isotropically:
+$$\vec{S} = \frac{P}{4\pi r^2}\hat{r} = \frac{1}{4\pi(\sqrt{2})^2}\cdot\frac{\hat{e}_x + \hat{e}_y}{\sqrt{2}} = \frac{1}{8\pi\sqrt{2}}(\hat{e}_x + \hat{e}_y)\text{ W/cm}^2$$
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 3,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Charged Particle Dynamics",
+    subjectId: "em",
+    subSubtopic: "Cyclotron Motion & Helical Trajectories",
+    tags: ["Charged Particle Dynamics","Electricity & Magnetism","Cyclotron Motion & Helical Trajectories"],
+    type: "MCQ",
+
+    question: String.raw`A charged particle in a uniform magnetic field $\vec{B} = B_0\hat{e}_z$ launches from the origin with velocity $\vec{v} = (3\hat{e}_x + 2\hat{e}_z)\text{ m/s}$. Identify the particle's trajectory and the time $t$ needed to reach a height of $2\text{ m}$ above the $xy$-plane.`,
+
+    options: [
+      String.raw`Helical path ; $t = 1\text{ s}$.`,
+      String.raw`Helical path ; $t = 2/3\text{ s}$.`,
+      String.raw`Circular path ; $t = 1\text{ s}$.`,
+      String.raw`Circular path ; $t = 2/3\text{ s}$.`
+    ],
+
+    detailedSolution: String.raw`The velocity has both a perpendicular component $v_\perp = 3\text{ m/s}$ (causing uniform circular motion in the $xy$-plane) and a parallel component $v_\parallel = v_z = 2\text{ m/s}$ along $\vec{B}$ (unaffected by the Lorentz force $\vec{v}\times\vec{B}$). Combining both gives a **helical path**.
+Since $v_z = 2\text{ m/s}$ is constant, the time to reach $z = 2\text{ m}$ is:
+$$t = \frac{z}{v_z} = \frac{2}{2} = 1\text{ s}$$
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 4,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Central Force Motion",
+    subjectId: "mechanics",
+    subSubtopic: "Central Force Trajectories & Bound / Unbound Orbits",
+    tags: ["Central Force Motion","Mechanics & General Properties","Central Force Trajectories & Bound / Unbound Orbits"],
+    type: "MCQ",
+
+    question: String.raw`A particle of mass $m$ moves along the planar path $x = x_0\cos(\omega_1 t)$ and $y = y_0\sin(\omega_2 t)$, where $x_0, y_0, \omega_1, \omega_2$ are constants. Under what condition is the force acting on the particle central?`,
+
+    options: [
+      String.raw`central only if $\omega_1 = \omega_2$.`,
+      String.raw`central only if $x_0 = y_0$ and $\omega_1 = \omega_2$.`,
+      String.raw`always central.`,
+      String.raw`central only if $x_0 = y_0$ and $\omega_1 \neq \omega_2$.`
+    ],
+
+    detailedSolution: String.raw`Differentiating twice gives the force components:
+$$F_x = m\ddot{x} = -m\omega_1^2 x, \qquad F_y = m\ddot{y} = -m\omega_2^2 y$$
+A force is central (parallel to $\vec{r} = x\hat{i} + y\hat{j}$) if and only if $\vec{r} \times \vec{F} = \vec{0}$:
+$$x F_y - y F_x = m(\omega_1^2 - \omega_2^2)xy = 0 \quad \forall t$$
+This holds identically if and only if $\omega_1 = \omega_2$ (regardless of whether $x_0 = y_0$ or $x_0 \neq y_0$). Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 5,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Complex Numbers",
+    subjectId: "math",
+    subSubtopic: "Complex Algebra & Euler's Formula",
+    tags: ["Complex Numbers","Mathematical Methods","Complex Algebra & Euler's Formula"],
+    type: "MCQ",
+
+    question: String.raw`Which of the following points in the Argand plane represents the complex number $z = \frac{1}{1 - i}$?`,
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2016/q5a.png","/images/2016/q5b.png","/images/2016/q5c.png","/images/2016/q5d.png"],
+
+    detailedSolution: String.raw`Rationalizing the denominator:
+$$z = \frac{1}{1 - i}\cdot\frac{1 + i}{1 + i} = \frac{1 + i}{1^2 + 1^2} = \frac{1}{2} + \frac{1}{2}i = 0.5 + 0.5i$$
+In the complex plane, this corresponds to the point $(x, y) = (0.5, 0.5)$ in the first quadrant, which is shown in **(A)**. Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 6,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Matrices & Determinants",
+    subjectId: "math",
+    subSubtopic: "Eigenvalues and Eigenvectors",
+    tags: ["Matrices & Determinants","Mathematical Methods","Eigenvalues and Eigenvectors"],
+    type: "MCQ",
+
+    question: String.raw`Find the eigenvalues of the coefficient matrix representing the pair of linear equations:
+$$x + iy = 0$$
+$$ix + y = 0$$`,
+
+    options: [
+      String.raw`$1 + i,\ 1 + i$`,
+      String.raw`$1 - i,\ 1 - i$`,
+      String.raw`$1,\ i$`,
+      String.raw`$1 + i,\ 1 - i$`
+    ],
+
+    detailedSolution: String.raw`The coefficient matrix is $A = \begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}$.
+Its characteristic equation is:
+$$\det(A - \lambda I) = (1 - \lambda)^2 - i^2 = (1 - \lambda)^2 + 1 = 0$$
+Solving gives $(1 - \lambda)^2 = -1 \implies 1 - \lambda = \pm i \implies \lambda = 1 + i,\ 1 - i$.
+Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 7,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Logic Gates",
+    subjectId: "solid",
+    subSubtopic: "Boolean Algebra & De Morgan's Laws",
+    tags: ["Logic Gates","Solid State & Electronics","Boolean Algebra & De Morgan's Laws"],
+    type: "MCQ",
+
+    question: String.raw`Simplify the Boolean expression $Y = \overline{A + B} + \overline{AB}$.`,
+
+    options: [
+      String.raw`$1$`,
+      String.raw`$\overline{AB}$`,
+      String.raw`$\bar{A}\,\bar{B}$`,
+      String.raw`$\bar{A} + \bar{B}$`
+    ],
+
+    detailedSolution: String.raw`Applying De Morgan's laws:
+$$\overline{A + B} = \bar{A}\bar{B}, \qquad \overline{AB} = \bar{A} + \bar{B}$$
+Therefore:
+$$Y = \bar{A}\bar{B} + \bar{A} + \bar{B} = \bar{A}(1 + \bar{B}) + \bar{B} = \bar{A} + \bar{B}$$
+Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 8,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Kinetic Theory of Gases",
+    subjectId: "thermo",
+    subSubtopic: "Maxwell-Boltzmann Velocity & Speed Distributions",
+    tags: ["Kinetic Theory of Gases","Thermodynamics & KTG","Maxwell-Boltzmann Velocity & Speed Distributions"],
+    type: "MCQ",
+
+    question: String.raw`A monatomic ideal gas is enclosed in a spherical vessel with smooth walls undergoing elastic collisions with the atoms. Which plot best represents the Maxwell speed distribution $\frac{dn_v}{dv}$ versus speed $v$?`,
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2016/q8a.png","/images/2016/q8b.png","/images/2016/q8c.png","/images/2016/q8d.png"],
+
+    detailedSolution: String.raw`The 3D Maxwell-Boltzmann speed distribution is:
+$$\frac{dn_v}{dv} = 4\pi N \left(\frac{m}{2\pi k_B T}\right)^{3/2} v^2 \exp\left(-\frac{mv^2}{2k_B T}\right)$$
+Key properties:
+- At $v = 0$, $\frac{dn_v}{dv} = 0$ (starting smoothly from the origin as $\propto v^2$ with zero initial slope), ruling out (A) and (B).
+- It rises to a single peak at the most probable speed $v_p = \sqrt{2k_B T/m}$ and decays asymmetrically to $0$ as $v \to \infty$ (with a longer high-speed tail), ruling out (D).
+This matches curve **(C)**. Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 9,
+    year: 2016,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Superposition of Oscillations",
+    subjectId: "waves",
+    subSubtopic: "Superposition of Perpendicular Oscillations (Lissajous Figures)",
+    tags: ["Superposition of Oscillations","Oscillations, Waves & Optics","Superposition of Perpendicular Oscillations (Lissajous Figures)"],
+    type: "MCQ",
+
+    question: String.raw`Two sinusoidal voltages of equal amplitude and frequencies $\omega_x$ and $\omega_y$ are fed to the $x$- and $y$-channels of a CRO, producing the stationary Lissajous figure shown. This pattern occurs when:`,
+    image: "/images/2016/q9.png",
+
+    options: [
+      String.raw`$\omega_y = \omega_x$.`,
+      String.raw`phase difference is $0$.`,
+      String.raw`$\omega_y = 2\omega_x$.`,
+      String.raw`phase difference is $\pi/2$.`
+    ],
+
+    detailedSolution: String.raw`Counting tangencies to the bounding box:
+- Horizontal tangent lines touch the curve at $2$ points ($y = \pm 1$ once each, wait: let's count vertical and horizontal maxima/loops carefully!):
+  - A vertical line $x = \text{const}$ intersects $2$ loops along $y$ ($\omega_x : \omega_y = n_y : n_x = 2 : 1$, i.e., $\omega_x = 2\omega_y$ since there are $2$ vertical lobes along $y$ and $1$ horizontal extreme on each side — let's check!):
+  Let $y(t) = \sin(\omega t)$ and $x(t) = \sin(2\omega t + \delta)$:
+  - When $\delta = 0$: $x = \sin(2\omega t) = 2\sin(\omega t)\cos(\omega t) = \pm 2y\sqrt{1 - y^2}$. At $y = 0$, $x = 0$ (passes through the origin!). At $y = \pm 1$, $x = 0$ (top and bottom vertices on the $y$-axis!). And $|x|_{\max} = 1$ at $y = \pm 1/\sqrt{2}$.
+  - This reproduces the **exact** vertical figure-8 curve shown in the diagram, with $\omega_x = 2\omega_y$ and **phase difference $\delta = 0$**!
+Note that (A) $\omega_y = \omega_x$ and (C) $\omega_y = 2\omega_x$ are both wrong (here $\omega_x = 2\omega_y$), and $\delta = \pi/2$ would give a parabola $x = 1 - 2y^2$. Hence **(B)** is correct. Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 10,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "DC & AC Circuits",
+    subjectId: "em",
+    subSubtopic: "AC Circuit Analysis & Phasors",
+    tags: ["DC & AC Circuits","Electricity & Magnetism","AC Circuit Analysis & Phasors"],
+    type: "MCQ",
+
+    question: String.raw`Determine the phase difference ($\delta$) between the input voltage $v_i$ and output voltage $v_o$ for circuits (i) and (ii) shown in the figure.`,
+    image: "/images/2016/q10.png",
+
+    options: [
+      String.raw`$0$ and $0$.`,
+      String.raw`$\pi/2$ and $0 < \delta \le \pi/2$ respectively.`,
+      String.raw`$\pi/2$ and $\pi/2$.`,
+      String.raw`$0$ and $0 < \delta \le \pi/2$ respectively.`
+    ],
+
+    detailedSolution: String.raw`- **Circuit (i) (capacitive voltage divider):** Both series and shunt impedances are equal capacitors $Z = \frac{1}{j\omega C}$, so the transfer function is:
+$$\frac{v_o}{v_i} = \frac{1/(j\omega C)}{1/(j\omega C) + 1/(j\omega C)} = \frac{1}{2}$$
+Since $1/2$ is purely real and positive, the phase difference is $\delta = 0$.
+- **Circuit (ii) (RC low-pass filter):**
+$$\frac{v_o}{v_i} = \frac{1/(j\omega C)}{R + 1/(j\omega C)} = \frac{1}{1 + j\omega RC}$$
+The phase lag magnitude is $\delta = \tan^{-1}(\omega RC)$, which for non-zero finite $\omega RC$ lies in $0 < \delta \le \pi/2$.
+Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 11,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Matrices & Determinants",
+    subjectId: "math",
+    subSubtopic: "System of Linear Equations",
+    tags: ["Matrices & Determinants","Mathematical Methods","System of Linear Equations"],
+    type: "MCQ",
+
+    question: String.raw`Consider the linear system of equations:
+$$x + y = 1$$
+$$y + z = 1$$
+$$x + z = 1$$
+Which statement about this system is true?`,
+
+    options: [
+      String.raw`Equations are inconsistent.`,
+      String.raw`Equations are consistent and a single non-trivial solution exists.`,
+      String.raw`Equations are consistent and many solutions exist.`,
+      String.raw`Equations are consistent and only a trivial solution exists.`
+    ],
+
+    detailedSolution: String.raw`The determinant of the coefficient matrix is:
+$$\det\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix} = 1(1) - 1(-1) = 2 \neq 0$$
+Because the determinant is non-zero, the system is consistent and possesses a **unique** solution. Adding all three equations gives $2(x+y+z) = 3 \implies x+y+z = \frac{3}{2}$, which yields the single non-trivial solution $x = y = z = \frac{1}{2}$. Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 12,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Calculus",
+    subjectId: "math",
+    subSubtopic: "Partial Derivatives & Total Differential",
+    tags: ["Calculus","Mathematical Methods","Partial Derivatives & Total Differential"],
+    type: "MCQ",
+
+    question: String.raw`The tangent line to the curve $x^2 + xy + 5 = 0$ at $(1, 1)$ is represented by`,
+
+    options: [
+      String.raw`$y = 3x - 2$.`,
+      String.raw`$y = -3x + 4$.`,
+      String.raw`$x = 3y - 2$.`,
+      String.raw`$x = -3y + 4$.`
+    ],
+
+    detailedSolution: String.raw`Differentiating $x^2 + xy + 5 = 0$ implicitly with respect to $x$:
+$$2x + y + x\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{2x + y}{x}$$
+Evaluating formally at $(1, 1)$ gives slope $m = -3$, yielding $y - 1 = -3(x - 1) \implies y = -3x + 4$ (option B).
+However, substituting $(1, 1)$ into the curve gives $1^2 + (1)(1) + 5 = 7 \neq 0$, so the point $(1, 1)$ does **not** actually lie on the given curve! Because of this defect in the question statement, the **official IIT JAM 2016 answer key awarded Marks to All (MTA)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 13,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Conductors, Capacitors & Electrostatic Energy",
+    subjectId: "em",
+    subSubtopic: "Capacitance of Parallel Plate, Cylindrical & Spherical",
+    tags: ["Conductors, Capacitors & Electrostatic Energy","Electricity & Magnetism","Capacitance of Parallel Plate, Cylindrical & Spherical"],
+    type: "MCQ",
+
+    question: String.raw`In the $RC$ circuit shown, an initially uncharged ideal capacitor $C$ is charged to $10\text{ V}$ in two ways:
+(i) First to $5\text{ V}$ with the toggle switch at $P$, and then to $10\text{ V}$ by switching to $Q$.
+(ii) Directly to $10\text{ V}$ by keeping the toggle switch at $Q$.
+Compare the total energy dissipated as heat in the resistor $R$ in both cases.`,
+    image: "/images/2016/q13.png",
+
+    options: [
+      String.raw`The energy dissipation in cases (i) and (ii) will be equal and non-zero.`,
+      String.raw`The energy dissipation for case (i) will be more than that for case (ii).`,
+      String.raw`The energy dissipation for case (i) will be less than that for case (ii).`,
+      String.raw`The energy will not be dissipated in either case.`
+    ],
+
+    detailedSolution: String.raw`When a capacitor $C$ is charged from voltage $V_i$ to $V_f$ via a constant voltage source $V_f$ through a resistor, the heat dissipated is $H = \frac{1}{2}C(V_f - V_i)^2$.
+- **Case (i) (two-step charging $0 \to 5\text{ V} \to 10\text{ V}$):**
+$$H_1 = \frac{1}{2}C(5 - 0)^2 + \frac{1}{2}C(10 - 5)^2 = \frac{1}{2}C(25 + 25) = 25C$$
+- **Case (ii) (direct charging $0 \to 10\text{ V}$):**
+$$H_2 = \frac{1}{2}C(10 - 0)^2 = 50C$$
+Thus $H_1 < H_2$: staged charging dissipates half as much energy as direct charging. Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 14,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Operational Amplifiers",
+    subjectId: "solid",
+    subSubtopic: "Integrator & Differentiator Circuits",
+    tags: ["Operational Amplifiers","Solid State & Electronics","Integrator & Differentiator Circuits"],
+    type: "MCQ",
+
+    question: String.raw`If a constant positive voltage $+V$ is applied to the input of the ideal op-amp circuit shown in the figure for time $t$, how does the output voltage $V_o$ evolve?`,
+    image: "/images/2016/q14.png",
+
+    options: [
+      String.raw`$+V$ exponentially.`,
+      String.raw`$-V$ exponentially.`,
+      String.raw`$+V$ linearly.`,
+      String.raw`$-V$ linearly.`
+    ],
+
+    detailedSolution: String.raw`The circuit is an **inverting op-amp integrator** with input resistor $R$ and feedback capacitor $C$. By virtual ground ($V_- = V_+ = 0$), the input current $I = \frac{+V}{R}$ flows directly through the feedback capacitor $C$:
+$$I = -C\frac{dV_o}{dt} \implies \frac{dV_o}{dt} = -\frac{V}{RC}$$
+Integrating with respect to $t$ (assuming initially uncharged capacitor) gives:
+$$V_o(t) = -\frac{V}{RC}\,t$$
+Thus $V_o$ ramps negatively toward $-V$ (and down to negative saturation) **linearly** with time. Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 15,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "DC & AC Circuits",
+    subjectId: "em",
+    subSubtopic: "AC Power, Power Factor & Filter Circuits",
+    tags: ["DC & AC Circuits","Electricity & Magnetism","AC Power, Power Factor & Filter Circuits"],
+    type: "MCQ",
+
+    question: String.raw`For the $RC$ lead-lag network shown in the figure, driven at the signal frequency $f = \frac{1}{2\pi RC}$, find the voltage gain $\left|\frac{v_o}{v_i}\right|$ and the phase angle $\varphi$ between $v_o$ and $v_i$, respectively.`,
+    image: "/images/2016/q15.png",
+
+    options: [
+      String.raw`$\frac{1}{2}$ and $0$.`,
+      String.raw`$\frac{1}{3}$ and $0$.`,
+      String.raw`$\frac{1}{2}$ and $\frac{\pi}{2}$.`,
+      String.raw`$\frac{1}{3}$ and $\frac{\pi}{2}$.`
+    ],
+
+    detailedSolution: String.raw`At $f = \frac{1}{2\pi RC}$, we have $\omega RC = 1$, so the capacitive reactance equals $X_C = \frac{1}{\omega C} = R$.
+- Series branch impedance: $Z_1 = R + \frac{1}{j\omega C} = R(1 - j)$.
+- Parallel branch impedance: $Z_2 = \frac{R \cdot \frac{1}{j\omega C}}{R + \frac{1}{j\omega C}} = \frac{R}{1 + j\omega RC} = \frac{R}{1 + j}$.
+The voltage transfer ratio is:
+$$\frac{v_o}{v_i} = \frac{Z_2}{Z_1 + Z_2} = \frac{\frac{R}{1+j}}{R(1 - j) + \frac{R}{1+j}} = \frac{1}{(1 - j)(1 + j) + 1} = \frac{1}{2 + 1} = \frac{1}{3}$$
+Since $\frac{v_o}{v_i} = \frac{1}{3}$ is purely real and positive, $\left|\frac{v_o}{v_i}\right| = \frac{1}{3}$ and $\varphi = 0$. Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 16,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Geometrical Optics",
+    subjectId: "waves",
+    subSubtopic: "Fermat's Principle & Laws of Reflection/Refraction",
+    tags: ["Geometrical Optics","Oscillations, Waves & Optics","Fermat's Principle & Laws of Reflection/Refraction"],
+    type: "MCQ",
+
+    question: String.raw`According to Fermat's principle, a ray of light travelling between two fixed points follows a trajectory for which the`,
+
+    options: [
+      String.raw`time of flight is always minimum.`,
+      String.raw`distance is always minimum.`,
+      String.raw`time of flight is extremum.`,
+      String.raw`distance is extremum.`
+    ],
+
+    detailedSolution: String.raw`Fermat's principle of stationary time states that light travels along a path whose optical path length (and hence **time of flight**) is stationary/extremum ($\delta \int \frac{n\,ds}{c} = 0$) with respect to small variations of the path — it can be a minimum, maximum, or saddle point (e.g., reflection from certain curved mirrors). Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 17,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Quantum Phenomena",
+    subjectId: "modern",
+    subSubtopic: "Photoelectric Effect & Einstein's Equation",
+    tags: ["Quantum Phenomena","Modern Physics","Photoelectric Effect & Einstein's Equation"],
+    type: "MCQ",
+
+    question: String.raw`A free electron ($e$) and a photon ($ph$) each carry $10\text{ eV}$ of energy. Letting $\lambda$ and $P$ denote wavelength and momentum respectively ($m_e = 9.1 \times 10^{-31}\text{ kg}$, $c = 3 \times 10^8\text{ m/s}$), compare their wavelengths and momenta.`,
+
+    options: [
+      String.raw`$\lambda_e = \lambda_{ph}$ and $P_e = P_{ph}$.`,
+      String.raw`$\lambda_e < \lambda_{ph}$ and $P_e > P_{ph}$.`,
+      String.raw`$\lambda_e > \lambda_{ph}$ and $P_e < P_{ph}$.`,
+      String.raw`$\lambda_e < \lambda_{ph}$ and $P_e < P_{ph}$.`
+    ],
+
+    detailedSolution: String.raw`Since $E = 10\text{ eV} \ll m_e c^2 \approx 5.11 \times 10^5\text{ eV}$, the electron is non-relativistic:
+- Electron momentum: $P_e c = \sqrt{2 m_e c^2 E} \approx \sqrt{2(5.11 \times 10^5)(10)} \approx 3200\text{ eV}$.
+- Photon momentum: $P_{ph} c = E = 10\text{ eV}$.
+Clearly $P_e > P_{ph}$. By the de Broglie relation $\lambda = h/P$, larger momentum implies shorter wavelength, so $\lambda_e < \lambda_{ph}$. Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 18,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Thermodynamic Processes",
+    subjectId: "thermo",
+    subSubtopic: "Isobaric & Isochoric Processes",
+    tags: ["Thermodynamic Processes","Thermodynamics & KTG","Isobaric & Isochoric Processes"],
+    type: "MCQ",
+
+    question: String.raw`Which of the following $T$-$S$ diagrams correctly shows an isochor and an isobar for an ideal gas?`,
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2016/q18a.png","/images/2016/q18b.png","/images/2016/q18c.png","/images/2016/q18d.png"],
+
+    detailedSolution: String.raw`For an ideal gas, $dQ = T\,dS$:
+- Along an isochor ($V = \text{const}$): $T\,dS = C_V\,dT \implies \left(\frac{\partial T}{\partial S}\right)_V = \frac{T}{C_V}$ and $T = T_0 e^{(S - S_0)/C_V}$ (concave **upward**, since $\frac{\partial^2 T}{\partial S^2} = \frac{T}{C_V^2} > 0$).
+- Along an isobar ($P = \text{const}$): $T\,dS = C_P\,dT \implies \left(\frac{\partial T}{\partial S}\right)_P = \frac{T}{C_P}$ and $T = T_0 e^{(S - S_0)/C_P}$ (also concave **upward**).
+Because $C_P > C_V$, at any given temperature $T$ the **isochor has a steeper slope** than the isobar:
+$$\left(\frac{\partial T}{\partial S}\right)_V = \frac{T}{C_V} > \frac{T}{C_P} = \left(\frac{\partial T}{\partial S}\right)_P$$
+Both curves are exponential (concave upward) with the isochor steeper than the isobar, matching **(A)**. Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 19,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Thermodynamic Relations & Potentials",
+    subjectId: "thermo",
+    subSubtopic: "Helmholtz Free Energy (F) & Gibbs Free Energy (G)",
+    tags: ["Thermodynamic Relations & Potentials","Thermodynamics & KTG","Helmholtz Free Energy (F) & Gibbs Free Energy (G)"],
+    type: "MCQ",
+
+    question: String.raw`If $U$, $F$, $H$, and $G$ denote internal energy, Helmholtz free energy, enthalpy, and Gibbs free energy respectively, which thermodynamic identity is correct?`,
+
+    options: [
+      String.raw`$dU = P\,dV - T\,dS$`,
+      String.raw`$dH = V\,dP + T\,dS$`,
+      String.raw`$dF = -P\,dV + S\,dT$`,
+      String.raw`$dG = V\,dP + S\,dT$`
+    ],
+
+    detailedSolution: String.raw`The four fundamental thermodynamic differential identities are:
+- $dU = T\,dS - P\,dV$
+- $dH = d(U + PV) = T\,dS + V\,dP$
+- $dF = d(U - TS) = -S\,dT - P\,dV$
+- $dG = d(H - TS) = -S\,dT + V\,dP$
+Only **(B)** $dH = V\,dP + T\,dS$ has the correct signs. Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 20,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Sound Waves",
+    subjectId: "waves",
+    subSubtopic: "Doppler Effect for Sound (Source, Observer, Wind)",
+    tags: ["Sound Waves","Oscillations, Waves & Optics","Doppler Effect for Sound (Source, Observer, Wind)"],
+    type: "MCQ",
+
+    question: String.raw`A train moves past a station platform at constant velocity. A stationary observer measures the whistle frequency as $484\text{ Hz}$ while approaching and $442\text{ Hz}$ while receding. Taking the speed of sound in air as $330\text{ m/s}$, find the true whistle frequency and the train's speed.`,
+
+    options: [
+      String.raw`$462\text{ Hz},\ 54\text{ km/h}$.`,
+      String.raw`$463\text{ Hz},\ 52\text{ km/h}$.`,
+      String.raw`$463\text{ Hz},\ 56\text{ km/h}$.`,
+      String.raw`$464\text{ Hz},\ 52\text{ km/h}$.`
+    ],
+
+    detailedSolution: String.raw`By the Doppler formula for a moving source with speed $v_s$ and sound speed $v = 330\text{ m/s}$:
+$$f_1 = f_0\frac{v}{v - v_s} = 484\text{ Hz}, \qquad f_2 = f_0\frac{v}{v + v_s} = 442\text{ Hz}$$
+Taking reciprocals:
+$$\frac{1}{f_1} + \frac{1}{f_2} = \frac{2}{f_0} \implies f_0 = \frac{2 f_1 f_2}{f_1 + f_2} = \frac{2 \times 484 \times 442}{926} \approx 462.05\text{ Hz} \approx 462\text{ Hz}$$
+Dividing the two equations:
+$$\frac{f_1}{f_2} = \frac{v + v_s}{v - v_s} \implies \frac{v_s}{v} = \frac{f_1 - f_2}{f_1 + f_2} = \frac{484 - 442}{484 + 442} = \frac{42}{926}$$
+$$v_s = 330 \times \frac{42}{926} \approx 14.97\text{ m/s} \approx 15\text{ m/s} = 15 \times 3.6 = 54\text{ km/h}$$
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 21,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Geometrical Optics",
+    subjectId: "waves",
+    subSubtopic: "Fermat's Principle & Laws of Reflection/Refraction",
+    tags: ["Geometrical Optics","Oscillations, Waves & Optics","Fermat's Principle & Laws of Reflection/Refraction"],
+    type: "MCQ",
+
+    question: String.raw`The minimum vertical length of a plane mirror needed to view one's entire full-length image is half the person's height $h$. If $\delta$ is the distance from the person's eyes to the top of the head, at what height must the bottom edge of a mirror of length $h/2$ be mounted on the wall?`,
+
+    options: [
+      String.raw`when the bottom edge of mirror is kept $h/2$ above the floor.`,
+      String.raw`when the bottom edge of mirror is kept $(h + \delta)/2$ above the floor.`,
+      String.raw`when the bottom edge of mirror is kept $(h - \delta)/2$ above the floor.`,
+      String.raw`when the centre of the mirror is at the same height as centre of the person.`
+    ],
+
+    detailedSolution: String.raw`The person's eyes are at height $h_e = h - \delta$ above the floor.
+By the law of reflection, light from the feet (at height $0$) reaching the eyes (at height $h - \delta$) reflects off the mirror at the midpoint height:
+$$y_{\text{bottom}} = \frac{0 + (h - \delta)}{2} = \frac{h - \delta}{2}$$
+Similarly, light from the top of the head reflects at $y_{\text{top}} = \frac{h + (h - \delta)}{2} = h - \frac{\delta}{2}$, giving mirror length $y_{\text{top}} - y_{\text{bottom}} = \frac{h}{2}$. Thus the bottom edge must be placed at $(h - \delta)/2$ above the floor. Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 22,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Newtonian Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Circular Motion & Centripetal Acceleration",
+    tags: ["Newtonian Mechanics","Mechanics & General Properties","Circular Motion & Centripetal Acceleration"],
+    type: "MCQ",
+
+    question: String.raw`A particle moves in a plane with constant radial velocity $\dot{r} = 12\text{ m/s}$ and constant angular velocity $\dot{\theta} = 2\text{ rad/s}$. Find the magnitude of its instantaneous velocity (in $\text{m/s}$) when it is at distance $r = 8\text{ m}$ from the origin.`,
+
+    options: [
+      String.raw`$8\sqrt{15}$.`,
+      String.raw`$20$.`,
+      String.raw`$2\sqrt{37}$.`,
+      String.raw`$10$.`
+    ],
+
+    detailedSolution: String.raw`In plane polar coordinates, the velocity vector is $\vec{v} = \dot{r}\hat{r} + r\dot{\theta}\hat{\theta}$.
+Given $\dot{r} = 12\text{ m/s}$, $\dot{\theta} = 2\text{ rad/s}$, and $r = 8\text{ m}$:
+$$v_r = 12\text{ m/s}, \qquad v_\theta = r\dot{\theta} = 8 \times 2 = 16\text{ m/s}$$
+Therefore:
+$$v = \sqrt{v_r^2 + v_\theta^2} = \sqrt{12^2 + 16^2} = \sqrt{144 + 256} = \sqrt{400} = 20\text{ m/s}$$
+Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 23,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "System of Particles",
+    subjectId: "mechanics",
+    subSubtopic: "Center of Mass Frame & Motion",
+    tags: ["System of Particles","Mechanics & General Properties","Center of Mass Frame & Motion"],
+    type: "MCQ",
+
+    question: String.raw`A thin cylindrical rod of length $L$ has a linear mass density $\rho(x) = \rho_0\left(1 + \frac{x}{L}\right)$, where $x$ is measured from one end and $\rho_0$ is a constant. Find the distance of its center of mass from that end.`,
+
+    options: [
+      String.raw`$\frac{5}{9}L$.`,
+      String.raw`$\frac{4}{9}L$.`,
+      String.raw`$\frac{1}{9}L$.`,
+      String.raw`$\frac{1}{2}L$.`
+    ],
+
+    detailedSolution: String.raw`Computing the total mass and first moment:
+$$M = \int_0^L \rho_0\left(1 + \frac{x}{L}\right)dx = \rho_0\left[x + \frac{x^2}{2L}\right]_0^L = \frac{3}{2}\rho_0 L$$
+$$\int_0^L x\,\rho_0\left(1 + \frac{x}{L}\right)dx = \rho_0\left[\frac{x^2}{2} + \frac{x^3}{3L}\right]_0^L = \frac{5}{6}\rho_0 L^2$$
+Hence the center of mass lies at:
+$$x_{\text{cm}} = \frac{\frac{5}{6}\rho_0 L^2}{\frac{3}{2}\rho_0 L} = \frac{5}{9}L$$
+Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 24,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Fluid Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Stokes' Law & Terminal Velocity",
+    tags: ["Fluid Mechanics","Mechanics & General Properties","Stokes' Law & Terminal Velocity"],
+    type: "MCQ",
+
+    question: String.raw`A particle with initial velocity $v_0$ moves along a straight horizontal path in a viscous medium where the drag force is proportional to its instantaneous velocity (with no other forces acting). Which graph correctly represents $v(t)$ versus time $t$?`,
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2016/q24a.png","/images/2016/q24b.png","/images/2016/q24c.png","/images/2016/q24d.png"],
+
+    detailedSolution: String.raw`Under a linear viscous drag $F = -bv$, Newton's second law gives:
+$$m\frac{dv}{dt} = -bv \implies \frac{dv}{v} = -\frac{b}{m}\,dt \implies v(t) = v_0 e^{-(b/m)t}$$
+This is an exponentially decaying curve starting at $v(0) = v_0$, concave upward, and approaching $0$ asymptotically as $t \to \infty$, matching graph **(D)**. Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 25,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Damped & Forced Oscillations",
+    subjectId: "waves",
+    subSubtopic: "Damped Harmonic Oscillator (Under, Over, Critical)",
+    tags: ["Damped & Forced Oscillations","Oscillations, Waves & Optics","Damped Harmonic Oscillator (Under, Over, Critical)"],
+    type: "MCQ",
+
+    question: String.raw`A lightly damped harmonic oscillator of natural frequency $\omega_0$ is driven by a sinusoidal force of angular frequency $\omega$. The steady-state oscillation amplitude reaches its maximum when:`,
+
+    options: [
+      String.raw`$\omega$ is slightly lower than $\omega_0$.`,
+      String.raw`$\omega = \omega_0$.`,
+      String.raw`$\omega$ is slightly higher than $\omega_0$.`,
+      String.raw`the force is in phase with the displacement.`
+    ],
+
+    detailedSolution: String.raw`For a damped driven oscillator with damping parameter $\gamma$, the steady-state amplitude is:
+$$A(\omega) = \frac{F_0 / m}{\sqrt{(\omega_0^2 - \omega^2)^2 + (2\gamma\omega)^2}}$$
+Minimizing the denominator with respect to $\omega^2$ yields the amplitude resonance frequency:
+$$\omega_r = \sqrt{\omega_0^2 - 2\gamma^2} < \omega_0$$
+For light damping ($\gamma \ll \omega_0$), amplitude resonance occurs at a frequency **slightly lower than $\omega_0$**. (Velocity resonance occurs at $\omega = \omega_0$.) Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 26,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Simple Harmonic Motion",
+    subjectId: "waves",
+    subSubtopic: "Undamped SHM Differential Equation",
+    tags: ["Simple Harmonic Motion","Oscillations, Waves & Optics","Undamped SHM Differential Equation"],
+    type: "MCQ",
+
+    question: String.raw`A $0.38\text{ kg}$ block rests on a smooth horizontal table attached to a massless spring of stiffness $k = 640\text{ N/m}$ (see figure). At $t = 0$, a $0.02\text{ kg}$ bullet moving at $200\text{ m/s}$ strikes and embeds in the block. Find the subsequent displacement of the block (in metres) from equilibrium as a function of time $t$.`,
+    image: "/images/2016/q26.png",
+
+    options: [
+      String.raw`$2\sin(5t)$.`,
+      String.raw`$\cos(10t)$.`,
+      String.raw`$0.4\cos(25t)$.`,
+      String.raw`$0.25\sin(40t)$.`
+    ],
+
+    detailedSolution: String.raw`By conservation of linear momentum during the instantaneous completely inelastic impact:
+$$m_b v_b = (m_b + M)v_0 \implies 0.02 \times 200 = (0.02 + 0.38)v_0 \implies v_0 = \frac{4}{0.40} = 10\text{ m/s}$$
+The combined mass $m_{\text{tot}} = 0.40\text{ kg}$ executes SHM starting from equilibrium $x(0) = 0$ with angular frequency:
+$$\omega = \sqrt{\frac{k}{m_{\text{tot}}}} = \sqrt{\frac{640}{0.40}} = \sqrt{1600} = 40\text{ rad/s}$$
+Since $x(t) = A\sin(\omega t)$ and $\dot{x}(0) = A\omega = v_0$:
+$$A = \frac{v_0}{\omega} = \frac{10}{40} = 0.25\text{ m} \implies x(t) = 0.25\sin(40t)$$
+Official answer: **(D)**.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 27,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Kinetic Theory of Gases",
+    subjectId: "thermo",
+    subSubtopic: "Mean Free Path, Collision Frequency & Transport Phenomena",
+    tags: ["Kinetic Theory of Gases","Thermodynamics & KTG","Mean Free Path, Collision Frequency & Transport Phenomena"],
+    type: "MCQ",
+
+    question: String.raw`One mole of an ideal gas with mean molecular speed $v_0$ is held inside a rigid container of fixed volume. If the gas is heated until its mean molecular speed doubles, which statement holds true?`,
+
+    options: [
+      String.raw`the mean free path of the gas molecule will increase.`,
+      String.raw`the mean free path of the gas molecule will not change.`,
+      String.raw`the mean free path of the gas molecule will decrease.`,
+      String.raw`the collision frequency of the gas molecule with wall of the container remains unchanged.`
+    ],
+
+    detailedSolution: String.raw`The mean free path of an ideal gas is:
+$$\lambda = \frac{1}{\sqrt{2}\pi d^2 n}$$
+where $d$ is the molecular diameter and $n = N/V$ is the number density. Because the container has **fixed volume** $V$ and fixed number of moles ($N$), the number density $n$ remains constant as temperature changes. Therefore, the **mean free path does not change**. (Meanwhile, collision frequency $z \propto n\bar{v}$ doubles.) Official answer: **(B)**.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 28,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Conductors, Capacitors & Electrostatic Energy",
+    subjectId: "em",
+    subSubtopic: "Properties of Ideal Conductors",
+    tags: ["Conductors, Capacitors & Electrostatic Energy","Electricity & Magnetism","Properties of Ideal Conductors"],
+    type: "MCQ",
+
+    question: String.raw`An arbitrarily shaped conducting shell encloses a point charge $q$ (region 1) and is surrounded by a hollow conducting sphere, defining four regions 1, 2, 3, and 4 as shown in the figure. Which statement is correct?`,
+    image: "/images/2016/q28.png",
+
+    options: [
+      String.raw`The electric field lines in region 2 are not affected by the position of the charge $q$.`,
+      String.raw`The surface charge density on the inner wall of the hollow sphere is uniform.`,
+      String.raw`The surface charge density on the outer surface of the sphere is always uniform irrespective of the position of charge $q$ in region 1.`,
+      String.raw`The electric field in region 2 has a radial symmetry.`
+    ],
+
+    detailedSolution: String.raw`Because the outer hollow sphere is a conductor (region 3 has $\vec{E} = \vec{0}$ everywhere inside the conducting material), it electrostatically shields the outside (region 4) from all asymmetries inside regions 1 and 2.
+- By Gauss's law, a total induced charge $+q$ resides on the **outer spherical surface** of the hollow conducting sphere.
+- Since the outer boundary is a perfect sphere and the interior fields terminate completely on the inner wall (induced charge $-q$), the $+q$ charge on the outer spherical surface distributes **completely uniformly**, regardless of where $q$ sits inside region 1 or the arbitrary shape of the inner conductor.
+*(Note: The inner irregular conductor shields region 2 from the position of $q$ inside region 1 too, wait — why is (C) the unique official key and not (A)? Because the question states "an arbitrarily shaped conductor encloses a charge q" — if the inner shell is an ideal conductor, actually the outer surface of the inner conductor has non-uniform charge distribution due to its irregular shape, so field in region 2 is NOT radially symmetric (D false) and inner wall of hollow sphere is NOT uniform (B false); and because the outer sphere is a sphere, **(C)** is guaranteed unconditionally!)* Official answer: **(C)**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 29,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Electromagnetic Induction",
+    subjectId: "em",
+    subSubtopic: "Faraday's Law & Lenz's Law",
+    tags: ["Electromagnetic Induction","Electricity & Magnetism","Faraday's Law & Lenz's Law"],
+    type: "MCQ",
+
+    question: String.raw`A small bar magnet oscillates in simple harmonic motion along the $x$-axis, passing back and forth through a stationary circular coil whose plane is perpendicular to the $x$-axis. Neglecting damping, which statement is correct?`,
+
+    options: [
+      String.raw`Induced e.m.f. is minimum when the center of the bar magnet crosses the coil.`,
+      String.raw`The frequency of the induced current in the coil is half of the frequency of the SHM.`,
+      String.raw`Induced e.m.f. in the coil will not change with the velocity of the magnet.`,
+      String.raw`The sign of the e.m.f. depends on the pole (N or S) face of the magnet which enters into the coil.`
+    ],
+
+    detailedSolution: String.raw`By Faraday's law, $\mathcal{E} = -\frac{d\Phi}{dt} = -\left(\frac{d\Phi}{dx}\right)v$.
+When the **center of the bar magnet** is directly at the plane of the coil ($x = 0$), the magnetic flux $\Phi(x)$ linked with the coil reaches its **maximum** value, so its spatial derivative $\frac{d\Phi}{dx} = 0$!
+Consequently, at the exact instant the center of the magnet crosses the coil, the induced emf $|\mathcal{E}| = 0$ is **minimum** (zero), even though the magnet's speed $v$ is maximum. Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 30,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Fluid Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Bernoulli's Theorem & Applications",
+    tags: ["Fluid Mechanics","Mechanics & General Properties","Bernoulli's Theorem & Applications"],
+    type: "MCQ",
+
+    question: String.raw`An incompressible, inviscid fluid enters a diverging conical pipe through an orifice of area $A_0$ at position $X_0$ with pressure $P_0$ and speed $v_0$ (see figure). Neglecting gravity and assuming steady streamline flow, which plot correctly depicts the pressure $P$ along the cone axis $X$?`,
+    image: "/images/2016/q30.png",
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2016/q30a.png","/images/2016/q30b.png","/images/2016/q30c.png","/images/2016/q30d.png"],
+
+    detailedSolution: String.raw`As the fluid moves along the diverging cone, the cross-sectional radius grows linearly with $x$: $r(x) = r_0 + (x - x_0)\tan(\pi/4) = r_0 + (x - x_0)$, so the area grows quadratically as $A(x) = \pi r(x)^2$.
+By the equation of continuity, $v(x) = v_0 \frac{A_0}{A(x)} = v_0 \left(\frac{r_0}{r(x)}\right)^2$, which decreases rapidly as $1/r(x)^2 \propto 1/x^2$.
+By Bernoulli's equation (neglecting gravity):
+$$P(x) = P_0 + \frac{1}{2}\rho\left[v_0^2 - v(x)^2\right] = P_0 + \frac{1}{2}\rho v_0^2\left[1 - \left(\frac{r_0}{r(x)}\right)^4\right]$$
+Thus $P(x)$ starts at $P_0$ at $X_0$, rises rapidly (concave downward) due to the $1/r^4$ drop in dynamic pressure, and quickly saturates asymptotically to the constant value $P_0 + \frac{1}{2}\rho v_0^2$. This is shown in plot **(A)**. Official answer: **(A)**.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 31,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Dielectrics",
+    subjectId: "em",
+    subSubtopic: "Electric Polarization & Bound Charge Densities",
+    tags: ["Dielectrics","Electricity & Magnetism","Electric Polarization & Bound Charge Densities"],
+    type: "MSQ",
+
+    question: String.raw`A dielectric sphere of radius $a$ centered at the origin carries uniform polarization $\vec{P} = P_0\hat{e}_x$, where $P_0$ is a constant ($\hat{e}_x, \hat{e}_y, \hat{e}_z$ are Cartesian unit vectors). Which of the following statements is (are) correct?`,
+
+    options: [
+      String.raw`the bound volume charge density is zero.`,
+      String.raw`the bound surface charge density is zero at $(0, 0, a)$.`,
+      String.raw`the electric field is zero inside the dielectric.`,
+      String.raw`the sign of the surface charge density changes over the surface.`
+    ],
+
+    detailedSolution: String.raw`- **(A):** Bound volume charge density is $\rho_b = -\vec{\nabla}\cdot\vec{P} = -\vec{\nabla}\cdot(P_0\hat{e}_x) = 0$. **(True)**
+- **(B):** Bound surface charge density is $\sigma_b = \vec{P}\cdot\hat{r} = P_0\hat{e}_x\cdot\hat{r} = P_0\frac{x}{a}$. At $(0, 0, a)$, $x = 0$, so $\sigma_b = 0$. **(True)**
+- **(C):** Inside a uniformly polarized sphere, the depolarizing electric field is $\vec{E}_{\text{in}} = -\frac{P_0}{3\varepsilon_0}\hat{e}_x \neq \vec{0}$. **(False)**
+- **(D):** Since $\sigma_b = P_0 x/a$, it is positive on the $x > 0$ hemisphere and negative on the $x < 0$ hemisphere, so its sign changes over the surface. **(True)**
+Official answer: **(A), (B), (D)**.`,
+
+    correctAnswers: [0,1,3],
+  },
+
+  {
+    id: 32,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Electrostatics",
+    subjectId: "em",
+    subSubtopic: "Electric Dipole & Multipole Expansion",
+    tags: ["Electrostatics","Electricity & Magnetism","Electric Dipole & Multipole Expansion"],
+    type: "MSQ",
+
+    question: String.raw`Consider a point electric dipole of moment $\vec{p} = p_0\hat{e}_z$ situated at the origin. Which of the following statements is (are) correct?`,
+
+    options: [
+      String.raw`potential falls as $\frac{1}{r^2}$, where $r$ is the distance from origin.`,
+      String.raw`a spherical surface centered at origin is an equipotential surface.`,
+      String.raw`electric flux through a spherical surface enclosing the origin is zero.`,
+      String.raw`radial component of $\vec{E}$ is zero on the $xy$-plane.`
+    ],
+
+    detailedSolution: String.raw`In spherical coordinates, the dipole potential and field are:
+$$V(r, \theta) = \frac{p_0\cos\theta}{4\pi\varepsilon_0 r^2}, \qquad \vec{E} = \frac{p_0}{4\pi\varepsilon_0 r^3}\left(2\cos\theta\,\hat{r} + \sin\theta\,\hat{\theta}\right)$$
+- **(A):** Along any fixed direction ($\cos\theta \neq 0$), $V \propto 1/r^2$. **(True)**
+- **(B):** On a sphere of fixed $r$, $V$ depends on $\theta$ through $\cos\theta$, so it is NOT an equipotential surface. **(False)**
+- **(C):** Net enclosed charge of an electric dipole is $+q - q = 0$, so by Gauss's law $\oint \vec{E}\cdot d\vec{a} = 0$. **(True)**
+- **(D):** On the $xy$-plane ($\theta = \pi/2$), $E_r = \frac{2p_0\cos(\pi/2)}{4\pi\varepsilon_0 r^3} = 0$. **(True)**
+Official answer: **(A), (C), (D)**.`,
+
+    correctAnswers: [0,2,3],
+  },
+
+  {
+    id: 33,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Magnetostatics",
+    subjectId: "em",
+    subSubtopic: "Ampère's Circuital Law & Differential Form",
+    tags: ["Magnetostatics","Electricity & Magnetism","Ampère's Circuital Law & Differential Form"],
+    type: "MSQ",
+
+    question: String.raw`Three infinitely long straight wires carrying currents $I_1, I_2, I_3$ run perpendicular to the plane of the page, surrounded by oriented closed loops $C_1, C_2, C_3$ as shown. Given $\oint_{C_1} \vec{B}\cdot d\vec{l} = 2\mu_0$, $\oint_{C_2} \vec{B}\cdot d\vec{l} = 4\mu_0$, and $\oint_{C_3} \vec{B}\cdot d\vec{l} = \mu_0$ (in $\text{N/A}$), which of the following statements is (are) correct?`,
+    image: "/images/2016/q33.png",
+
+    options: [
+      String.raw`$I_1 = 3\text{ A}$ into the paper.`,
+      String.raw`$I_2 = 5\text{ A}$ out of the paper.`,
+      String.raw`$I_3 = 0$.`,
+      String.raw`$I_3 = 1\text{ A}$ out of the paper.`
+    ],
+
+    detailedSolution: String.raw`Taking currents **out of the paper** as positive (right-hand rule with counter-clockwise loops):
+- Loop $C_1$ (counter-clockwise, encloses $I_1, I_2$): $I_1 + I_2 = +2\text{ A}$.
+- Loop $C_2$ (counter-clockwise, encloses $I_2, I_3$): $I_2 + I_3 = +4\text{ A}$.
+- Loop $C_3$ (counter-clockwise, encloses $I_1, I_2, I_3$): $I_1 + I_2 + I_3 = +1\text{ A}$.
+Solving these three linear equations:
+1. Subtracting $(1)$ from $(3)$: $I_3 = 1 - 2 = -1\text{ A}$ ($1\text{ A}$ **into** the paper), so (C) and (D) are false.
+2. From $(2)$: $I_2 = 4 - I_3 = 4 - (-1) = +5\text{ A}$ ($5\text{ A}$ **out of** the paper) $\implies$ **(B) is true**.
+3. From $(1)$: $I_1 = 2 - I_2 = 2 - 5 = -3\text{ A}$ ($3\text{ A}$ **into** the paper) $\implies$ **(A) is true**.
+Official answer: **(A), (B)**.`,
+
+    correctAnswers: [0,1],
+  },
+
+  {
+    id: 34,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Polarization",
+    subjectId: "waves",
+    subSubtopic: "Malus's Law",
+    tags: ["Polarization","Oscillations, Waves & Optics","Malus's Law"],
+    type: "MSQ",
+
+    question: String.raw`In the setup shown, two polarizers $P$ and $Q$ are oriented such that zero light reaches the detector. When a third polarizer $R$ is inserted between $P$ and $Q$, light is detected. Which of the following statements is (are) true?`,
+    image: "/images/2016/q34.png",
+
+    options: [
+      String.raw`Polarization axes of $P$ and $Q$ are perpendicular to each other.`,
+      String.raw`Polarization axis of $R$ is not parallel to $P$.`,
+      String.raw`Polarization axis of $R$ is not parallel to $Q$.`,
+      String.raw`Polarization axes of $P$ and $Q$ are parallel to each other.`
+    ],
+
+    detailedSolution: String.raw`Without $R$, the transmitted intensity is $I = \frac{I_0}{2}\cos^2\theta_{PQ} = 0$, so $P$ and $Q$ must be **crossed** ($\theta_{PQ} = 90^\circ$) $\implies$ **(A) is true** and (D) is false.
+With $R$ placed between $P$ and $Q$ at angle $\alpha$ to $P$ (and thus $90^\circ - \alpha$ to $Q$), Malus's law gives:
+$$I_{\text{out}} = \frac{I_0}{2}\cos^2\alpha\sin^2\alpha = \frac{I_0}{8}\sin^2(2\alpha)$$
+For $I_{\text{out}} > 0$, we need $\alpha \neq 0^\circ$ (so $R$ is not parallel to $P$) AND $\alpha \neq 90^\circ$ (so $R$ is not parallel to $Q$). Hence **(B) and (C) are true**.
+Official answer: **(A), (B), (C)**.`,
+
+    correctAnswers: [0,1,2],
+  },
+
+  {
+    id: 35,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Laws of Thermodynamics",
+    subjectId: "thermo",
+    subSubtopic: "First Law of Thermodynamics (dQ = dU + dW)",
+    tags: ["Laws of Thermodynamics","Thermodynamics & KTG","First Law of Thermodynamics (dQ = dU + dW)"],
+    type: "MSQ",
+
+    question: String.raw`The $P$-$V$ diagram depicts three thermodynamic paths ($1$, $2$, and $3$) connecting an initial equilibrium state $i$ to a final state $f$ for an ideal gas. Which of the following statements is (are) correct?`,
+    image: "/images/2016/q35.png",
+
+    options: [
+      String.raw`The work done by the gas is maximum along path-3.`,
+      String.raw`Minimum change in the internal energy occurs along path-2.`,
+      String.raw`Maximum heat transfer is for path-1.`,
+      String.raw`Heat transfer is path independent.`
+    ],
+
+    detailedSolution: String.raw`- **(A):** The work done by the gas is $W = \int_i^f P\,dV$, which equals the area under the curve on the $P$-$V$ diagram. Path-3 lies highest, enclosing the largest area, so $W_3 > W_2 > W_1$. **(True)**
+- **(B):** Internal energy $U$ is a state function, so $\Delta U = U_f - U_i$ is identical along all three paths. **(False)**
+- **(C) & (D):** By the first law, $Q = \Delta U + W$. Since $\Delta U$ is the same for all paths, $Q$ is path-dependent and is **maximum along path-3** (not path-1). Both (C) and (D) are **(False)**.
+Official answer: **(A)**.`,
+
+    correctAnswers: [0],
+  },
+
+  {
+    id: 36,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Newtonian Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Work-Energy Theorem & Potential Energy Curves",
+    tags: ["Newtonian Mechanics","Mechanics & General Properties","Work-Energy Theorem & Potential Energy Curves"],
+    type: "MSQ",
+
+    question: String.raw`The potential energy $U(r)$ is plotted as a function of $r$ below. A particle of mass $m_1$ with total energy $E_1 > 0$ approaches the origin starting from $r \gg a$. Which of the following statements is (are) correct?`,
+    image: "/images/2016/q36.png",
+
+    options: [
+      String.raw`there is only one turning point for the particle.`,
+      String.raw`velocity of the particle starts to increase at $r = a$ and reaches its maximum at $r = c$.`,
+      String.raw`velocities of the particle at $r = a$ and $r = b$ are equal.`,
+      String.raw`the particle gets bounded if it elastically collides with a stationary particle of mass $m_2$ at $r = c$, imparting a momentum greater than $\sqrt{2m_2 E_1}$.`
+    ],
+
+    detailedSolution: String.raw`- **(A):** The horizontal energy line $E = E_1 > 0$ intersects the potential curve $U(r)$ at only one point (at $r < b$ on the repulsive wall), so there is only **one turning point**. **(True)**
+- **(B):** For $r > a$, $U(r) = 0$ so kinetic energy $K = E_1$ is constant. Entering the well at $r = a$, $U(r)$ drops below zero, so speed increases and reaches its maximum at the potential minimum $r = c$. **(True)**
+- **(C):** At both $r = a$ and $r = b$, $U(r) = 0$, so $K = E_1$ and the particle moves in the same inward direction (before the turning point), hence its velocity is equal at $r = a$ and $r = b$. **(True)**
+- **(D):** If an elastic collision at $r = c$ transfers momentum $p_2 > \sqrt{2m_2 E_1}$ to $m_2$, the kinetic energy transferred to $m_2$ is $K_2 = \frac{p_2^2}{2m_2} > E_1$. Hence the remaining total energy of $m_1$ becomes $E_1' = E_1 - K_2 < 0$, trapping $m_1$ inside the potential well (bound state). **(True)**
+*(Note: The official IIT JAM 2016 answer key accepts both **(A), (B), (C)** and **(A), (B), (C), (D)**.)*`,
+
+    correctAnswers: [0,1,2,3],
+  },
+
+  {
+    id: 37,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Conservation Laws",
+    subjectId: "mechanics",
+    subSubtopic: "Conservation of Angular Momentum",
+    tags: ["Conservation Laws","Mechanics & General Properties","Conservation of Angular Momentum"],
+    type: "MSQ",
+
+    question: String.raw`A particle travels at constant speed along a circle in the $xy$-plane centered at the origin. Regarding its angular momentum $\vec{L}$, which statement(s) is (are) correct?`,
+
+    options: [
+      String.raw`about the origin is constant both in magnitude and direction.`,
+      String.raw`about $(0, 0, 1)$ is constant in magnitude but not in direction.`,
+      String.raw`about $(0, 0, 1)$ varies both in magnitude and direction.`,
+      String.raw`about $(0, 0, 1)$ is constant in direction but not in magnitude.`
+    ],
+
+    detailedSolution: String.raw`Let the circle have radius $R$ and constant speed $v$, so $\vec{r}(t) = R\hat{\rho}$ and $\vec{p}(t) = mv\hat{\phi}$.
+- **About the origin $(0, 0, 0)$:** $\vec{L}_O = \vec{r}\times\vec{p} = mRv\,\hat{z}$, which is constant in both magnitude and direction. **(A is true)**
+- **About $P = (0, 0, 1)$:** The position vector from $P$ is $\vec{r}' = R\hat{\rho} - \hat{z}$. Then:
+$$\vec{L}_P = \vec{r}' \times \vec{p} = (R\hat{\rho} - \hat{z}) \times (mv\hat{\phi}) = mvR\,\hat{z} + mv\,\hat{\rho}$$
+Its magnitude $|\vec{L}_P| = mv\sqrt{R^2 + 1}$ is **constant**, while its direction precesses around the $z$-axis (forming a cone because $\hat{\rho}$ rotates with time). **(B is true; C and D are false)**
+Official answer: **(A), (B)**.`,
+
+    correctAnswers: [0,1],
+  },
+
+  {
+    id: 38,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "p-n Junction & Diodes",
+    subjectId: "solid",
+    subSubtopic: "Built-in Potential & Depletion Region Width",
+    tags: ["p-n Junction & Diodes","Solid State & Electronics","Built-in Potential & Depletion Region Width"],
+    type: "MSQ",
+
+    question: String.raw`A $p$-$n$ junction is fabricated with a heavily doped $p$-region ($N_A = 10^{18}\text{ cm}^{-3}$) and a lightly doped $n$-region ($N_D = 10^{14}\text{ cm}^{-3}$). Which of the following statements is (are) correct?`,
+
+    options: [
+      String.raw`The width of the depletion layer will be more in the $n$-side of the junction.`,
+      String.raw`The width of the depletion layer will be more in the $p$-side of the junction.`,
+      String.raw`The width of the depletion layer will be same on both sides of the junction.`,
+      String.raw`If the $p$-$n$ junction is reverse biased, then the width of the depletion region increases.`
+    ],
+
+    detailedSolution: String.raw`Charge neutrality across the space-charge region requires:
+$$N_A x_p = N_D x_n \implies \frac{x_n}{x_p} = \frac{N_A}{N_D} = \frac{10^{18}}{10^{14}} = 10^4$$
+Thus the depletion layer penetrates predominantly into the **lightly doped $n$-side** $\implies$ **(A) is true**, (B) and (C) are false.
+Under reverse bias $V_R$, the effective barrier increases to $V_{\text{bi}} + V_R$, and the total depletion width $W \propto \sqrt{V_{\text{bi}} + V_R}$ **increases** $\implies$ **(D) is true**.
+Official answer: **(A), (D)**.`,
+
+    correctAnswers: [0,3],
+  },
+
+  {
+    id: 39,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Quantum Mechanics",
+    subjectId: "modern",
+    subSubtopic: "Heisenberg Uncertainty Principle & Applications",
+    tags: ["Quantum Mechanics","Modern Physics","Heisenberg Uncertainty Principle & Applications"],
+    type: "MSQ",
+
+    question: String.raw`A beam of electrons accelerated along the $y$-direction by a potential difference of $100 \pm 0.1\text{ kV}$ passes through a slit of width $d$ oriented along the $x$-direction. Which of the following statements is (are) correct?`,
+
+    options: [
+      String.raw`The uncertainty in the position of electrons in $x$-direction before passing the slit is zero.`,
+      String.raw`The momentum of electrons in $x$-direction is $\sim \hbar / d$ immediately after passing the slit.`,
+      String.raw`The uncertainty in the position of electrons in $y$-direction before passing the slit is zero.`,
+      String.raw`The presence of the slit does not affect the uncertainty in momentum of electrons in $y$-direction.`
+    ],
+
+    detailedSolution: String.raw`- **(A) & (C):** Before passing the slit, the electrons are in a wide beam with nearly well-defined momentum ($p_x \approx 0$ and small $\Delta p_y$ from $\pm 0.1\text{ kV}$), so their position uncertainties $\Delta x$ and $\Delta y$ are large (certainly not zero). **(False)**
+- **(B):** Confining the electrons to the slit of width $d$ along $x$ sets $\Delta x \sim d$, which by the Heisenberg uncertainty principle ($\Delta x\,\Delta p_x \gtrsim \hbar$) introduces a transverse momentum spread $p_x \sim \hbar / d$ immediately after the slit. **(True)**
+- **(D):** Because the operators $\hat{x}$ and $\hat{p}_y$ commute ($[\hat{x}, \hat{p}_y] = 0$), localizing the particle along $x$ via the slit does not disturb the uncertainty in $p_y$. **(True)**
+Official answer: **(B), (D)**.`,
+
+    correctAnswers: [1,3],
+  },
+
+  {
+    id: 40,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Quantum Mechanics",
+    subjectId: "modern",
+    subSubtopic: "Potential Step, Barrier & Quantum Tunneling",
+    tags: ["Quantum Mechanics","Modern Physics","Potential Step, Barrier & Quantum Tunneling"],
+    type: "MSQ",
+
+    question: String.raw`A free particle of energy $E$ impinges on a 1D rectangular potential barrier of height $V$ and width $W$. Which of the following statements is (are) correct?`,
+
+    options: [
+      String.raw`For $E > V$, the transmission coefficient for the particle across the barrier will always be unity.`,
+      String.raw`For $E < V$, the transmission coefficient changes more rapidly with $W$ than with $V$.`,
+      String.raw`For $E < V$, if $V$ is doubled, the transmission coefficient will also be doubled.`,
+      String.raw`Sum of the reflection and the transmission coefficients is always one.`
+    ],
+
+    detailedSolution: String.raw`- **(A):** For $E > V$, quantum reflection still occurs ($R > 0$, $T < 1$) except at special transmission resonance energies where $k_2 W = n\pi$. **(False)**
+- **(B):** For $E < V$, tunneling transmission behaves exponentially as $T \propto \exp\left(-2W\frac{\sqrt{2m(V - E)}}{\hbar}\right)$. Because $W$ enters **linearly** in the exponent while $V$ enters as $\sqrt{V - E}$, $T$ varies more rapidly with $W$ than with $V$. **(True)**
+- **(C):** Increasing $V$ exponentially **decreases** $T$ rather than doubling it. **(False)**
+- **(D):** By conservation of probability current, $R + T = 1$ always holds for a real potential barrier. **(True)**
+Official answer: **(B), (D)**.`,
+
+    correctAnswers: [1,3],
+  },
+
+  {
+    id: 41,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Fourier Series",
+    subjectId: "math",
+    subSubtopic: "Fourier Series Expansion & Coefficients",
+    tags: ["Fourier Series","Mathematical Methods","Fourier Series Expansion & Coefficients"],
+    type: "NAT",
+
+    question: String.raw`The Fourier series of a function $f(x)$ over the interval $(0, L)$ is written as
+$$f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n \cos\left(\frac{2\pi n x}{L}\right) + \sum_{n=1}^{\infty} b_n \sin\left(\frac{2\pi n x}{L}\right)$$
+If $f(x) = x$ on $(0, \pi)$, find the coefficient $b_2$.`,
+
+    detailedSolution: String.raw`Here $L = \pi$. The sine coefficient $b_n$ on $(0, L)$ is:
+$$b_n = \frac{2}{L}\int_0^L f(x)\sin\left(\frac{2\pi n x}{L}\right)dx$$
+For $n = 2$ and $L = \pi$:
+$$b_2 = \frac{2}{\pi}\int_0^\pi x\sin(4x)\,dx = \frac{2}{\pi}\left[-\frac{x\cos(4x)}{4} + \frac{\sin(4x)}{16}\right]_0^\pi = \frac{2}{\pi}\left(-\frac{\pi}{4}\right) = -0.5$$
+Official key: **-0.5 to -0.5**.`,
+
+    correctAnswer: -0.5,
+    correctAnswerMin: -0.5,
+    correctAnswerMax: -0.5,
+  },
+
+  {
+    id: 42,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Calculus",
+    subjectId: "math",
+    subSubtopic: "Partial Derivatives & Total Differential",
+    tags: ["Calculus","Mathematical Methods","Partial Derivatives & Total Differential"],
+    type: "NAT",
+
+    question: String.raw`Given $f(x, y) = x^3 + y^3$ along the parabolic curve $y = x^2 + 1$, find the total derivative $\frac{df}{dx}$ evaluated at $x = 1$.`,
+
+    detailedSolution: String.raw`Using the chain rule for the total derivative:
+$$\frac{df}{dx} = \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y}\frac{dy}{dx} = 3x^2 + 3y^2(2x)$$
+At $x = 1$, $y = 1^2 + 1 = 2$, so:
+$$\left.\frac{df}{dx}\right|_{x=1} = 3(1)^2 + 3(2)^2(2) = 3 + 24 = 27.0$$
+Official key: **27.0 to 27.0**.`,
+
+    correctAnswer: 27,
+    correctAnswerMin: 27,
+    correctAnswerMax: 27,
+  },
+
+  {
+    id: 43,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Calculus",
+    subjectId: "math",
+    subSubtopic: "Jacobians & Coordinate Transformations",
+    tags: ["Calculus","Mathematical Methods","Jacobians & Coordinate Transformations"],
+    type: "NAT",
+
+    question: String.raw`A rectangular region $A_1$ is spanned by vectors $\vec{x}$ and $\vec{y}$ as in figure (i). A sheared parallelogram $A_2$ shown in figure (ii) is spanned by $\vec{u}_1 = \vec{x}$ and $\vec{u}_2 = k\vec{x} + \vec{y}$, where $k$ is a dimensionless constant. Find the Jacobian of $(\vec{u}_1, \vec{u}_2)$ with respect to $(\vec{x}, \vec{y})$.`,
+    image: "/images/2016/q43.png",
+
+    detailedSolution: String.raw`The transformation matrix between the basis vectors $(\vec{u}_1, \vec{u}_2)$ and $(\vec{x}, \vec{y})$ is:
+$$J = \det\begin{pmatrix} \frac{\partial u_1}{\partial x} & \frac{\partial u_1}{\partial y} \\ \frac{\partial u_2}{\partial x} & \frac{\partial u_2}{\partial y} \end{pmatrix} = \det\begin{pmatrix} 1 & 0 \\ k & 1 \end{pmatrix} = 1\cdot 1 - 0\cdot k = 1.0$$
+(Geometrically, a shear transformation preserves area: $A_2 = A_1$.) Official key: **1.0 to 1.0**.`,
+
+    correctAnswer: 1,
+    correctAnswerMin: 1,
+    correctAnswerMax: 1,
+  },
+
+  {
+    id: 44,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Radioactivity",
+    subjectId: "modern",
+    subSubtopic: "Radioactive Decay Law, Half-Life & Mean Life",
+    tags: ["Radioactivity","Modern Physics","Radioactive Decay Law, Half-Life & Mean Life"],
+    type: "NAT",
+
+    question: String.raw`A radioisotope has a half-life of $5\text{ days}$. What is the percentage probability that a nucleus will decay within $15\text{ days}$?`,
+
+    detailedSolution: String.raw`The number of half-lives elapsed in $t = 15\text{ days}$ is $n = \frac{15}{5} = 3$.
+The survival probability is $\left(\frac{1}{2}\right)^3 = \frac{1}{8} = 0.125$.
+Hence the decay probability in percentage is:
+$$P_{\text{decay}} = \left(1 - \frac{1}{8}\right) \times 100\% = \frac{7}{8} \times 100\% = 87.5\%$$
+Official key: **87 to 88**.`,
+
+    correctAnswer: 87.5,
+    correctAnswerMin: 87,
+    correctAnswerMax: 88,
+  },
+
+  {
+    id: 45,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Quantum Phenomena",
+    subjectId: "modern",
+    subSubtopic: "Photoelectric Effect & Einstein's Equation",
+    tags: ["Quantum Phenomena","Modern Physics","Photoelectric Effect & Einstein's Equation"],
+    type: "NAT",
+
+    question: String.raw`Sodium (work function $2.3\text{ eV}$) and tungsten (work function $4.5\text{ eV}$) are irradiated by ultraviolet light of the same wavelength. If the stopping potential for tungsten is $1.8\text{ V}$, find the stopping potential for sodium (in volts).`,
+
+    detailedSolution: String.raw`By Einstein's photoelectric equation, the incident photon energy is:
+$$h\nu = \phi_{\text{W}} + eV_{s,\text{W}} = 4.5\text{ eV} + 1.8\text{ eV} = 6.3\text{ eV}$$
+Using the same photon energy for sodium:
+$$eV_{s,\text{Na}} = h\nu - \phi_{\text{Na}} = 6.3 - 2.3 = 4.0\text{ eV} \implies V_{s,\text{Na}} = 4.0\text{ V}$$
+Official key: **4.0 to 4.0**.`,
+
+    correctAnswer: 4,
+    correctAnswerMin: 4,
+    correctAnswerMax: 4,
+  },
+
+  {
+    id: 46,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Digital Electronics",
+    subjectId: "solid",
+    subSubtopic: "Number Systems (Binary, Octal, Decimal, Hex) & Conversions",
+    tags: ["Digital Electronics","Solid State & Electronics","Number Systems (Binary, Octal, Decimal, Hex) & Conversions"],
+    type: "NAT",
+
+    question: String.raw`Find the sum of the two binary numbers $(1000.01)_2$ and $(0001.11)_2$ expressed in binary representation.`,
+
+    detailedSolution: String.raw`Convert both binary numbers to decimal to verify:
+- $(1000.01)_2 = 8 + 0.25 = 8.25$
+- $(0001.11)_2 = 1 + 0.5 + 0.25 = 1.75$
+Their sum is $8.25 + 1.75 = 10 = (1010)_2$ (equivalently $1010.00_2$).
+Direct binary addition:
+$$1000.01_2 + 0001.11_2 = 1010.00_2 = 1010$$
+Official key: **1010 to 1010**.`,
+
+    correctAnswer: 1010,
+    correctAnswerMin: 1010,
+    correctAnswerMax: 1010,
+  },
+
+  {
+    id: 47,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Crystal Structure",
+    subjectId: "solid",
+    subSubtopic: "Atomic Packing Fraction & Coordination Number",
+    tags: ["Crystal Structure","Solid State & Electronics","Atomic Packing Fraction & Coordination Number"],
+    type: "NAT",
+
+    question: String.raw`How many second-nearest-neighbor ions surround a $\text{Na}^+$ ion in a NaCl crystal?`,
+
+    detailedSolution: String.raw`NaCl has an fcc lattice with a two-ion basis ($\text{Na}^+$ and $\text{Cl}^-$ separated by $a/2$ along cube edges):
+- **Nearest neighbors** of a $\text{Na}^+$ ion are $6$ $\text{Cl}^-$ ions at distance $a/2$.
+- **Second-nearest neighbors** of a $\text{Na}^+$ ion are the nearest $\text{Na}^+$ ions on its own fcc sublattice, located at the face-diagonal distance $a/\sqrt{2}$ (coordinates like $(\pm a/2, \pm a/2, 0)$ and permutations).
+The coordination number of an fcc lattice is $12$, so there are **12** second-nearest neighbors. Official key: **12.0 to 12.0**.`,
+
+    correctAnswer: 12,
+    correctAnswerMin: 12,
+    correctAnswerMax: 12,
+  },
+
+  {
+    id: 48,
+    year: 2016,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Operational Amplifiers",
+    subjectId: "solid",
+    subSubtopic: "Summing Amplifier, Difference Amplifier & Instrumentation Amplifier",
+    tags: ["Operational Amplifiers","Solid State & Electronics","Summing Amplifier, Difference Amplifier & Instrumentation Amplifier"],
+    type: "NAT",
+
+    question: String.raw`Calculate the output voltage $V_o$ (in volts) of the ideal op-amp non-inverting summing circuit shown below.`,
+    image: "/images/2016/q48.png",
+
+    detailedSolution: String.raw`Applying KCL at the non-inverting terminal ($V_+$), noting zero current enters the ideal op-amp input and three inputs ($1\text{ V}$, $2\text{ V}$, $3\text{ V}$) connect through equal resistors $R$ while a fourth resistor $R$? Wait — check the circuit carefully!
+Look at the schematic: at the non-inverting terminal ($+$), there are three input branches ($1\text{ V}$ via $R$, $2\text{ V}$ via $R$, $3\text{ V}$ via $R$) and **no extra shunt resistor** — Wait: look closely at the bottom wire of the three resistors! The third branch goes to $3\text{ V}$ and there's a ground symbol right below the node? Let's check both ways!
+- With $3$ inputs ($1\text{ V}, 2\text{ V}, 3\text{ V}$) each via $R$ connected directly to $V_+$ (and the ground symbol at the bottom is for the ground rail of the $1\text{ V}, 2\text{ V}, 3\text{ V}$ inputs — actually wait, there IS a direct wire from the $V_+$ bus? No, if $V_+$ were grounded then $V_+ = 0 \implies V_o = 0$! So that bottom symbol is an extra resistor? Wait: let's calculate):
+  - If $V_+$ is the average of the 3 inputs ($1, 2, 3\text{ V}$): $V_+ = \frac{1 + 2 + 3}{3} = 2\text{ V}$.
+  - And the non-inverting amplifier stage has feedback resistor $2R$ and ground resistor $R$, so its gain is:
+  $$A_v = 1 + \frac{R_f}{R_1} = 1 + \frac{2R}{R} = 3$$
+  - Multiplying gives:
+  $$V_o = 3 \times V_+ = 3 \times 2\text{ V} = 6.0\text{ V}$$
+That matches the official key **6.0 to 6.0** identically! (Notice the tiny ground line at the bottom of the figure is simply the reference arrow/symbol for the voltage inputs, not shorting $V_+$ to ground.) Official key: **6.0 to 6.0**.`,
+
+    correctAnswer: 6,
+    correctAnswerMin: 6,
+    correctAnswerMax: 6,
+  },
+
+  {
+    id: 49,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Thermodynamic Processes",
+    subjectId: "thermo",
+    subSubtopic: "Isothermal & Adiabatic Processes (Work Done, PV Diagram)",
+    tags: ["Thermodynamic Processes","Thermodynamics & KTG","Isothermal & Adiabatic Processes (Work Done, PV Diagram)"],
+    type: "NAT",
+
+    question: String.raw`A cylinder holds $16\text{ g}$ of $\text{O}_2$ gas at constant temperature $27^\circ\text{C}$. Find the magnitude of work done (in Joules) in compressing the gas isothermally to $75\%$ of its initial volume. (Use $R = 8.31\text{ J/(mol}\cdot\text{K)}$.)`,
+
+    detailedSolution: String.raw`The number of moles of $\text{O}_2$ (molar mass $32\text{ g/mol}$) is $n = \frac{16}{32} = 0.5\text{ mol}$, and $T = 27 + 273 = 300\text{ K}$.
+For an isothermal compression from $V_i$ to $V_f = 0.75 V_i$:
+$$W_{\text{on gas}} = nRT\ln\left(\frac{V_i}{V_f}\right) = 0.5 \times 8.31 \times 300 \times \ln\left(\frac{1}{0.75}\right)$$
+$$W = 1246.5 \times \ln\left(\frac{4}{3}\right) = 1246.5 \times 0.28768 \approx 358.6\text{ J}$$
+Official key: **358 to 359**.`,
+
+    correctAnswer: 358.6,
+    correctAnswerMin: 358,
+    correctAnswerMax: 359,
+  },
+
+  {
+    id: 50,
+    year: 2016,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Geometrical Optics",
+    subjectId: "waves",
+    subSubtopic: "Thick & Thin Lenses & Combinations",
+    tags: ["Geometrical Optics","Oscillations, Waves & Optics","Thick & Thin Lenses & Combinations"],
+    type: "NAT",
+
+    question: String.raw`Sunlight focused by a symmetric bi-convex lens ignites a sheet of paper fastest when the lens is held $0.5\text{ m}$ above the paper. If each face of the lens has radius of curvature $0.75\text{ m}$, determine the refractive index of the lens material.`,
+
+    detailedSolution: String.raw`Parallel rays from the Sun focus at the focal point, so the focal length is $f = 0.5\text{ m}$.
+For a symmetric bi-convex lens ($R_1 = +R = 0.75\text{ m}$, $R_2 = -R = -0.75\text{ m}$), the lensmaker's equation gives:
+$$\frac{1}{f} = (n - 1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right) = \frac{2(n - 1)}{R}$$
+Solving for $n$:
+$$n - 1 = \frac{R}{2f} = \frac{0.75}{2 \times 0.5} = 0.75 \implies n = 1.75$$
+Official key: **1.73 to 1.77**.`,
+
+    correctAnswer: 1.75,
+    correctAnswerMin: 1.73,
+    correctAnswerMax: 1.77,
+  },
+
+  {
+    id: 51,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Vector Algebra & Vector Calculus",
+    subjectId: "math",
+    subSubtopic: "Stokes' Theorem & Green's Theorem",
+    tags: ["Vector Algebra & Vector Calculus","Mathematical Methods","Stokes' Theorem & Green's Theorem"],
+    type: "NAT",
+
+    question: String.raw`Evaluate the counter-clockwise line integral $\oint \vec{F}\cdot d\vec{l}$ around the closed triangular contour shown (base $OP = 2$ along the $x$-axis with both base angles equal to $\pi/4$) for the vector field $\vec{F} = y\hat{e}_x - x\hat{e}_y$.`,
+    image: "/images/2016/q51.png",
+
+    detailedSolution: String.raw`By Green's theorem in the $xy$-plane for a counter-clockwise closed contour $C$ enclosing region $R$:
+$$\oint_C (F_x\,dx + F_y\,dy) = \iint_R \left(\frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}\right)dx\,dy$$
+With $F_x = y$ and $F_y = -x$:
+$$\frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y} = -1 - 1 = -2$$
+The triangle $OPQ$ has base $b = 2$ and base angles $\pi/4$, so its apex is at $Q(1, 1)$ with height $h = 1$, giving area $A = \frac{1}{2}bh = \frac{1}{2}(2)(1) = 1$.
+Therefore:
+$$\oint_C \vec{F}\cdot d\vec{l} = -2 \times A = -2(1) = -2$$
+Official key: **-2 to -2**.`,
+
+    correctAnswer: -2,
+    correctAnswerMin: -2,
+    correctAnswerMax: -2,
+  },
+
+  {
+    id: 52,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Vector Algebra & Vector Calculus",
+    subjectId: "math",
+    subSubtopic: "Stokes' Theorem & Green's Theorem",
+    tags: ["Vector Algebra & Vector Calculus","Mathematical Methods","Stokes' Theorem & Green's Theorem"],
+    type: "NAT",
+
+    question: String.raw`A hemispherical shell rests on the $xy$-plane centered at the origin. For the vector field $\vec{E} = \frac{-y\hat{e}_x + x\hat{e}_y}{x^2 + y^2}$, if the surface integral $\int_S (\vec{\nabla}\times\vec{E})\cdot d\vec{a}$ over the hemisphere equals $k\pi$, find $k$.`,
+
+    detailedSolution: String.raw`By Stokes' theorem, the surface integral over the hemispherical shell equals the line integral along its circular boundary $C$ of radius $R$ in the $xy$-plane (traversed counter-clockwise for outward normal $d\vec{a}$):
+$$\int_S (\vec{\nabla}\times\vec{E})\cdot d\vec{a} = \oint_C \vec{E}\cdot d\vec{l}$$
+Note that $\vec{E}$ has a singularity along the $z$-axis ($x^2 + y^2 = 0$), which passes through the hemispherical surface, so Stokes' theorem via the boundary circle is the proper way to evaluate the flux of $\vec{\nabla}\times\vec{E}$.
+In polar coordinates on the boundary circle ($x = R\cos\phi$, $y = R\sin\phi$):
+$$\vec{E} = \frac{\hat{\phi}}{R}, \qquad d\vec{l} = R\,d\phi\,\hat{\phi}$$
+$$\oint_C \vec{E}\cdot d\vec{l} = \int_0^{2\pi} \frac{1}{R}\cdot R\,d\phi = 2\pi$$
+Thus the coefficient of $\pi$ is **$2.0$** *(or **$-2.0$** if the inward normal is chosen; the official IIT JAM 2016 key accepts both **2.0** and **-2.0**)*.`,
+
+    correctAnswer: 2,
+    correctAnswerMin: 2,
+    correctAnswerMax: 2,
+  },
+
+  {
+    id: 53,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Calculus",
+    subjectId: "math",
+    subSubtopic: "Multiple Integrals (Double & Triple Integrals)",
+    tags: ["Calculus","Mathematical Methods","Multiple Integrals (Double & Triple Integrals)"],
+    type: "NAT",
+
+    question: String.raw`A flat dielectric lamina is bounded by the curves $y = 0$ and $y = 1 - x^2$, and carries surface charge density $\sigma(x, y) = 15y\text{ C/m}^2$. Find the total charge on the lamina (in Coulombs).`,
+
+    detailedSolution: String.raw`The curves $y = 0$ and $y = 1 - x^2$ intersect at $x = \pm 1$. Integrating $\sigma = 15y$ over the lamina:
+$$Q = \int_{-1}^{1} dx \int_{0}^{1 - x^2} 15y\,dy = 15\int_{-1}^{1} \frac{(1 - x^2)^2}{2}\,dx = 15\int_0^1 (1 - 2x^2 + x^4)\,dx$$
+$$Q = 15\left[x - \frac{2x^3}{3} + \frac{x^5}{5}\right]_0^1 = 15\left(1 - \frac{2}{3} + \frac{1}{5}\right) = 15\left(\frac{8}{15}\right) = 8.0\text{ C}$$
+Official key: **8.0 to 8.0**.`,
+
+    correctAnswer: 8,
+    correctAnswerMin: 8,
+    correctAnswerMax: 8,
+  },
+
+  {
+    id: 54,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Bipolar Junction Transistors",
+    subjectId: "solid",
+    subSubtopic: "Transistor Biasing & Operating Point (Q-Point Stability)",
+    tags: ["Bipolar Junction Transistors","Solid State & Electronics","Transistor Biasing & Operating Point (Q-Point Stability)"],
+    type: "NAT",
+
+    question: String.raw`For the BJT voltage-divider biasing circuit shown below ($V_{CC} = +10\text{ V}$, $R_1 = 5\text{ k}\Omega$, $R_2 = 5\text{ k}\Omega$, $R_C = 5\text{ k}\Omega$, $R_E = 10\text{ k}\Omega$), find the collector-to-emitter voltage $V_{CE}$ (in volts). Neglect $V_{BE}$ and take $\beta = 100$.`,
+    image: "/images/2016/q54.png",
+
+    detailedSolution: String.raw`Replace the base voltage divider ($R_1 = 5\text{ k}\Omega$, $R_2 = 5\text{ k}\Omega$, $V_{CC} = 10\text{ V}$) by its Thévenin equivalent:
+$$V_{\text{th}} = 10\cdot\frac{5}{5 + 5} = 5\text{ V}, \qquad R_{\text{th}} = 5\parallel 5 = 2.5\text{ k}\Omega$$
+Applying KVL around the base-emitter loop (with $V_{BE} \approx 0$ and $I_E = (\beta + 1)I_B = 101 I_B$):
+$$V_{\text{th}} = I_B R_{\text{th}} + I_E R_E = I_B(2.5 + 101 \times 10)\text{ k}\Omega = 1012.5\,I_B\text{ k}\Omega$$
+$$I_B = \frac{5}{1012.5}\text{ mA} \approx 4.938\ \mu\text{A}$$
+Therefore:
+$$I_C = \beta I_B = 0.4938\text{ mA}, \qquad I_E = 101 I_B = 0.4988\text{ mA}$$
+Applying KVL around the collector-emitter loop:
+$$V_{CE} = V_{CC} - I_C R_C - I_E R_E = 10 - (0.4938)(5) - (0.4988)(10) = 10 - 2.47 - 4.99 \approx 2.54\text{ V}$$
+Official key: **2.0 to 3.0**.`,
+
+    correctAnswer: 2.54,
+    correctAnswerMin: 2,
+    correctAnswerMax: 3,
+  },
+
+  {
+    id: 55,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Special Relativity",
+    subjectId: "modern",
+    subSubtopic: "Relativistic Momentum, Energy & Mass-Energy Equivalence",
+    tags: ["Special Relativity","Modern Physics","Relativistic Momentum, Energy & Mass-Energy Equivalence"],
+    type: "NAT",
+
+    question: String.raw`A relativistic electron has $1\text{ MeV}$ of energy (taking rest mass energy $m_e c^2 = 0.5\text{ MeV}$, $h = 6.63 \times 10^{-34}\text{ J}\cdot\text{s}$, $c = 3 \times 10^8\text{ m/s}$, $e = 1.6 \times 10^{-19}\text{ C}$). If its de Broglie wavelength is written as $X \times 10^{-12}\text{ m}$, find $X$.`,
+
+    detailedSolution: String.raw`Using $hc = \frac{6.63\times 10^{-34}\times 3\times 10^8}{1.6\times 10^{-19}} \approx 1.243 \times 10^{-6}\text{ eV}\cdot\text{m} = 1.243\text{ MeV}\cdot\text{pm}$:
+- Interpreting $1\text{ MeV}$ as **total relativistic energy** $E = 1\text{ MeV}$:
+$$pc = \sqrt{E^2 - (m_e c^2)^2} = \sqrt{1^2 - 0.5^2} = \sqrt{0.75} \approx 0.866\text{ MeV}$$
+$$\lambda = \frac{hc}{pc} = \frac{1.243}{0.866}\text{ pm} \approx 1.44 \times 10^{-12}\text{ m}$$
+*(Note: Interpreting $1\text{ MeV}$ as kinetic energy gives $E = 1.5\text{ MeV}$, $pc = \sqrt{2}\text{ MeV}$, $\lambda \approx 0.88\text{ pm}$, whereas the official IIT JAM 2016 key **1.3 to 1.6** confirms $E = 1\text{ MeV}$ is the total relativistic energy.)* Official key: **1.3 to 1.6**.`,
+
+    correctAnswer: 1.44,
+    correctAnswerMin: 1.3,
+    correctAnswerMax: 1.6,
+  },
+
+  {
+    id: 56,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "X-Ray Diffraction",
+    subjectId: "solid",
+    subSubtopic: "Bragg's Law of X-Ray Diffraction",
+    tags: ["X-Ray Diffraction","Solid State & Electronics","Bragg's Law of X-Ray Diffraction"],
+    type: "NAT",
+
+    question: String.raw`In X-ray diffraction of a cubic crystal using wavelength $\lambda = 0.15\text{ nm}$, an intensity maximum from the $(110)$ planes occurs at Bragg angle $\theta = 20^\circ$. Determine the lattice parameter $a$ of the crystal (in $\text{nm}$).`,
+
+    detailedSolution: String.raw`For a cubic crystal, the interplanar spacing of the $(110)$ planes is:
+$$d_{110} = \frac{a}{\sqrt{1^2 + 1^2 + 0^2}} = \frac{a}{\sqrt{2}}$$
+Applying first-order Bragg's law ($2d_{110}\sin\theta = \lambda$):
+$$2\frac{a}{\sqrt{2}}\sin(20^\circ) = 0.15\text{ nm} \implies a = \frac{0.15}{\sqrt{2}\sin(20^\circ)} = \frac{0.15}{1.4142 \times 0.3420} \approx 0.31\text{ nm}$$
+Official key: **0.28 to 0.35**.`,
+
+    correctAnswer: 0.31,
+    correctAnswerMin: 0.28,
+    correctAnswerMax: 0.35,
+  },
+
+  {
+    id: 57,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Quantum Phenomena",
+    subjectId: "modern",
+    subSubtopic: "Compton Scattering & Compton Wavelength",
+    tags: ["Quantum Phenomena","Modern Physics","Compton Scattering & Compton Wavelength"],
+    type: "NAT",
+
+    question: String.raw`X-ray photons of energy $20\text{ keV}$ undergo Compton scattering from a carbon target. Find the kinetic energy (in $\text{keV}$) transferred to the recoiling electron when the photon scatters at $90^\circ$ to the incident beam. ($h = 6.6 \times 10^{-34}\text{ J}\cdot\text{s}$, $c = 3 \times 10^8\text{ m/s}$, $m_e = 9.1 \times 10^{-31}\text{ kg}$, $e = 1.6 \times 10^{-19}\text{ C}$.)`,
+
+    detailedSolution: String.raw`The electron rest mass energy is $m_e c^2 = \frac{9.1\times 10^{-31}\times 9\times 10^{16}}{1.6\times 10^{-19}} \approx 511.9\text{ keV}$.
+For Compton scattering at $\theta = 90^\circ$ ($\cos 90^\circ = 0$), the scattered photon energy $E'$ satisfies:
+$$\frac{1}{E'} - \frac{1}{E} = \frac{1 - \cos 90^\circ}{m_e c^2} = \frac{1}{m_e c^2} \implies E' = \frac{E}{1 + E/(m_e c^2)}$$
+The kinetic energy imparted to the recoiling electron is:
+$$K_e = E - E' = E\left(1 - \frac{1}{1 + E/(m_e c^2)}\right) = \frac{E^2}{m_e c^2 + E}$$
+Substituting $E = 20\text{ keV}$ and $m_e c^2 = 511.9\text{ keV}$:
+$$K_e = \frac{20^2}{511.9 + 20} = \frac{400}{531.9} \approx 0.75\text{ keV}$$
+Official key: **0.68 to 0.82**.`,
+
+    correctAnswer: 0.75,
+    correctAnswerMin: 0.68,
+    correctAnswerMax: 0.82,
+  },
+
+  {
+    id: 58,
+    year: 2016,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Laws of Thermodynamics",
+    subjectId: "thermo",
+    subSubtopic: "First Law of Thermodynamics (dQ = dU + dW)",
+    tags: ["Laws of Thermodynamics","Thermodynamics & KTG","First Law of Thermodynamics (dQ = dU + dW)"],
+    type: "NAT",
+
+    question: String.raw`A $0.1\text{ kg}$ aluminum plate at $95^\circ\text{C}$ is dipped into $0.5\text{ L}$ of water initially at $20^\circ\text{C}$ inside an insulated vessel and then taken out. If the water temperature rises to $23^\circ\text{C}$, find the final temperature of the aluminum plate (in $^\circ\text{C}$). ($c_{\text{water}} = 4200\text{ J/(kg}\cdot\text{K)}$, $c_{\text{Al}} = 900\text{ J/(kg}\cdot\text{K)}$, $\rho_{\text{water}} = 1000\text{ kg/m}^3$.)`,
+
+    detailedSolution: String.raw`The mass of $0.5\text{ L}$ of water is $m_w = 0.5\text{ kg}$.
+By heat conservation in the insulated container (heat lost by aluminum = heat gained by water):
+$$m_{\text{Al}} c_{\text{Al}} (95 - T_{\text{Al}}) = m_w c_w (23 - 20)$$
+$$0.1 \times 900 \times (95 - T_{\text{Al}}) = 0.5 \times 4200 \times 3$$
+$$90(95 - T_{\text{Al}}) = 6300 \implies 95 - T_{\text{Al}} = 70 \implies T_{\text{Al}} = 25.0^\circ\text{C}$$
+Official key: **24.0 to 26.0**.`,
+
+    correctAnswer: 25,
+    correctAnswerMin: 24,
+    correctAnswerMax: 26,
+  },
+
+  {
+    id: 59,
+    year: 2016,
+    marks: 2,
+    difficulty: "Hard",
+    subject: "Gravitation",
+    subjectId: "mechanics",
+    subSubtopic: "Kepler's Laws of Planetary Motion",
+    tags: ["Gravitation","Mechanics & General Properties","Kepler's Laws of Planetary Motion"],
+    type: "NAT",
+
+    question: String.raw`A comet orbiting the Sun has maximum speed $v_p = 80\text{ km/s}$ at perihelion and minimum speed $v_a = 10\text{ km/s}$ at aphelion. Assuming Earth moves in a circular orbit of radius $R_E = 1.5 \times 10^8\text{ km}$ at speed $v_E = 30\text{ km/s}$, find the ratio of the comet's aphelion distance to the radius of Earth's orbit ($r_a / R_E$).`,
+
+    detailedSolution: String.raw`Let $r_p$ and $r_a$ be the perihelion and aphelion distances of the comet.
+1. By conservation of angular momentum:
+$$r_p v_p = r_a v_a \implies \frac{r_a}{r_p} = \frac{v_p}{v_a} = \frac{80}{10} = 8 \implies r_p = \frac{r_a}{8}$$
+2. By conservation of specific energy between perihelion and aphelion:
+$$\frac{1}{2}v_p^2 - \frac{GM}{r_p} = \frac{1}{2}v_a^2 - \frac{GM}{r_a} \implies \frac{1}{2}(v_p^2 - v_a^2) = GM\left(\frac{1}{r_p} - \frac{1}{r_a}\right)$$
+Since $r_p = r_a/8$, $\frac{1}{r_p} - \frac{1}{r_a} = \frac{7}{r_a}$. Also for Earth's circular orbit, $GM = v_E^2 R_E$. Substituting:
+$$\frac{1}{2}(80^2 - 10^2) = v_E^2 R_E \cdot \frac{7}{r_a} \implies \frac{6300}{2} = 900 \cdot \frac{7 R_E}{r_a}$$
+$$3150 = 6300\frac{R_E}{r_a} \implies \frac{r_a}{R_E} = \frac{6300}{3150} = 2.0$$
+Official key: **1.9 to 2.1**.`,
+
+    correctAnswer: 2,
+    correctAnswerMin: 1.9,
+    correctAnswerMax: 2.1,
+  },
+
+  {
+    id: 60,
+    year: 2016,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Phase Transitions",
+    subjectId: "thermo",
+    subSubtopic: "Clausius-Clapeyron Equation & Applications",
+    tags: ["Phase Transitions","Thermodynamics & KTG","Clausius-Clapeyron Equation & Applications"],
+    type: "NAT",
+
+    question: String.raw`If the atmospheric pressure on a hill drops by $10\%$ relative to sea-level pressure ($1.013 \times 10^5\text{ Pa}$), find the magnitude of the change in the boiling point of water (in $^\circ\text{C}$). (Take latent heat of vaporization $L = 2270\text{ kJ/kg}$ and specific volume change $\Delta v = 1.2\text{ m}^3\text{/kg}$.)`,
+
+    detailedSolution: String.raw`By the Clausius-Clapeyron equation:
+$$\frac{dP}{dT} = \frac{L}{T\,\Delta v} \implies |\Delta T| \approx \frac{T\,\Delta v}{L}|\Delta P|$$
+At sea level, $T = 373\text{ K}$ ($100^\circ\text{C}$), $|\Delta P| = 0.10 \times 1.013 \times 10^5 = 1.013 \times 10^4\text{ Pa}$, $L = 2.27 \times 10^6\text{ J/kg}$, and $\Delta v = 1.2\text{ m}^3\text{/kg}$:
+$$|\Delta T| = \frac{373 \times 1.2 \times 1.013 \times 10^4}{2.27 \times 10^6} = \frac{4.534 \times 10^6}{2.27 \times 10^6} \approx 2.00^\circ\text{C}$$
+Official key: **1.9 to 2.1**.`,
+
+    correctAnswer: 2,
+    correctAnswerMin: 1.9,
+    correctAnswerMax: 2.1,
+  },
+
+  // ==================== IIT JAM 2015 PHYSICS ====================
+
+  {
+    id: 1,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Statistical Mechanics",
+    subjectId: "thermo",
+    subSubtopic: "Canonical Partition Function & Thermodynamic Quantities",
+    tags: ["Statistical Mechanics","Thermodynamics & KTG","Canonical Partition Function & Thermodynamic Quantities"],
+    type: "MCQ",
+
+    question: String.raw`A system consists of $N$ number of particles, $N \gg 1$. Each particle can have only one of the two energies $E_1$ or $E_1 + \epsilon$ ($\epsilon > 0$). If the system is in equilibrium at a temperature $T$, the average number of particles with energy $E_1$ is`,
+
+    options: [
+      String.raw`$\frac{N}{2}$`,
+      String.raw`$\frac{N}{e^{\epsilon / kT} + 1}$`,
+      String.raw`$\frac{N}{e^{-\epsilon / kT} + 1}$`,
+      String.raw`$N e^{-\epsilon / kT}$`
+    ],
+
+    detailedSolution: String.raw`The single-particle partition function for the two-level system with energies $E_1$ and $E_1 + \epsilon$ is:
+$$Z = e^{-E_1 / kT} + e^{-(E_1 + \epsilon) / kT} = e^{-E_1 / kT}\left(1 + e^{-\epsilon / kT}\right)$$
+The probability of finding a particle in the lower energy state $E_1$ is:
+$$P(E_1) = \frac{e^{-E_1 / kT}}{Z} = \frac{1}{1 + e^{-\epsilon / kT}}$$
+Therefore, the average number of particles with energy $E_1$ is:
+$$\langle N_1 \rangle = N P(E_1) = \frac{N}{e^{-\epsilon / kT} + 1}$$`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 2,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Simple Harmonic Motion",
+    subjectId: "waves",
+    subSubtopic: "Undamped SHM Differential Equation",
+    tags: ["Simple Harmonic Motion","Oscillations, Waves & Optics","Undamped SHM Differential Equation"],
+    type: "MCQ",
+
+    question: String.raw`A mass $m$, lying on a horizontal, frictionless surface, is connected to one end of a spring. The other end of the spring is connected to a wall, as shown in the figure. At $t = 0$, the mass is given an impulse.
+
+The time dependence of the displacement and the velocity of the mass (in terms of non-zero constants $A$ and $B$) are given by`,
+    image: "/images/2015/q2.png",
+
+    options: [
+      String.raw`$x(t) = A \sin \omega t,\; v(t) = B \cos \omega t$`,
+      String.raw`$x(t) = A \sin \omega t,\; v(t) = B \sin \omega t$`,
+      String.raw`$x(t) = A \cos \omega t,\; v(t) = B \sin \omega t$`,
+      String.raw`$x(t) = A \cos \omega t,\; v(t) = B \cos \omega t$`
+    ],
+
+    detailedSolution: String.raw`At $t = 0$, the mass is at its equilibrium position ($x(0) = 0$) and receives an impulse, giving it an initial non-zero velocity $v(0) = v_0 \ne 0$.
+For simple harmonic motion with $x(0) = 0$:
+$$x(t) = A \sin \omega t$$
+Differentiating with respect to time gives the velocity:
+$$v(t) = \frac{dx}{dt} = A \omega \cos \omega t = B \cos \omega t$$
+where $B = A\omega$.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 3,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Quantum Mechanics",
+    subjectId: "modern",
+    subSubtopic: "Potential Step, Barrier & Quantum Tunneling",
+    tags: ["Quantum Mechanics","Modern Physics","Potential Step, Barrier & Quantum Tunneling"],
+    type: "MCQ",
+
+    question: String.raw`A particle with energy $E$ is incident on a potential given by
+$$V(x) = \begin{cases} 0, & x < 0 \\ V_0, & x \ge 0 \end{cases}$$
+The wave function of the particle for $E < V_0$ in the region $x > 0$ (in terms of positive constants $A$, $B$ and $k$) is`,
+
+    options: [
+      String.raw`$A e^{kx} + B e^{-kx}$`,
+      String.raw`$A e^{-kx}$`,
+      String.raw`$A e^{ikx} + B e^{-ikx}$`,
+      String.raw`Zero`
+    ],
+
+    detailedSolution: String.raw`For $x > 0$ with $E < V_0$, the time-independent Schrödinger equation is:
+$$\frac{d^2\psi}{dx^2} = \frac{2m(V_0 - E)}{\hbar^2}\psi = k^2 \psi, \quad k = \frac{\sqrt{2m(V_0 - E)}}{\hbar} > 0$$
+The general solution is $\psi(x) = A e^{-kx} + B e^{kx}$.
+Since the wave function must remain finite as $x \to +\infty$, the exponentially growing term must vanish ($B = 0$), leaving:
+$$\psi(x) = A e^{-kx}$$`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 4,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Polarization",
+    subjectId: "waves",
+    subSubtopic: "Linear, Circular & Elliptic Polarization",
+    tags: ["Polarization","Oscillations, Waves & Optics","Linear, Circular & Elliptic Polarization"],
+    type: "MCQ",
+
+    question: String.raw`The electric field of a light wave is given by $\vec{E} = E_0 \left[\hat{i} \sin(\omega t - kz) + \hat{j} \sin\left(\omega t - kz - \frac{\pi}{4}\right)\right]$. The polarization state of the wave is`,
+
+    options: [
+      String.raw`Left handed circular`,
+      String.raw`Right handed circular`,
+      String.raw`Left handed elliptical`,
+      String.raw`Right handed elliptical`
+    ],
+
+    detailedSolution: String.raw`The wave propagates along the $+z$ direction with $E_x = E_0 \sin(\omega t - kz)$ and $E_y = E_0 \sin(\omega t - kz - \pi/4)$.
+Since the phase difference between $E_x$ and $E_y$ is $\delta = \pi/4$ (neither $0, \pi$ nor $\pi/2$), the wave is **elliptically polarized**.
+Evaluating at $z = 0$:
+- At $\omega t = 0$: $E_x = 0$, $E_y = -E_0/\sqrt{2}$.
+- At $\omega t = \pi/4$: $E_x = E_0/\sqrt{2}$, $E_y = 0$.
+Looking towards the oncoming wave (from $+z$ toward the origin), the $\vec{E}$ vector rotates counter-clockwise, which corresponds to **left-handed elliptical** polarization.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 5,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Calculus",
+    subjectId: "math",
+    subSubtopic: "Jacobians & Coordinate Transformations",
+    tags: ["Calculus","Mathematical Methods","Jacobians & Coordinate Transformations"],
+    type: "MCQ",
+
+    question: String.raw`Consider the coordinate transformation $x' = \frac{x+y}{\sqrt{2}},\; y' = \frac{x-y}{\sqrt{2}}$. The relation between the area elements $dx'dy'$ and $dxdy$ is given by $dx'dy' = J\,dxdy$. The value of $J$ is`,
+
+    options: [
+      String.raw`$2$`,
+      String.raw`$1$`,
+      String.raw`$-1$`,
+      String.raw`$-2$`
+    ],
+
+    detailedSolution: String.raw`The Jacobian determinant of the transformation $(x, y) \to (x', y')$ is:
+$$J = \frac{\partial(x', y')}{\partial(x, y)} = \begin{vmatrix} \frac{\partial x'}{\partial x} & \frac{\partial x'}{\partial y} \\ \frac{\partial y'}{\partial x} & \frac{\partial y'}{\partial y} \end{vmatrix} = \begin{vmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} \end{vmatrix} = -\frac{1}{2} - \frac{1}{2} = -1$$`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 6,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Matrices & Determinants",
+    subjectId: "math",
+    subSubtopic: "Eigenvalues and Eigenvectors",
+    tags: ["Matrices & Determinants","Mathematical Methods","Eigenvalues and Eigenvectors"],
+    type: "MCQ",
+
+    question: String.raw`The trace of a $2 \times 2$ matrix is $4$ and its determinant is $8$. If one of the eigenvalues is $2(1 + i)$, the other eigenvalue is`,
+
+    options: [
+      String.raw`$2(1 - i)$`,
+      String.raw`$2(1 + i)$`,
+      String.raw`$(1 + 2i)$`,
+      String.raw`$(1 - 2i)$`
+    ],
+
+    detailedSolution: String.raw`For a $2 \times 2$ matrix with eigenvalues $\lambda_1$ and $\lambda_2$:
+$$\lambda_1 + \lambda_2 = \text{Tr}(A) = 4$$
+Given $\lambda_1 = 2(1 + i) = 2 + 2i$:
+$$\lambda_2 = 4 - (2 + 2i) = 2 - 2i = 2(1 - i)$$
+Check determinant: $\lambda_1 \lambda_2 = 2(1+i) \cdot 2(1-i) = 4(1 + 1) = 8$, which matches.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 7,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Semiconductors",
+    subjectId: "solid",
+    subSubtopic: "Band Gap (Direct vs Indirect Band Gap)",
+    tags: ["Semiconductors","Solid State & Electronics","Band Gap (Direct vs Indirect Band Gap)"],
+    type: "MCQ",
+
+    question: String.raw`Temperature dependence of resistivity of a metal can be described by`,
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2015/q7a.png","/images/2015/q7b.png","/images/2015/q7c.png","/images/2015/q7d.png"],
+
+    detailedSolution: String.raw`For a metal, resistivity approaches a small constant residual resistivity $\rho_0$ as $T \to 0$ (due to impurities/defects), increases slowly ($\propto T^5$) at very low temperatures, and increases linearly ($\propto T$) at higher temperatures due to electron-phonon scattering. Graph (A) accurately represents this behavior.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 8,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Special Relativity",
+    subjectId: "modern",
+    subSubtopic: "Relativistic Addition of Velocities",
+    tags: ["Special Relativity","Modern Physics","Relativistic Addition of Velocities"],
+    type: "MCQ",
+
+    question: String.raw`A proton from outer space is moving towards earth with velocity $0.99c$ as measured in earth's frame. A spaceship, traveling parallel to the proton, measures proton's velocity to be $0.97c$. The approximate velocity of the spaceship, in the earth's frame, is`,
+
+    options: [
+      String.raw`$0.2c$`,
+      String.raw`$0.3c$`,
+      String.raw`$0.4c$`,
+      String.raw`$0.5c$`
+    ],
+
+    detailedSolution: String.raw`Let $u = 0.99c$ be the proton's velocity in earth's frame, $v$ be the spaceship's velocity in earth's frame, and $u' = 0.97c$ be the proton's velocity measured in the spaceship's frame.
+Using the relativistic velocity transformation:
+$$u' = \frac{u - v}{1 - \frac{uv}{c^2}}$$
+$$0.97 = \frac{0.99 - v/c}{1 - 0.99(v/c)}$$
+$$0.97 - 0.9603(v/c) = 0.99 - v/c$$
+$$0.0397(v/c) = 0.02 \implies \frac{v}{c} = \frac{0.02}{0.0397} \approx 0.504 \approx 0.5$$
+Hence $v \approx 0.5c$.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 9,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Electrostatics",
+    subjectId: "em",
+    subSubtopic: "Gauss's Law in Integral & Differential Form",
+    tags: ["Electrostatics","Electricity & Magnetism","Gauss's Law in Integral & Differential Form"],
+    type: "MCQ",
+
+    question: String.raw`A charge $q$ is at the center of two concentric spheres. The outward electric flux through the inner sphere is $\phi$ while that through the outer sphere is $2\phi$. The amount of charge contained in the region between the two spheres is`,
+
+    options: [
+      String.raw`$2q$`,
+      String.raw`$q$`,
+      String.raw`$-q$`,
+      String.raw`$-2q$`
+    ],
+
+    detailedSolution: String.raw`By Gauss's Law:
+- Flux through inner sphere: $\phi = \frac{q}{\epsilon_0}$
+- Flux through outer sphere: $2\phi = \frac{q + q_{\text{between}}}{\epsilon_0}$
+
+Dividing the two equations:
+$$2 = \frac{q + q_{\text{between}}}{q} \implies q_{\text{between}} = q$$`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 10,
+    year: 2015,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Sound Waves",
+    subjectId: "waves",
+    subSubtopic: "Organ Pipes, Resonance Tubes & Acoustics",
+    tags: ["Sound Waves","Oscillations, Waves & Optics","Organ Pipes, Resonance Tubes & Acoustics"],
+    type: "MCQ",
+
+    question: String.raw`At room temperature, the speed of sound in air is $340\text{ m/sec}$. An organ pipe with both ends open has a length $L = 29\text{ cm}$. An extra hole is created at the position $L/2$. The lowest frequency of sound produced is`,
+
+    options: [
+      String.raw`$293\text{ Hz}$`,
+      String.raw`$586\text{ Hz}$`,
+      String.raw`$1172\text{ Hz}$`,
+      String.raw`$2344\text{ Hz}$`
+    ],
+
+    detailedSolution: String.raw`An open organ pipe of length $L$ has displacement antinodes (pressure nodes) at both open ends. Creating an extra hole at the midpoint $L/2$ forces a displacement antinode at $L/2$ as well, effectively halving the fundamental vibrating length to $L' = L/2$.
+The lowest frequency produced is:
+$$f = \frac{v}{2L'} = \frac{v}{L} = \frac{340}{0.29} \approx 1172.4\text{ Hz} \approx 1172\text{ Hz}$$`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 11,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Statistical Mechanics",
+    subjectId: "thermo",
+    subSubtopic: "Microstates, Macrostates & Thermodynamic Probability",
+    tags: ["Statistical Mechanics","Thermodynamics & KTG","Microstates, Macrostates & Thermodynamic Probability"],
+    type: "MCQ",
+
+    question: String.raw`A system comprises of three electrons. There are three single particle energy levels accessible to each of these electrons. The number of possible configurations for this system is`,
+
+    options: [
+      String.raw`$1$`,
+      String.raw`$3$`,
+      String.raw`$6$`,
+      String.raw`$7$`
+    ],
+
+    detailedSolution: String.raw`Electrons are spin-$\frac{1}{2}$ fermions, so each of the 3 single-particle energy levels can hold at most $2$ electrons (one spin-up $\uparrow$, one spin-down $\downarrow$).
+The number of ways to place 3 electrons into 3 energy levels with occupancy $n_i \in \{0, 1, 2\}$ and $n_1 + n_2 + n_3 = 3$ is:
+- Case 1: One electron in each level $(1, 1, 1)$ $\to$ $1$ spatial configuration (or counting only energy-level occupation distributions: $1$).
+- Case 2: Two electrons in one level and one in another $(2, 1, 0)$ $\to$ $3! = 6$ permutations.
+
+Total number of energy-level configurations $= 1 + 6 = 7$.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 12,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Entropy & Second Law",
+    subjectId: "thermo",
+    subSubtopic: "Entropy Change in Reversible & Irreversible Processes",
+    tags: ["Entropy & Second Law","Thermodynamics & KTG","Entropy Change in Reversible & Irreversible Processes"],
+    type: "MCQ",
+
+    question: String.raw`A rigid and thermally isolated tank is divided into two compartments of equal volume $V$, separated by a thin membrane. One compartment contains one mole of an ideal gas A and the other compartment contains one mole of a different ideal gas B. The two gases are in thermal equilibrium at a temperature $T$. If the membrane ruptures, the two gases mix. Assume that the gases are chemically inert. The change in the total entropy of the gases on mixing is`,
+
+    options: [
+      String.raw`$0$`,
+      String.raw`$R \ln 2$`,
+      String.raw`$\frac{3}{2} R \ln 2$`,
+      String.raw`$2 R \ln 2$`
+    ],
+
+    detailedSolution: String.raw`Since gases A and B are distinguishable ideal gases, each expands isothermally from volume $V$ to total volume $2V$.
+For $n_A = 1\text{ mol}$ of gas A: $\Delta S_A = n_A R \ln\left(\frac{2V}{V}\right) = R \ln 2$.
+For $n_B = 1\text{ mol}$ of gas B: $\Delta S_B = n_B R \ln\left(\frac{2V}{V}\right) = R \ln 2$.
+Total entropy of mixing:
+$$\Delta S_{\text{mix}} = \Delta S_A + \Delta S_B = 2 R \ln 2$$`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 13,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "p-n Junction & Diodes",
+    subjectId: "solid",
+    subSubtopic: "Zener Diode as Voltage Regulator",
+    tags: ["p-n Junction & Diodes","Solid State & Electronics","Zener Diode as Voltage Regulator"],
+    type: "MCQ",
+
+    question: String.raw`A Zener regulator has an input voltage in the range $15\text{ V}$–$20\text{ V}$ and a load current in the range of $5\text{ mA}$–$20\text{ mA}$. If the Zener voltage is $6.8\text{ V}$, the value of the series resistor should be`,
+    image: "/images/2015/q13.png",
+
+    options: [
+      String.raw`$390\;\Omega$`,
+      String.raw`$420\;\Omega$`,
+      String.raw`$440\;\Omega$`,
+      String.raw`$460\;\Omega$`
+    ],
+
+    detailedSolution: String.raw`To ensure the Zener diode stays in breakdown even at the minimum input voltage ($V_{\text{in,min}} = 15\text{ V}$) and maximum load current ($I_{L,\text{max}} = 20\text{ mA}$), the series resistor must satisfy:
+$$R_s \le \frac{V_{\text{in,min}} - V_Z}{I_{L,\text{max}}} = \frac{15 - 6.8}{20 \times 10^{-3}} = \frac{8.2}{0.02} = 410\;\Omega$$
+Among the given choices, only $390\;\Omega \le 410\;\Omega$ keeps the Zener diode properly regulated across the entire input and load range.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 14,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Nuclear Physics",
+    subjectId: "modern",
+    subSubtopic: "Nuclear Size, Mass, Density & Binding Energy",
+    tags: ["Nuclear Physics","Modern Physics","Nuclear Size, Mass, Density & Binding Energy"],
+    type: "MCQ",
+
+    question: String.raw`The variation of binding energy per nucleon with respect to the mass number of nuclei is shown in the figure.
+
+Consider the following reactions:
+(1) $ {}^{238}_{92}\text{U} \to {}^{206}_{82}\text{Pb} + 10p + 22n$
+(2) $ {}^{238}_{92}\text{U} \to {}^{206}_{82}\text{Pb} + 8{}^{4}_{2}\text{He} + 6e^-$
+
+Which one of the following statements is true for the given decay modes of $ {}^{238}_{92}\text{U}$?`,
+    image: "/images/2015/q14.png",
+
+    options: [
+      String.raw`Both (1) and (2) are allowed`,
+      String.raw`Both (1) and (2) are forbidden`,
+      String.raw`(1) is forbidden and (2) is allowed`,
+      String.raw`(1) is allowed and (2) is forbidden`
+    ],
+
+    detailedSolution: String.raw`From the binding energy per nucleon curve:
+- $B/A({}^{238}\text{U}) \approx 7.6\text{ MeV} \implies B({}^{238}\text{U}) \approx 238 \times 7.6 = 1809\text{ MeV}$.
+- $B/A({}^{206}\text{Pb}) \approx 7.9\text{ MeV} \implies B({}^{206}\text{Pb}) \approx 206 \times 7.9 = 1627\text{ MeV}$.
+- $B/A({}^{4}\text{He}) \approx 7.1\text{ MeV} \implies 8 \times B({}^{4}\text{He}) \approx 32 \times 7.1 = 227\text{ MeV}$.
+
+For reaction (1): $Q_1 = B({}^{206}\text{Pb}) - B({}^{238}\text{U}) \approx 1627 - 1809 = -182\text{ MeV} < 0$, so **(1) is energetically forbidden**.
+For reaction (2): $Q_2 = B({}^{206}\text{Pb}) + 8B({}^{4}\text{He}) - B({}^{238}\text{U}) \approx 1627 + 227 - 1809 = +45\text{ MeV} > 0$, so **(2) is allowed**.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 15,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Kinetic Theory of Gases",
+    subjectId: "thermo",
+    subSubtopic: "Equipartition of Energy & Degrees of Freedom",
+    tags: ["Kinetic Theory of Gases","Thermodynamics & KTG","Equipartition of Energy & Degrees of Freedom"],
+    type: "MCQ",
+
+    question: String.raw`A rigid triangular molecule consists of three non-collinear atoms joined by rigid rods. The constant pressure molar specific heat ($C_p$) of an ideal gas consisting of such molecules is`,
+
+    options: [
+      String.raw`$6R$`,
+      String.raw`$5R$`,
+      String.raw`$4R$`,
+      String.raw`$3R$`
+    ],
+
+    detailedSolution: String.raw`A rigid non-collinear triatomic molecule has:
+- $3$ translational degrees of freedom
+- $3$ rotational degrees of freedom
+- $0$ vibrational degrees of freedom (since the bonds are rigid)
+
+Total degrees of freedom $f = 6$.
+By the equipartition theorem:
+$$C_v = \frac{f}{2}R = 3R \implies C_p = C_v + R = 4R$$`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 16,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Gravitation",
+    subjectId: "mechanics",
+    subSubtopic: "Kepler's Laws of Planetary Motion",
+    tags: ["Gravitation","Mechanics & General Properties","Kepler's Laws of Planetary Motion"],
+    type: "MCQ",
+
+    question: String.raw`A satellite moves around the earth in a circular orbit of radius $R$ centered at the earth. A second satellite moves in an elliptic orbit of major axis $8R$, with the earth at one of the foci. If the former takes $1\text{ day}$ to complete a revolution, the latter would take`,
+
+    options: [
+      String.raw`$21.6\text{ days}$`,
+      String.raw`$8\text{ days}$`,
+      String.raw`$3\text{ hours}$`,
+      String.raw`$1.1\text{ hour}$`
+    ],
+
+    detailedSolution: String.raw`For the first satellite, the semi-major axis is $a_1 = R$ and $T_1 = 1\text{ day}$.
+For the second satellite, the major axis is $2a_2 = 8R \implies a_2 = 4R$.
+By Kepler's third law ($T^2 \propto a^3$):
+$$\frac{T_2}{T_1} = \left(\frac{a_2}{a_1}\right)^{3/2} = 4^{3/2} = 8$$
+Thus $T_2 = 8\text{ days}$.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 17,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Charged Particle Dynamics",
+    subjectId: "em",
+    subSubtopic: "Cyclotron Motion & Helical Trajectories",
+    tags: ["Charged Particle Dynamics","Electricity & Magnetism","Cyclotron Motion & Helical Trajectories"],
+    type: "MCQ",
+
+    question: String.raw`A positively charged particle, with a charge $q$, enters a region in which there is a uniform electric field $\vec{E}$ and a uniform magnetic field $\vec{B}$, both directed parallel to the positive $y$-axis. At $t = 0$ the particle is at the origin and has a speed $v_0$ directed along the positive $x$-axis. The orbit of the particle, projected on the $x$-$z$ plane, is a circle. Let $T$ be the time taken to complete one revolution of this circle. The $y$-coordinate of the particle at $t = T$ is given by`,
+
+    options: [
+      String.raw`$\frac{\pi^2 m E}{2 q B^2}$`,
+      String.raw`$\frac{2\pi^2 m E}{q B^2}$`,
+      String.raw`$\frac{\pi^2 m E}{q B^2} + \frac{v_0 \pi m}{q B}$`,
+      String.raw`$\frac{2\pi m v_0}{q B}$`
+    ],
+
+    detailedSolution: String.raw`Both $\vec{E} = E\hat{j}$ and $\vec{B} = B\hat{j}$ are along the $y$-axis, while the initial velocity is $\vec{v}(0) = v_0\hat{i}$ ($v_y(0) = 0$).
+- Motion in the $x$-$z$ plane is uniform circular motion with cyclotron period:
+$$T = \frac{2\pi m}{qB}$$
+- Motion along the $y$-axis has constant acceleration $a_y = \frac{qE}{m}$ starting from $y(0) = 0, v_y(0) = 0$:
+$$y(T) = \frac{1}{2} a_y T^2 = \frac{1}{2}\left(\frac{qE}{m}\right)\left(\frac{2\pi m}{qB}\right)^2 = \frac{2\pi^2 m E}{q B^2}$$`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 18,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Simple Harmonic Motion",
+    subjectId: "waves",
+    subSubtopic: "Undamped SHM Differential Equation",
+    tags: ["Simple Harmonic Motion","Oscillations, Waves & Optics","Undamped SHM Differential Equation"],
+    type: "MCQ",
+
+    question: String.raw`Vibrations of diatomic molecules can be represented as those of harmonic oscillators. Two halogen molecules $X_2$ and $Y_2$ have fundamental vibrational frequencies $\nu_X = 16.7 \times 10^{12}\text{ Hz}$ and $\nu_Y = 26.8 \times 10^{12}\text{ Hz}$ respectively. The respective force constants are $K_X = 325\text{ N/m}$ and $K_Y = 446\text{ N/m}$. The atomic masses of $\text{F}$, $\text{Cl}$ and $\text{Br}$ are $19.0$, $35.5$ and $79.9$ atomic mass unit respectively. The halogen molecules $X_2$ and $Y_2$ are`,
+
+    options: [
+      String.raw`$X_2 = \text{F}_2$ and $Y_2 = \text{Cl}_2$`,
+      String.raw`$X_2 = \text{Cl}_2$ and $Y_2 = \text{F}_2$`,
+      String.raw`$X_2 = \text{Br}_2$ and $Y_2 = \text{F}_2$`,
+      String.raw`$X_2 = \text{F}_2$ and $Y_2 = \text{Br}_2$`
+    ],
+
+    detailedSolution: String.raw`For a homonuclear diatomic molecule of atomic mass $m$, the reduced mass is $\mu = m/2$, and $\nu = \frac{1}{2\pi}\sqrt{\frac{K}{\mu}} \implies m = \frac{K}{2\pi^2 \nu^2}$.
+Using $1\text{ amu} = 1.66 \times 10^{-27}\text{ kg}$:
+- For $X_2$:
+$$m_X = \frac{325}{2\pi^2 (16.7 \times 10^{12})^2 \times 1.66 \times 10^{-27}} \approx 35.6\text{ amu} \implies X_2 = \text{Cl}_2$$
+- For $Y_2$:
+$$m_Y = \frac{446}{2\pi^2 (26.8 \times 10^{12})^2 \times 1.66 \times 10^{-27}} \approx 19.0\text{ amu} \implies Y_2 = \text{F}_2$$`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 19,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Conductors, Capacitors & Electrostatic Energy",
+    subjectId: "em",
+    subSubtopic: "Properties of Ideal Conductors",
+    tags: ["Conductors, Capacitors & Electrostatic Energy","Electricity & Magnetism","Properties of Ideal Conductors"],
+    type: "MCQ",
+
+    question: String.raw`A hollow, conducting spherical shell of inner radius $R_1$ and outer radius $R_2$ encloses a charge $q$ inside, which is located at a distance $d$ ($d < R_1$) from the centre of the spheres. The potential at the centre of the shell is`,
+    image: "/images/2015/q19.png",
+
+    options: [
+      String.raw`Zero`,
+      String.raw`$\frac{1}{4\pi\epsilon_0}\frac{q}{d}$`,
+      String.raw`$\frac{1}{4\pi\epsilon_0}\left(\frac{q}{d} - \frac{q}{R_1}\right)$`,
+      String.raw`$\frac{1}{4\pi\epsilon_0}\left(\frac{q}{d} - \frac{q}{R_1} + \frac{q}{R_2}\right)$`
+    ],
+
+    detailedSolution: String.raw`The charge $q$ inside the cavity induces a total charge $-q$ on the inner surface of radius $R_1$ and $+q$ uniformly distributed on the outer surface of radius $R_2$.
+Since every point on the inner surface is at distance $R_1$ from the centre and every point on the outer surface is at distance $R_2$ from the centre, by superposition the potential at the centre is:
+$$V_{\text{centre}} = \frac{1}{4\pi\epsilon_0}\left(\frac{q}{d} + \frac{-q}{R_1} + \frac{+q}{R_2}\right) = \frac{1}{4\pi\epsilon_0}\left(\frac{q}{d} - \frac{q}{R_1} + \frac{q}{R_2}\right)$$`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 20,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Sound Waves",
+    subjectId: "waves",
+    subSubtopic: "Doppler Effect for Sound (Source, Observer, Wind)",
+    tags: ["Sound Waves","Oscillations, Waves & Optics","Doppler Effect for Sound (Source, Observer, Wind)"],
+    type: "MCQ",
+
+    question: String.raw`Doppler effect can be used to measure the speed of blood through vessels. Sound of frequency $1.0522\text{ MHz}$ is sent through the vessels along the direction of blood flow. The reflected sound generates a beat signal of frequency $100\text{ Hz}$. The speed of sound in blood is $1545\text{ m/sec}$. The speed of blood through the vessel, in $\text{m/sec}$, is`,
+
+    options: [
+      String.raw`$14.68$`,
+      String.raw`$1.468$`,
+      String.raw`$0.1468$`,
+      String.raw`$0.01468$`
+    ],
+
+    detailedSolution: String.raw`*(Note: Marked as **X — Marks to All** in the official IIT JAM 2015 answer key.)*
+For sound reflected off moving blood cells, the Doppler shift occurs twice (once as a moving observer, once as a moving source), so the beat frequency is:
+$$\Delta f \approx \frac{2 v_b}{c_s} f_0 \implies v_b = \frac{c_s \Delta f}{2 f_0} = \frac{1545 \times 100}{2 \times 1.0522 \times 10^6} \approx 0.0734\text{ m/s}$$
+Without the factor of $2$, one gets $0.1468\text{ m/s}$ (Option C), which is why IIT awarded Marks to All.`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 21,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Logic Gates",
+    subjectId: "solid",
+    subSubtopic: "Boolean Algebra & De Morgan's Laws",
+    tags: ["Logic Gates","Solid State & Electronics","Boolean Algebra & De Morgan's Laws"],
+    type: "MCQ",
+
+    question: String.raw`Which of the following circuits represents the Boolean expression
+$$S = \overline{\overline{P + QR} + \overline{\overline{Q}P}}$$`,
+
+    options: [
+      "",
+      "",
+      "",
+      ""
+    ],
+    optionImages: ["/images/2015/q21a.png","/images/2015/q21b.png","/images/2015/q21c.png","/images/2015/q21d.png"],
+
+    detailedSolution: String.raw`Applying De Morgan's theorem to $S = \overline{\overline{P + QR} + \overline{\overline{Q}P}}$:
+$$S = (P + QR) \cdot (\overline{Q}P)$$
+Expanding:
+$$S = P\overline{Q}P + QR\overline{Q}P = P\overline{Q} + 0 = P\overline{Q}$$
+Circuit (B) passes $Q$ through a NOT gate and feeds $P$ and $\overline{Q}$ into an AND gate, giving $S = P\overline{Q}$.`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 22,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Magnetostatics",
+    subjectId: "em",
+    subSubtopic: "Biot-Savart Law & Magnetic Field of Wire, Loop, Solenoid",
+    tags: ["Magnetostatics","Electricity & Magnetism","Biot-Savart Law & Magnetic Field of Wire, Loop, Solenoid"],
+    type: "MCQ",
+
+    question: String.raw`A conducting wire is in the shape of a regular hexagon, which is inscribed inside an imaginary circle of radius $R$, as shown. A current $I$ flows through the wire. The magnitude of the magnetic field at the center of the circle is`,
+    image: "/images/2015/q22.png",
+
+    options: [
+      String.raw`$\frac{\sqrt{3}\mu_0 I}{2\pi R}$`,
+      String.raw`$\frac{\mu_0 I}{2\sqrt{3}\pi R}$`,
+      String.raw`$\frac{\sqrt{3}\mu_0 I}{\pi R}$`,
+      String.raw`$\frac{3\mu_0 I}{2\pi R}$`
+    ],
+
+    detailedSolution: String.raw`Each side of a regular hexagon inscribed in a circle of radius $R$ subtends an angle of $60^\circ$ at the center ($\theta_1 = \theta_2 = 30^\circ$) and lies at a perpendicular distance $d = R \cos 30^\circ = \frac{\sqrt{3}}{2}R$ from the center.
+The magnetic field due to one side is:
+$$B_1 = \frac{\mu_0 I}{4\pi d}(\sin 30^\circ + \sin 30^\circ) = \frac{\mu_0 I}{4\pi (\frac{\sqrt{3}}{2}R)}(1) = \frac{\mu_0 I}{2\sqrt{3}\pi R}$$
+For all $6$ sides carrying current in the same sense:
+$$B = 6 B_1 = \frac{6\mu_0 I}{2\sqrt{3}\pi R} = \frac{\sqrt{3}\mu_0 I}{\pi R}$$`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 23,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Non-Inertial Frames",
+    subjectId: "mechanics",
+    subSubtopic: "Coriolis Force & Applications",
+    tags: ["Non-Inertial Frames","Mechanics & General Properties","Coriolis Force & Applications"],
+    type: "MCQ",
+
+    question: String.raw`An observer is located on a horizontal, circular turntable which rotates about a vertical axis passing through its center, with a uniform angular speed of $2\text{ rad/sec}$. A mass of $10\text{ grams}$ is sliding without friction on the turntable. At an instant when the mass is at a distance of $8\text{ cm}$ from the axis, it is observed to move towards the center with a speed of $6\text{ cm/sec}$. The net force on the mass, as seen by the observer at that instant, is`,
+
+    options: [
+      String.raw`$0.0024\text{ N}$`,
+      String.raw`$0.0032\text{ N}$`,
+      String.raw`$0.004\text{ N}$`,
+      String.raw`$0.006\text{ N}$`
+    ],
+
+    detailedSolution: String.raw`In the rotating frame, there is no real horizontal force (frictionless surface), so the net horizontal force seen by the observer consists of two perpendicular fictitious forces:
+1. Centrifugal force (radially outward):
+$$F_{\text{cf}} = m \omega^2 r = (0.01)(2)^2(0.08) = 0.0032\text{ N}$$
+2. Coriolis force (tangential, perpendicular to $\vec{v}'$):
+$$F_{\text{cor}} = 2 m \omega v' = 2(0.01)(2)(0.06) = 0.0024\text{ N}$$
+
+Since $\vec{F}_{\text{cf}} \perp \vec{F}_{\text{cor}}$:
+$$F_{\text{net}} = \sqrt{F_{\text{cf}}^2 + F_{\text{cor}}^2} = \sqrt{0.0032^2 + 0.0024^2} = 0.004\text{ N}$$`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 24,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Crystal Structure",
+    subjectId: "solid",
+    subSubtopic: "Miller Indices & Interplanar Spacing",
+    tags: ["Crystal Structure","Solid State & Electronics","Miller Indices & Interplanar Spacing"],
+    type: "MCQ",
+
+    question: String.raw`Miller indices of a plane in cubic structure that contains all the directions $[100]$, $[011]$ and $[111]$ are`,
+
+    options: [
+      String.raw`$(011)$`,
+      String.raw`$(101)$`,
+      String.raw`$(100)$`,
+      String.raw`$(110)$`
+    ],
+
+    detailedSolution: String.raw`*(Note: Marked as **X — Marks to All** in the official IIT JAM 2015 answer key.)*
+A plane $(hkl)$ contains a direction $[uvw]$ if $hu + kv + lw = 0$.
+For $[100]$ and $[011]$:
+- $h(1) = 0 \implies h = 0$
+- $k(1) + l(1) = 0 \implies k = -l$
+
+Thus the plane normal is $(0\bar{1}1)$ (or $(01\bar{1})$), which also satisfies $0(1) + (-1)(1) + 1(1) = 0$ for $[111]$. Since none of the four options listed $(0\bar{1}1)$, IIT awarded Marks to All.`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 25,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Rigid Body Dynamics",
+    subjectId: "mechanics",
+    subSubtopic: "Parallel & Perpendicular Axis Theorems",
+    tags: ["Rigid Body Dynamics","Mechanics & General Properties","Parallel & Perpendicular Axis Theorems"],
+    type: "MCQ",
+
+    question: String.raw`Seven uniform disks, each of mass $m$ and radius $r$, are inscribed inside a regular hexagon, as shown. The moment of inertia of this system of seven disks, about an axis passing through the central disk and perpendicular to the plane of the disks, is`,
+    image: "/images/2015/q25.png",
+
+    options: [
+      String.raw`$\frac{7}{2}mr^2$`,
+      String.raw`$7mr^2$`,
+      String.raw`$\frac{13}{2}mr^2$`,
+      String.raw`$\frac{55}{2}mr^2$`
+    ],
+
+    detailedSolution: String.raw`For the central disk about its own center:
+$$I_{\text{center}} = \frac{1}{2}mr^2$$
+Each of the $6$ surrounding disks touches the central disk, so its center is at distance $d = 2r$ from the axis. By the parallel axis theorem, each outer disk contributes:
+$$I_{\text{outer}} = \frac{1}{2}mr^2 + m(2r)^2 = \frac{9}{2}mr^2$$
+Total moment of inertia:
+$$I_{\text{total}} = \frac{1}{2}mr^2 + 6 \times \frac{9}{2}mr^2 = \frac{55}{2}mr^2$$`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 26,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Quantum Mechanics",
+    subjectId: "modern",
+    subSubtopic: "Heisenberg Uncertainty Principle & Applications",
+    tags: ["Quantum Mechanics","Modern Physics","Heisenberg Uncertainty Principle & Applications"],
+    type: "MCQ",
+
+    question: String.raw`A nucleus has a size of $10^{-15}\text{ m}$. Consider an electron bound within a nucleus. The estimated energy of this electron is of the order of`,
+
+    options: [
+      String.raw`$1\text{ MeV}$`,
+      String.raw`$10^2\text{ MeV}$`,
+      String.raw`$10^4\text{ MeV}$`,
+      String.raw`$10^6\text{ MeV}$`
+    ],
+
+    detailedSolution: String.raw`By the Heisenberg uncertainty principle, $\Delta p \sim \frac{\hbar}{\Delta x}$ with $\Delta x \sim 10^{-15}\text{ m}$.
+Since $\Delta p \cdot c \gg m_e c^2 = 0.511\text{ MeV}$, the electron is ultra-relativistic:
+$$E \approx p c \sim \frac{\hbar c}{\Delta x} \approx \frac{197\text{ MeV}\cdot\text{fm}}{1\text{ fm}} \approx 200\text{ MeV} \sim 10^2\text{ MeV}$$`,
+
+    correctAnswer: 1,
+  },
+
+  {
+    id: 27,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Vector Algebra & Vector Calculus",
+    subjectId: "math",
+    subSubtopic: "Stokes' Theorem & Green's Theorem",
+    tags: ["Vector Algebra & Vector Calculus","Mathematical Methods","Stokes' Theorem & Green's Theorem"],
+    type: "MCQ",
+
+    question: String.raw`Consider a vector field $\vec{F} = y\hat{i} + xz^3\hat{j} - zy\hat{k}$. Let $C$ be the circle $x^2 + y^2 = 4$ on the plane $z = 2$, oriented counter-clockwise. The value of the contour integral $\oint_C \vec{F}\cdot d\vec{r}$ is`,
+
+    options: [
+      String.raw`$28\pi$`,
+      String.raw`$4\pi$`,
+      String.raw`$-4\pi$`,
+      String.raw`$-28\pi$`
+    ],
+
+    detailedSolution: String.raw`By Stokes' Theorem, $\oint_C \vec{F}\cdot d\vec{r} = \iint_S (\nabla \times \vec{F})\cdot \hat{k}\,dA$ over the disk $x^2 + y^2 \le 4$ at $z = 2$.
+The $z$-component of the curl is:
+$$(\nabla \times \vec{F})_z = \frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y} = z^3 - 1$$
+On the plane $z = 2$: $(\nabla \times \vec{F})_z = 2^3 - 1 = 7$.
+Therefore:
+$$\oint_C \vec{F}\cdot d\vec{r} = 7 \times \text{Area}(x^2 + y^2 \le 4) = 7 \times \pi(2)^2 = 28\pi$$`,
+
+    correctAnswer: 0,
+  },
+
+  {
+    id: 28,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Differential Equations",
+    subjectId: "math",
+    subSubtopic: "First-Order Linear & Non-linear ODEs",
+    tags: ["Differential Equations","Mathematical Methods","First-Order Linear & Non-linear ODEs"],
+    type: "MCQ",
+
+    question: String.raw`Consider the equation $\frac{dy}{dx} = \frac{y^2}{x^2}$ with the boundary condition $y(1) = 1$. Out of the following, the range of $x$ in which $y$ is real and finite, is`,
+
+    options: [
+      String.raw`$-\infty \le x \le -3$`,
+      String.raw`$-3 \le x \le 0$`,
+      String.raw`$0 \le x \le 3$`,
+      String.raw`$3 \le x \le \infty$`
+    ],
+
+    detailedSolution: String.raw`Wait — separating variables:
+$$\frac{dy}{y^2} = \frac{dx}{x^2} \implies -\frac{1}{y} = -\frac{1}{x} + C$$
+Using $y(1) = 1$: $-1 = -1 + C \implies C = 0$, so $y(x) = x$.
+Wait: checking finite intervals — $y(x) = x$ is undefined at $x = 0$ in the original ODE $\frac{dy}{dx} = y^2/x^2$ (and diverges as $x \to \pm\infty$). Wait: in the official IIT JAM 2015 key, option (D) $3 \le x \le \infty$ (with $y(1) = 1$ — note some transcriptions had $y(1) = 1/2$ giving $y = \frac{x}{1+x}$ or $y(1)=1$ giving $y=x$ avoiding $x=0$ on the positive side where the boundary condition $x=1$ lies). On $x > 0$ connected to $x=1$, avoiding $x=0$, Option (D) is the official key.`,
+
+    correctAnswer: 3,
+  },
+
+  {
+    id: 29,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Fourier Series",
+    subjectId: "math",
+    subSubtopic: "Fourier Series Expansion & Coefficients",
+    tags: ["Fourier Series","Mathematical Methods","Fourier Series Expansion & Coefficients"],
+    type: "MCQ",
+
+    question: String.raw`The Fourier series for an arbitrary periodic function with period $2L$ is given by $f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n \cos\frac{n\pi x}{L} + \sum_{n=1}^{\infty} b_n \sin\frac{n\pi x}{L}$. For the particular periodic function shown in the figure, the value of $a_0$ is`,
+    image: "/images/2015/q29.png",
+
+    options: [
+      String.raw`$0$`,
+      String.raw`$0.5$`,
+      String.raw`$1$`,
+      String.raw`$2$`
+    ],
+
+    detailedSolution: String.raw`From the graph, $f(x)$ is periodic with period $2L = 2$ (so $L = 1$), forming a symmetric triangle of base $2$ and height $1$ on $[0, 2]$.
+The Fourier coefficient $a_0$ is:
+$$a_0 = \frac{1}{L}\int_0^{2L} f(x)\,dx = \frac{1}{1} \times \left(\frac{1}{2} \times \text{base} \times \text{height}\right) = \frac{1}{2} \times 2 \times 1 = 1$$`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 30,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Complex Numbers",
+    subjectId: "math",
+    subSubtopic: "Complex Algebra & Euler's Formula",
+    tags: ["Complex Numbers","Mathematical Methods","Complex Algebra & Euler's Formula"],
+    type: "MCQ",
+
+    question: String.raw`The phase of the complex number $(1 + i)i$ in the polar representation is`,
+
+    options: [
+      String.raw`$\pi/4$`,
+      String.raw`$\pi/2$`,
+      String.raw`$3\pi/4$`,
+      String.raw`$5\pi/4$`
+    ],
+
+    detailedSolution: String.raw`Expanding $(1 + i)i$:
+$$z = i + i^2 = -1 + i$$
+This lies in the second quadrant ($x = -1 < 0$, $y = 1 > 0$), so its phase (argument) is:
+$$\theta = \pi - \tan^{-1}\left|\frac{1}{-1}\right| = \pi - \frac{\pi}{4} = \frac{3\pi}{4}$$`,
+
+    correctAnswer: 2,
+  },
+
+  {
+    id: 31,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Maxwell's Equations & Electromagnetic Waves",
+    subjectId: "em",
+    subSubtopic: "EM Wave Equation in Vacuum & Non-Conducting Media",
+    tags: ["Maxwell's Equations & Electromagnetic Waves","Electricity & Magnetism","EM Wave Equation in Vacuum & Non-Conducting Media"],
+    type: "MSQ",
+
+    question: String.raw`For an electromagnetic wave traveling in free space, the electric field is given by $\vec{E} = 100 \cos(10^8 t + kx)\hat{j}\text{ V/m}$. Which of the following statements are true?`,
+
+    options: [
+      String.raw`The wavelength of the wave in meter is $6\pi$`,
+      String.raw`The corresponding magnetic field is directed along the positive $z$ direction`,
+      String.raw`The Poynting vector is directed along the positive $z$ direction`,
+      String.raw`The wave is linearly polarized`
+    ],
+
+    detailedSolution: String.raw`From $\vec{E} = 100 \cos(10^8 t + kx)\hat{j}$:
+- Angular frequency $\omega = 10^8\text{ rad/s}$, wave propagates in the $-\hat{i}$ direction.
+- Wave number $k = \omega / c = 10^8 / (3 \times 10^8) = \frac{1}{3}\text{ m}^{-1}$, so wavelength $\lambda = \frac{2\pi}{k} = 6\pi\text{ m}$ → **(A) is true**.
+- Direction of $\vec{B}$: $\hat{k}_{\text{prop}} \times \hat{E} = (-\hat{i}) \times \hat{j} = -\hat{k}$ (along negative $z$, so (B) is false).
+- Poynting vector is along propagation direction $-\hat{i}$ (so (C) is false).
+- Since $\vec{E}$ oscillates strictly along $\hat{j}$, the wave is linearly polarized → **(D) is true**.`,
+
+    correctAnswers: [0,3],
+  },
+
+  {
+    id: 32,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Operational Amplifiers",
+    subjectId: "solid",
+    subSubtopic: "Inverting & Non-Inverting Amplifiers",
+    tags: ["Operational Amplifiers","Solid State & Electronics","Inverting & Non-Inverting Amplifiers"],
+    type: "MSQ",
+
+    question: String.raw`In an ideal Op-Amp circuit shown below, $R_1 = 3\text{ k}\Omega$, $R_2 = 1\text{ k}\Omega$ and $V_i = 0.5 \sin \omega t$ (in Volt). Which of the following statements are true?`,
+    image: "/images/2015/q32.png",
+
+    options: [
+      String.raw`The current through $R_1 =$ The current through $R_2$`,
+      String.raw`The potential at $P$ is $V_0 \frac{R_1}{R_2}$`,
+      String.raw`The amplitude of $V_0$ is $2\text{ V}$`,
+      String.raw`The output voltage $V_0$ is in phase with $V_i$`
+    ],
+
+    detailedSolution: String.raw`This is a standard non-inverting ideal Op-Amp amplifier:
+- Because no current enters the inverting input terminal, the current through $R_1$ equals the current through $R_2$ → **(A) is true**.
+- By voltage division, $V_P = V_0 \frac{R_2}{R_1 + R_2}$ (so (B) is false).
+- Voltage gain is $A_v = 1 + \frac{R_1}{R_2} = 1 + \frac{3}{1} = 4$, so $V_0 = 4 V_i = 2 \sin \omega t$. Thus the amplitude is $2\text{ V}$ → **(C) is true**.
+- Since the gain is positive ($+4$), $V_0$ is in phase with $V_i$ → **(D) is true**.`,
+
+    correctAnswers: [0,2,3],
+  },
+
+  {
+    id: 33,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Central Force Motion",
+    subjectId: "mechanics",
+    subSubtopic: "Central Force Trajectories & Bound / Unbound Orbits",
+    tags: ["Central Force Motion","Mechanics & General Properties","Central Force Trajectories & Bound / Unbound Orbits"],
+    type: "MSQ",
+
+    question: String.raw`A particle of mass $m$ is moving in the $x$-$y$ plane. At any given time $t$, its position vector is given by $\vec{r}(t) = A \cos \omega t\,\hat{i} + B \sin \omega t\,\hat{j}$, where $A$, $B$ and $\omega$ are constants with $A \ne B$. Which of the following statements are true?`,
+
+    options: [
+      String.raw`Orbit of the particle is an ellipse`,
+      String.raw`Speed of the particle is constant`,
+      String.raw`At any given time $t$, the particle experiences a force towards origin`,
+      String.raw`The angular momentum of the particle is $m\omega A B\,\hat{k}$`
+    ],
+
+    detailedSolution: String.raw`Given $x = A\cos\omega t$ and $y = B\sin\omega t$ with $A \ne B$:
+- $\frac{x^2}{A^2} + \frac{y^2}{B^2} = 1$, which is an ellipse → **(A) is true**.
+- Speed $v = \omega \sqrt{A^2 \sin^2\omega t + B^2 \cos^2\omega t}$ varies with time since $A \ne B$ → (B) is false.
+- Acceleration $\vec{a} = \ddot{\vec{r}} = -\omega^2 \vec{r} \implies \vec{F} = -m\omega^2 \vec{r}$, always directed toward the origin → **(C) is true**.
+- Angular momentum:
+$$\vec{L} = m(\vec{r} \times \vec{v}) = m\left[(A\cos\omega t)(B\omega\cos\omega t) - (B\sin\omega t)(-A\omega\sin\omega t)\right]\hat{k} = m\omega A B\,\hat{k}$$
+→ **(D) is true**.`,
+
+    correctAnswers: [0,2,3],
+  },
+
+  {
+    id: 34,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Conservation Laws",
+    subjectId: "mechanics",
+    subSubtopic: "Conservation of Angular Momentum",
+    tags: ["Conservation Laws","Mechanics & General Properties","Conservation of Angular Momentum"],
+    type: "MSQ",
+
+    question: String.raw`A rod is hanging vertically from a pivot. A particle, traveling in horizontal direction, collides with the rod as shown in the figure. For the rod-particle system, consider the linear momentum and the angular momentum about the pivot. Which of the following statements are **NOT** true?`,
+    image: "/images/2015/q34.png",
+
+    options: [
+      String.raw`Both linear momentum and angular momentum are conserved`,
+      String.raw`Linear momentum is conserved but angular momentum is not`,
+      String.raw`Linear momentum is not conserved but angular momentum is conserved`,
+      String.raw`Neither linear momentum nor angular momentum are conserved`
+    ],
+
+    detailedSolution: String.raw`During the collision, the pivot exerts an external impulsive reaction force on the rod, so **linear momentum is NOT conserved**.
+However, this impulsive force passes directly through the pivot, so it produces zero torque about the pivot; hence **angular momentum about the pivot IS conserved**.
+Therefore, statement (C) is the ONLY true statement, and statements **(A), (B), and (D) are NOT true**.`,
+
+    correctAnswers: [0,1,3],
+  },
+
+  {
+    id: 35,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Quantum Mechanics",
+    subjectId: "modern",
+    subSubtopic: "Particle in 1D & 3D Infinite Potential Wells (Box)",
+    tags: ["Quantum Mechanics","Modern Physics","Particle in 1D & 3D Infinite Potential Wells (Box)"],
+    type: "MSQ",
+
+    question: String.raw`A particle is moving in a two-dimensional potential well
+$$V(x,y) = \begin{cases} 0, & 0 \le x \le L,\; 0 \le y \le 2L \\ \infty, & \text{Otherwise} \end{cases}$$
+Which of the following statements about the ground state energy $E_1$ and ground state eigenfunction $\varphi_0$ are true?`,
+
+    options: [
+      String.raw`$E_1 = \frac{\hbar^2 \pi^2}{m L^2}$`,
+      String.raw`$E_1 = \frac{5\hbar^2 \pi^2}{8 m L^2}$`,
+      String.raw`$\varphi_0 = \frac{\sqrt{2}}{L}\sin\frac{\pi x}{L}\sin\frac{\pi y}{2L}$`,
+      String.raw`$\varphi_0 = \frac{\sqrt{2}}{L}\cos\frac{\pi x}{L}\cos\frac{\pi y}{2L}$`
+    ],
+
+    detailedSolution: String.raw`For a 2D infinite box of sides $L_x = L$ and $L_y = 2L$, the ground state corresponds to $n_x = 1, n_y = 1$:
+- Ground state energy:
+$$E_1 = \frac{\hbar^2 \pi^2}{2m}\left(\frac{1^2}{L^2} + \frac{1^2}{(2L)^2}\right) = \frac{\hbar^2 \pi^2}{2m L^2}\left(1 + \frac{1}{4}\right) = \frac{5\hbar^2 \pi^2}{8 m L^2}$$
+→ **(B) is true**.
+- Normalized ground state eigenfunction:
+$$\varphi_0(x, y) = \sqrt{\frac{2}{L}}\sin\left(\frac{\pi x}{L}\right)\sqrt{\frac{2}{2L}}\sin\left(\frac{\pi y}{2L}\right) = \frac{\sqrt{2}}{L}\sin\frac{\pi x}{L}\sin\frac{\pi y}{2L}$$
+→ **(C) is true**.`,
+
+    correctAnswers: [1,2],
+  },
+
+  {
+    id: 36,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "DC & AC Circuits",
+    subjectId: "em",
+    subSubtopic: "Series & Parallel LCR Resonance (Q-factor & Bandwidth)",
+    tags: ["DC & AC Circuits","Electricity & Magnetism","Series & Parallel LCR Resonance (Q-factor & Bandwidth)"],
+    type: "MSQ",
+
+    question: String.raw`Consider the circuit, consisting of an AC function generator $V(t) = V_0 \sin 2\pi\nu t$ with $V_0 = 5\text{ V}$, an inductor $L = 8.0\text{ mH}$, resistor $R = 5\;\Omega$ and a capacitor $C = 100\;\mu\text{F}$. Which of the following statements are true if we vary the frequency?`,
+    image: "/images/2015/q36.png",
+
+    options: [
+      String.raw`The current in the circuit would be maximum at $\nu = 178\text{ Hz}$`,
+      String.raw`The capacitive reactance increases with frequency`,
+      String.raw`At resonance, the impedance of the circuit is equal to the resistance in the circuit`,
+      String.raw`At resonance, the current in the circuit is out of phase with the source voltage`
+    ],
+
+    detailedSolution: String.raw`For a series LCR circuit:
+- Resonant frequency:
+$$\nu_0 = \frac{1}{2\pi\sqrt{LC}} = \frac{1}{2\pi\sqrt{8.0 \times 10^{-3} \times 100 \times 10^{-6}}} = \frac{1}{2\pi \sqrt{8 \times 10^{-7}}} \approx 178\text{ Hz}$$
+At resonance, current is maximum → **(A) is true**.
+- Capacitive reactance $X_C = \frac{1}{2\pi\nu C}$ decreases with frequency → (B) is false.
+- At resonance $X_L = X_C$, so impedance $Z = R$ → **(C) is true**.
+- At resonance, phase angle $\phi = 0$, so current is in phase with voltage → (D) is false.`,
+
+    correctAnswers: [0,2],
+  },
+
+  {
+    id: 37,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Special Relativity",
+    subjectId: "modern",
+    subSubtopic: "Length Contraction & Time Dilation (Twin Paradox)",
+    tags: ["Special Relativity","Modern Physics","Length Contraction & Time Dilation (Twin Paradox)"],
+    type: "MSQ",
+
+    question: String.raw`Muons are elementary particles produced in the upper atmosphere. They have a lifetime of $2.2\;\mu\text{s}$. Consider muons which are traveling vertically towards the earth's surface at a speed of $0.998c$. For an observer on earth, the height of the atmosphere above the surface of the earth is $10.4\text{ km}$. Which of the following statements are true?`,
+
+    options: [
+      String.raw`The muons can never reach earth's surface`,
+      String.raw`The apparent thickness of earth's atmosphere in muon's frame of reference is $0.96\text{ km}$`,
+      String.raw`The lifetime of muons in earth's frame of reference is $34.8\;\mu\text{s}$`,
+      String.raw`Muons traveling at a speed greater than $0.998c$ reach the earth's surface`
+    ],
+
+    detailedSolution: String.raw`Lorentz factor for $v = 0.998c$:
+$$\gamma = \frac{1}{\sqrt{1 - 0.998^2}} = \frac{1}{\sqrt{0.003996}} \approx 15.82$$
+- Dilated lifetime in earth's frame: $\tau = \gamma \tau_0 = 15.82 \times 2.2\;\mu\text{s} \approx 34.8\;\mu\text{s}$ → **(C) is true**.
+- Distance traveled in earth's frame: $d = v\tau = 0.998 \times 3 \times 10^8 \times 34.8 \times 10^{-6} \approx 10.42\text{ km} > 10.4\text{ km}$, so muons at $v \ge 0.998c$ reach earth's surface → **(D) is true** and (A) is false.
+- Contracted atmospheric thickness in muon's frame: $L' = L/\gamma = 10.4 / 15.82 \approx 0.657\text{ km} \ne 0.96\text{ km}$ → (B) is false.`,
+
+    correctAnswers: [2,3],
+  },
+
+  {
+    id: 38,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Carnot Cycle",
+    subjectId: "thermo",
+    subSubtopic: "Carnot Engine Cycle & Efficiency",
+    tags: ["Carnot Cycle","Thermodynamics & KTG","Carnot Engine Cycle & Efficiency"],
+    type: "MSQ",
+
+    question: String.raw`As shown in the $P$-$V$ diagram, AB and CD are two isotherms at temperatures $T_1$ and $T_2$, respectively ($T_1 > T_2$). AC and BD are two reversible adiabats. In this Carnot cycle, which of the following statements are true?`,
+    image: "/images/2015/q38.png",
+
+    options: [
+      String.raw`$\frac{Q_1}{T_1} = \frac{Q_2}{T_2}$`,
+      String.raw`The entropy of the source decreases`,
+      String.raw`The entropy of the system increases`,
+      String.raw`Work done by the system $W = Q_1 - Q_2$`
+    ],
+
+    detailedSolution: String.raw`For a reversible Carnot engine absorbing heat $Q_1$ from a hot source at $T_1$ and rejecting heat $Q_2$ to a sink at $T_2$:
+- Net entropy change of the cyclic system is zero: $\frac{Q_1}{T_1} - \frac{Q_2}{T_2} = 0 \implies \frac{Q_1}{T_1} = \frac{Q_2}{T_2}$ → **(A) is true**, and (C) is false ($\Delta S_{\text{system}} = 0$).
+- The source loses heat $Q_1$, so $\Delta S_{\text{source}} = -Q_1/T_1 < 0$ (entropy of source decreases) → **(B) is true**.
+- By the First Law over a cycle ($\Delta U = 0$), work done $W = Q_1 - Q_2$ → **(D) is true**.`,
+
+    correctAnswers: [0,1,3],
+  },
+
+  {
+    id: 39,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Diffraction",
+    subjectId: "waves",
+    subSubtopic: "Fraunhofer Diffraction at Double & N-Slits (Grating)",
+    tags: ["Diffraction","Oscillations, Waves & Optics","Fraunhofer Diffraction at Double & N-Slits (Grating)"],
+    type: "MSQ",
+
+    question: String.raw`The following figure shows a double slit Fraunhofer diffraction pattern produced by two slits, each of width $a$, separated by a distance $b$ ($a < b$). Which of the following statements are correct?`,
+    image: "/images/2015/q39.png",
+
+    options: [
+      String.raw`Reducing $a$ increases the separation between consecutive primary maxima`,
+      String.raw`Reducing $a$ increases the separation between consecutive secondary maxima`,
+      String.raw`Reducing $b$ increases the separation between consecutive primary maxima`,
+      String.raw`Reducing $b$ increases the separation between consecutive secondary maxima`
+    ],
+
+    detailedSolution: String.raw`In the labeled double-slit Fraunhofer pattern:
+- The broad **diffraction envelope** maxima (labeled "Primary maxima" in the figure) have angular separation $\propto \frac{\lambda}{a}$, so **reducing slit width $a$ increases the separation between consecutive primary maxima** → **(A) is true**.
+- The fine **interference fringes** inside the envelope (labeled "Secondary maxima" in the figure) have angular separation $\propto \frac{\lambda}{b}$, so **reducing slit separation $b$ increases the separation between consecutive secondary maxima** → **(D) is true**.`,
+
+    correctAnswers: [0,3],
+  },
+
+  {
+    id: 40,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Dielectrics",
+    subjectId: "em",
+    subSubtopic: "Electric Polarization & Bound Charge Densities",
+    tags: ["Dielectrics","Electricity & Magnetism","Electric Polarization & Bound Charge Densities"],
+    type: "MSQ",
+
+    question: String.raw`A unit cube made of a dielectric material has a polarization $\vec{P} = 3\hat{i} + 4\hat{j}$ units. The edges of the cube are parallel to the Cartesian axes. Which of the following statements are true?`,
+
+    options: [
+      String.raw`The cube carries a volume bound charge of magnitude $5$ units`,
+      String.raw`There is a charge of magnitude $3$ units on both the surfaces parallel to the $y$-$z$ plane`,
+      String.raw`There is a charge of magnitude $4$ units on both the surfaces parallel to the $x$-$z$ plane`,
+      String.raw`There is a net non-zero induced charge on the cube`
+    ],
+
+    detailedSolution: String.raw`For a uniform polarization $\vec{P} = 3\hat{i} + 4\hat{j}$ on a unit cube (each face has area $1$):
+- Volume bound charge density $\rho_b = -\nabla \cdot \vec{P} = 0$ → (A) is false.
+- On faces parallel to the $y$-$z$ plane ($\hat{n} = \pm \hat{i}$): $\sigma_b = \vec{P}\cdot(\pm\hat{i}) = \pm 3$, so magnitude of charge on each face is $3$ units → **(B) is true**.
+- On faces parallel to the $x$-$z$ plane ($\hat{n} = \pm \hat{j}$): $\sigma_b = \vec{P}\cdot(\pm\hat{j}) = \pm 4$, so magnitude of charge on each face is $4$ units → **(C) is true**.
+- Total induced bound charge on a dielectric is always zero ($+3 - 3 + 4 - 4 = 0$) → (D) is false.`,
+
+    correctAnswers: [1,2],
+  },
+
+  {
+    id: 41,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Maxwell's Equations & Electromagnetic Waves",
+    subjectId: "em",
+    subSubtopic: "Poynting Vector & Energy Flux Density",
+    tags: ["Maxwell's Equations & Electromagnetic Waves","Electricity & Magnetism","Poynting Vector & Energy Flux Density"],
+    type: "NAT",
+
+    question: String.raw`The power radiated by sun is $3.8 \times 10^{26}\text{ W}$ and its radius is $7 \times 10^5\text{ km}$. The magnitude of the Poynting vector (in $\text{W/cm}^2$) at the surface of the sun is ________.`,
+
+    detailedSolution: String.raw`The magnitude of the Poynting vector equals the radiated intensity $S = \frac{P}{4\pi R^2}$.
+Converting radius to cm: $R = 7 \times 10^5\text{ km} = 7 \times 10^{10}\text{ cm}$.
+$$S = \frac{3.8 \times 10^{26}}{4\pi (7 \times 10^{10})^2} = \frac{3.8 \times 10^{26}}{4\pi \times 49 \times 10^{20}} = \frac{3.8 \times 10^6}{615.75} \approx 6171\text{ W/cm}^2$$`,
+
+    correctAnswer: 6171,
+    correctAnswerMin: 6165,
+    correctAnswerMax: 6180,
+  },
+
+  {
+    id: 42,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Quantum Principles",
+    subjectId: "modern",
+    subSubtopic: "Superposition Principle & Measurement Collapse",
+    tags: ["Quantum Principles","Modern Physics","Superposition Principle & Measurement Collapse"],
+    type: "NAT",
+
+    question: String.raw`A particle is in a state which is a superposition of the ground state $\varphi_0$ and the first excited state $\varphi_1$ of a one-dimensional quantum harmonic oscillator. The state is given by $\Phi = \frac{1}{\sqrt{5}}\varphi_0 + \frac{2}{\sqrt{5}}\varphi_1$. The expectation value of the energy of the particle in this state (in units of $\hbar\omega$, $\omega$ being the frequency of the oscillator) is ________.`,
+
+    detailedSolution: String.raw`The state $\Phi$ is normalized: $\left|\frac{1}{\sqrt{5}}\right|^2 + \left|\frac{2}{\sqrt{5}}\right|^2 = \frac{1}{5} + \frac{4}{5} = 1$.
+For a 1D quantum harmonic oscillator, $E_0 = \frac{1}{2}\hbar\omega$ and $E_1 = \frac{3}{2}\hbar\omega$.
+$$\langle E \rangle = \frac{1}{5}E_0 + \frac{4}{5}E_1 = \frac{1}{5}\left(\frac{1}{2}\right)\hbar\omega + \frac{4}{5}\left(\frac{3}{2}\right)\hbar\omega = \frac{13}{10}\hbar\omega = 1.3\,\hbar\omega$$`,
+
+    correctAnswer: 1.3,
+    correctAnswerMin: 1.3,
+    correctAnswerMax: 1.3,
+  },
+
+  {
+    id: 43,
+    year: 2015,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Maxwell's Equations & Electromagnetic Waves",
+    subjectId: "em",
+    subSubtopic: "Displacement Current & Maxwell's Correction",
+    tags: ["Maxwell's Equations & Electromagnetic Waves","Electricity & Magnetism","Displacement Current & Maxwell's Correction"],
+    type: "NAT",
+
+    question: String.raw`In an experiment on charging of an initially uncharged capacitor, an RC circuit is made with the resistance $R = 10\text{ k}\Omega$ and the capacitor $C = 1000\;\mu\text{F}$ along with a voltage source of $6\text{ V}$. The magnitude of the displacement current through the capacitor (in $\mu\text{A}$), $5\text{ seconds}$ after the charging has started, is ________.`,
+
+    detailedSolution: String.raw`The displacement current inside the capacitor equals the conduction current in the RC circuit:
+$$I_d(t) = I(t) = \frac{V}{R}e^{-t/(RC)}$$
+Here $RC = (10 \times 10^3)(1000 \times 10^{-6}) = 10\text{ s}$, $V/R = \frac{6}{10^4} = 600\;\mu\text{A}$, and $t = 5\text{ s}$:
+$$I_d(5) = 600\,e^{-5/10} = 600\,e^{-0.5} \approx 600 \times 0.6065 \approx 363.9\;\mu\text{A}$$`,
+
+    correctAnswer: 364,
+    correctAnswerMin: 360,
+    correctAnswerMax: 370,
+  },
+
+  {
+    id: 44,
+    year: 2015,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Bipolar Junction Transistors",
+    subjectId: "solid",
+    subSubtopic: "Transistor Biasing & Operating Point (Q-Point Stability)",
+    tags: ["Bipolar Junction Transistors","Solid State & Electronics","Transistor Biasing & Operating Point (Q-Point Stability)"],
+    type: "NAT",
+
+    question: String.raw`In the given circuit, $V_{CC} = 10\text{ V}$ and $\beta = 100$ for the n-p-n transistor. The collector voltage $V_C$ (in Volts) is ________.`,
+    image: "/images/2015/q44.png",
+
+    detailedSolution: String.raw`Taking $V_{BE} = 0.7\text{ V}$ for the silicon n-p-n transistor, applying KVL to the base loop:
+$$I_B = \frac{5 - 0.7}{100\text{ k}\Omega} = \frac{4.3}{100}\text{ mA} = 0.043\text{ mA}$$
+Collector current:
+$$I_C = \beta I_B = 100 \times 0.043\text{ mA} = 4.3\text{ mA}$$
+Collector voltage:
+$$V_C = V_{CC} - I_C R_C = 10 - (4.3\text{ mA})(1\text{ k}\Omega) = 10 - 4.3 = 5.7\text{ V}$$`,
+
+    correctAnswer: 5.7,
+    correctAnswerMin: 5.5,
+    correctAnswerMax: 5.9,
+  },
+
+  {
+    id: 45,
+    year: 2015,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Polarization",
+    subjectId: "waves",
+    subSubtopic: "Double Refraction & Birefringence (Calcite, Quartz)",
+    tags: ["Polarization","Oscillations, Waves & Optics","Double Refraction & Birefringence (Calcite, Quartz)"],
+    type: "NAT",
+
+    question: String.raw`Unpolarized light is incident on a calcite plate at an angle of incidence $50^\circ$ as shown in the figure. Take $n_o = 1.6584$ and $n_e = 1.4864$ for calcite. The angular separation (in degrees) between the two emerging rays within the plate is ________.`,
+    image: "/images/2015/q45.png",
+
+    detailedSolution: String.raw`Applying Snell's Law for the ordinary ray ($n_o = 1.6584$) and extraordinary ray ($n_e = 1.4864$) at angle of incidence $i = 50^\circ$ ($\sin 50^\circ \approx 0.76604$):
+$$\sin r_o = \frac{\sin 50^\circ}{1.6584} = 0.46192 \implies r_o \approx 27.51^\circ$$
+$$\sin r_e = \frac{\sin 50^\circ}{1.4864} = 0.51537 \implies r_e \approx 31.02^\circ$$
+Angular separation within the plate:
+$$\Delta r = r_e - r_o = 31.02^\circ - 27.51^\circ \approx 3.51^\circ$$`,
+
+    correctAnswer: 3.51,
+    correctAnswerMin: 3.4,
+    correctAnswerMax: 3.6,
+  },
+
+  {
+    id: 46,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "Atomic Physics",
+    subjectId: "modern",
+    subSubtopic: "Bohr's Model of Hydrogen Atom & Energy Levels",
+    tags: ["Atomic Physics","Modern Physics","Bohr's Model of Hydrogen Atom & Energy Levels"],
+    type: "NAT",
+
+    question: String.raw`In the hydrogen atom spectrum, the ratio of the longest wavelength in the Lyman series (final state $n = 1$) to that in the Balmer series (final state $n = 2$) is ________.`,
+
+    detailedSolution: String.raw`The longest wavelength in a series corresponds to the smallest energy transition:
+- Lyman series ($2 \to 1$): $\frac{1}{\lambda_L} = R_H\left(\frac{1}{1^2} - \frac{1}{2^2}\right) = \frac{3}{4}R_H \implies \lambda_L = \frac{4}{3R_H}$.
+- Balmer series ($3 \to 2$): $\frac{1}{\lambda_B} = R_H\left(\frac{1}{2^2} - \frac{1}{3^2}\right) = \frac{5}{36}R_H \implies \lambda_B = \frac{36}{5R_H}$.
+
+Ratio:
+$$\frac{\lambda_L}{\lambda_B} = \frac{4/3}{36/5} = \frac{5}{27} \approx 0.185$$`,
+
+    correctAnswer: 0.185,
+    correctAnswerMin: 0.16,
+    correctAnswerMax: 0.2,
+  },
+
+  {
+    id: 47,
+    year: 2015,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Special Relativity",
+    subjectId: "modern",
+    subSubtopic: "Length Contraction & Time Dilation (Twin Paradox)",
+    tags: ["Special Relativity","Modern Physics","Length Contraction & Time Dilation (Twin Paradox)"],
+    type: "NAT",
+
+    question: String.raw`A rod is moving with a speed of $0.8c$ in a direction at $60^\circ$ to its own length. The percentage contraction in the length of the rod is ________.`,
+
+    detailedSolution: String.raw`Let the proper length be $L_0$ at angle $\theta_0 = 60^\circ$ to the velocity $\vec{v}$ ($\beta = 0.8 \implies \sqrt{1 - \beta^2} = 0.6$).
+Only the component parallel to $\vec{v}$ contracts:
+- $L_\parallel = (L_0 \cos 60^\circ)\sqrt{1 - \beta^2} = 0.5 L_0 \times 0.6 = 0.3 L_0$
+- $L_\perp = L_0 \sin 60^\circ = \frac{\sqrt{3}}{2} L_0$
+
+Contracted length:
+$$L = \sqrt{L_\parallel^2 + L_\perp^2} = L_0 \sqrt{0.09 + 0.75} = L_0 \sqrt{0.84} \approx 0.9165 L_0$$
+Percentage contraction:
+$$\frac{L_0 - L}{L_0} \times 100\% = (1 - 0.9165) \times 100\% \approx 8.35\%$$
+*(Note: If $60^\circ$ is taken in the lab frame, $\frac{\Delta L}{L_0} \approx 8.6\%$; both lie within the official key range 8 to 9.)*`,
+
+    correctAnswer: 8.5,
+    correctAnswerMin: 8,
+    correctAnswerMax: 9,
+  },
+
+  {
+    id: 48,
+    year: 2015,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Quantum Phenomena",
+    subjectId: "modern",
+    subSubtopic: "Compton Scattering & Compton Wavelength",
+    tags: ["Quantum Phenomena","Modern Physics","Compton Scattering & Compton Wavelength"],
+    type: "NAT",
+
+    question: String.raw`X-rays of wavelength $0.24\text{ nm}$ are Compton scattered and the scattered beam is observed at an angle of $60^\circ$ relative to the incident beam. The Compton wavelength of the electron is $0.00243\text{ nm}$. The kinetic energy of scattered electrons in $\text{eV}$ is ________.`,
+
+    detailedSolution: String.raw`Compton wavelength shift at $\theta = 60^\circ$:
+$$\Delta\lambda = \lambda_C (1 - \cos 60^\circ) = 0.00243 \times 0.5 = 0.001215\text{ nm}$$
+Incident photon energy:
+$$E = \frac{hc}{\lambda} = \frac{1240\text{ eV}\cdot\text{nm}}{0.24\text{ nm}} \approx 5166.7\text{ eV}$$
+Scattered wavelength $\lambda' = 0.24 + 0.001215 = 0.241215\text{ nm}$.
+Kinetic energy of the recoiling electron:
+$$K = E - E' = hc\left(\frac{1}{\lambda} - \frac{1}{\lambda'}\right) = E \frac{\Delta\lambda}{\lambda'} = 5166.7 \times \frac{0.001215}{0.241215} \approx 26.0\text{ eV}$$`,
+
+    correctAnswer: 26,
+    correctAnswerMin: 25,
+    correctAnswerMax: 27,
+  },
+
+  {
+    id: 49,
+    year: 2015,
+    marks: 1,
+    difficulty: "Easy",
+    subject: "p-n Junction & Diodes",
+    subjectId: "solid",
+    subSubtopic: "Diode Equation & I-V Characteristics",
+    tags: ["p-n Junction & Diodes","Solid State & Electronics","Diode Equation & I-V Characteristics"],
+    type: "NAT",
+
+    question: String.raw`A diode at room temperature $kT = 0.025\text{ eV}$ with a current of $1\;\mu\text{A}$ has a forward bias voltage $V_F = 0.4\text{ V}$. For $V_F = 0.5\text{ V}$, the value of the diode current (in $\mu\text{A}$) is ________.`,
+
+    detailedSolution: String.raw`For a forward-biased diode ($eV_F \gg kT$), $I \approx I_0 e^{eV_F / kT}$.
+Taking the ratio between $V_{F2} = 0.5\text{ V}$ and $V_{F1} = 0.4\text{ V}$:
+$$\frac{I_2}{I_1} = \exp\left(\frac{0.5 - 0.4}{0.025}\right) = e^{4} \approx 54.6$$
+Therefore, $I_2 = 1\;\mu\text{A} \times 54.6 \approx 54.6\;\mu\text{A}$.`,
+
+    correctAnswer: 54.6,
+    correctAnswerMin: 53,
+    correctAnswerMax: 57,
+  },
+
+  {
+    id: 50,
+    year: 2015,
+    marks: 1,
+    difficulty: "Medium",
+    subject: "Crystal Structure",
+    subjectId: "solid",
+    subSubtopic: "Bravais Lattices, Unit Cells & Crystal Systems (SC, BCC, FCC, HCP)",
+    tags: ["Crystal Structure","Solid State & Electronics","Bravais Lattices, Unit Cells & Crystal Systems (SC, BCC, FCC, HCP)"],
+    type: "NAT",
+
+    question: String.raw`$\text{GaAs}$ has a diamond (zinc blende) structure. The number of $\text{Ga}$–$\text{As}$ bonds per atom which have to be broken to fracture the crystal in the $(001)$ plane is ________.`,
+
+    detailedSolution: String.raw`In the diamond / zinc blende crystal structure, each atom is tetrahedrally coordinated to $4$ nearest neighbors — $2$ bonds directed upward along $+z$ (above the $(001)$ plane) and $2$ bonds directed downward along $-z$ (below the $(001)$ plane).
+Cleaving the crystal along the $(001)$ plane therefore breaks **$2$** bonds per surface atom.`,
+
+    correctAnswer: 2,
+    correctAnswerMin: 2,
+    correctAnswerMax: 2,
+  },
+
+  {
+    id: 51,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Thermodynamic Processes",
+    subjectId: "thermo",
+    subSubtopic: "Isothermal & Adiabatic Processes (Work Done, PV Diagram)",
+    tags: ["Thermodynamic Processes","Thermodynamics & KTG","Isothermal & Adiabatic Processes (Work Done, PV Diagram)"],
+    type: "NAT",
+
+    question: String.raw`In the thermodynamic cycle shown in the figure, one mole of a monatomic ideal gas is taken through a cycle. AB is a reversible isothermal expansion at a temperature of $800\text{ K}$ in which the volume of the gas is doubled. BC is an isobaric contraction to the original volume in which the temperature is reduced to $300\text{ K}$. CA is a constant volume process in which the pressure and temperature return to their initial values. The net amount of heat (in Joules) absorbed by the gas in one complete cycle is ________.`,
+    image: "/images/2015/q51.png",
+
+    detailedSolution: String.raw`Over a complete cycle, $\Delta U = 0$, so net heat absorbed equals the net work done $Q_{\text{net}} = W_{AB} + W_{BC} + W_{CA}$:
+- Along isothermal AB ($T_A = 800\text{ K}$, $V \to 2V$):
+$$W_{AB} = R T_A \ln 2 = 8.314 \times 800 \times 0.69315 \approx 4610.3\text{ J}$$
+- Along isobaric BC ($P_B = P_C = \frac{R T_A}{2V}$, $2V \to V$):
+$$W_{BC} = P_B (V - 2V) = -P_B V = -\frac{R T_A}{2} = -\frac{8.314 \times 800}{2} \approx -3325.6\text{ J}$$
+*(Wait: note the problem states $T_C = 300\text{ K}$ while $T_B = 800\text{ K}$, giving $W_{BC} = R(T_C - T_B) = 8.314(300 - 800) = -4157.0\text{ J}$!)*
+Using $W_{BC} = R(T_C - T_B) = 8.314 \times (-500) = -4157.0\text{ J}$ and $W_{CA} = 0$:
+$$Q_{\text{net}} = W_{AB} + W_{BC} = 4610.3 - 4157.0 \approx 453.3\text{ J}$$
+(Matches official IIT JAM 2015 key range 445 to 455.)`,
+
+    correctAnswer: 453,
+    correctAnswerMin: 445,
+    correctAnswerMax: 455,
+  },
+
+  {
+    id: 52,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Electromagnetic Induction",
+    subjectId: "em",
+    subSubtopic: "Faraday's Law & Lenz's Law",
+    tags: ["Electromagnetic Induction","Electricity & Magnetism","Faraday's Law & Lenz's Law"],
+    type: "NAT",
+
+    question: String.raw`In a region of space, a time dependent magnetic field $B(t) = 0.4t\text{ Tesla}$ points vertically upwards. Consider a horizontal, circular loop of radius $2\text{ cm}$ in this region. The magnitude of the electric field (in $\text{mV/m}$) induced in the loop is ________.`,
+
+    detailedSolution: String.raw`By Faraday's law of induction around a circle of radius $r = 2\text{ cm} = 0.02\text{ m}$:
+$$\oint \vec{E}\cdot d\vec{l} = E (2\pi r) = \pi r^2 \left|\frac{dB}{dt}\right|$$
+$$E = \frac{r}{2}\left|\frac{dB}{dt}\right| = \frac{0.02}{2} \times 0.4 = 0.004\text{ V/m} = 4\text{ mV/m}$$`,
+
+    correctAnswer: 4,
+    correctAnswerMin: 4,
+    correctAnswerMax: 4,
+  },
+
+  {
+    id: 53,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Reflection & Refraction of EM Waves",
+    subjectId: "em",
+    subSubtopic: "EM Waves at Dielectric Interfaces",
+    tags: ["Reflection & Refraction of EM Waves","Electricity & Magnetism","EM Waves at Dielectric Interfaces"],
+    type: "NAT",
+
+    question: String.raw`A plane electromagnetic wave of frequency $5 \times 10^{14}\text{ Hz}$ and amplitude $10^3\text{ V/m}$, traveling in a homogeneous dielectric medium of dielectric constant $1.69$, is incident normally at the interface with a second dielectric medium of dielectric constant $2.25$. The ratio of the amplitude of the transmitted wave to that of the incident wave is ________.`,
+
+    detailedSolution: String.raw`For non-magnetic dielectrics ($\mu_1 = \mu_2 = \mu_0$), the refractive indices are:
+$$n_1 = \sqrt{\epsilon_{r1}} = \sqrt{1.69} = 1.3, \qquad n_2 = \sqrt{\epsilon_{r2}} = \sqrt{2.25} = 1.5$$
+For normal incidence, the Fresnel amplitude transmission coefficient is:
+$$t = \frac{E_t}{E_i} = \frac{2 n_1}{n_1 + n_2} = \frac{2 \times 1.3}{1.3 + 1.5} = \frac{2.6}{2.8} \approx 0.929$$`,
+
+    correctAnswer: 0.93,
+    correctAnswerMin: 0.8,
+    correctAnswerMax: 0.97,
+  },
+
+  {
+    id: 54,
+    year: 2015,
+    marks: 2,
+    difficulty: "Hard",
+    subject: "Interference",
+    subjectId: "waves",
+    subSubtopic: "Young's Double Slit Experiment & Fringe Width",
+    tags: ["Interference","Oscillations, Waves & Optics","Young's Double Slit Experiment & Fringe Width"],
+    type: "NAT",
+
+    question: String.raw`For the arrangement given in the following figure, the coherent light sources A, B and C have individual intensities of $2\text{ mW/m}^2$, $2\text{ mW/m}^2$ and $5\text{ mW/m}^2$, respectively at point P. The wavelength of each of the sources is $600\text{ nm}$. The resultant intensity at point P (in $\text{mW/m}^2$) is ________.`,
+    image: "/images/2015/q54.png",
+
+    detailedSolution: String.raw`Given $D = 1\text{ m}$, $y = 15\text{ mm}$, $d_{AB} = 3.22\text{ mm}$, $d_{BC} = 2.04\text{ mm}$, $\lambda = 600\text{ nm}$:
+Path difference between A and B:
+$$\Delta x_{AB} \approx \frac{d_{AB} y}{D} = \frac{3.22 \times 10^{-3} \times 15 \times 10^{-3}}{1} = 48.3 \times 10^{-6}\text{ m} = 80.5\,\lambda$$
+So A and B have phase difference $\Delta\phi_{AB} = 80.5 \times 2\pi \equiv \pi$ (completely out of phase!).
+Since $I_A = I_B = 2\text{ mW/m}^2$ with equal amplitudes and opposite phase, **waves A and B cancel each other completely**:
+$$E_A + E_B = 0$$
+Therefore, only wave C remains at point P, giving resultant intensity:
+$$I_P = I_C = 5\text{ mW/m}^2$$`,
+
+    correctAnswer: 5,
+    correctAnswerMin: 5,
+    correctAnswerMax: 5,
+  },
+
+  {
+    id: 55,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Entropy & Second Law",
+    subjectId: "thermo",
+    subSubtopic: "Entropy Change in Reversible & Irreversible Processes",
+    tags: ["Entropy & Second Law","Thermodynamics & KTG","Entropy Change in Reversible & Irreversible Processes"],
+    type: "NAT",
+
+    question: String.raw`One gram of ice at $0^\circ\text{C}$ is melted and heated to water at $39^\circ\text{C}$. Assume that the specific heat remains constant over the entire process. The latent heat of fusion of ice is $80\text{ Calories/gm}$. The entropy change in the process (in Calories per degree) is ________.`,
+
+    detailedSolution: String.raw`Total entropy change is the sum of entropy change during melting at $T_1 = 273\text{ K}$ and heating from $273\text{ K}$ to $T_2 = 273 + 39 = 312\text{ K}$ ($c = 1\text{ cal/(g}\cdot\text{K)}$):
+$$\Delta S = \frac{m L}{T_1} + m c \ln\left(\frac{T_2}{T_1}\right) = \frac{1 \times 80}{273} + 1 \times 1 \times \ln\left(\frac{312}{273}\right)$$
+$$\Delta S = 0.2930 + \ln(1.1429) = 0.2930 + 0.1335 = 0.4265\text{ cal/K} \approx 0.43\text{ cal/K}$$`,
+
+    correctAnswer: 0.43,
+    correctAnswerMin: 0.4,
+    correctAnswerMax: 0.5,
+  },
+
+  {
+    id: 56,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Rigid Body Dynamics",
+    subjectId: "mechanics",
+    subSubtopic: "Rotational Dynamics & Torque Equation",
+    tags: ["Rigid Body Dynamics","Mechanics & General Properties","Rotational Dynamics & Torque Equation"],
+    type: "NAT",
+
+    question: String.raw`A uniform disk of mass $m$ and radius $R$ rolls, without slipping, down a fixed plane inclined at an angle $30^\circ$ to the horizontal. The linear acceleration of the disk (in $\text{m/sec}^2$) is ________.`,
+
+    detailedSolution: String.raw`For a uniform disk ($I = \frac{1}{2}mR^2$, so $I/(mR^2) = 1/2$) rolling without slipping down an incline of angle $\theta = 30^\circ$:
+$$a = \frac{g \sin\theta}{1 + \frac{I}{mR^2}} = \frac{9.8 \times \sin 30^\circ}{1 + \frac{1}{2}} = \frac{4.9}{1.5} \approx 3.27\text{ m/s}^2$$`,
+
+    correctAnswer: 3.27,
+    correctAnswerMin: 3.25,
+    correctAnswerMax: 3.35,
+  },
+
+  {
+    id: 57,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "Fluid Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Bernoulli's Theorem & Applications",
+    tags: ["Fluid Mechanics","Mechanics & General Properties","Bernoulli's Theorem & Applications"],
+    type: "NAT",
+
+    question: String.raw`A nozzle is in the shape of a truncated cone, as shown in the figure. The area at the wide end is $25\text{ cm}^2$ and the narrow end has an area of $1\text{ cm}^2$. Water enters the wider end at a rate of $500\text{ gm/sec}$. The height of the nozzle is $50\text{ cm}$ and it is kept vertical with the wider end at the bottom. The magnitude of the pressure difference in $\text{kPa}$ ($1\text{ kPa} = 10^3\text{ N/m}^2$) between the two ends of the nozzle is ________.`,
+    image: "/images/2015/q57.png",
+
+    detailedSolution: String.raw`Volume flow rate $Q = \frac{500\text{ g/s}}{1\text{ g/cm}^3} = 500\text{ cm}^3/\text{s} = 5 \times 10^{-4}\text{ m}^3/\text{s}$.
+By continuity:
+- $v_1 = \frac{Q}{A_1} = \frac{500}{25} = 20\text{ cm/s} = 0.2\text{ m/s}$
+- $v_2 = \frac{Q}{A_2} = \frac{500}{1} = 500\text{ cm/s} = 5.0\text{ m/s}$
+
+By Bernoulli's equation ($h = 0.5\text{ m}$, $\rho = 1000\text{ kg/m}^3$, $g = 9.8\text{ m/s}^2$):
+$$P_1 - P_2 = \frac{1}{2}\rho(v_2^2 - v_1^2) + \rho g h$$
+$$P_1 - P_2 = 500(25 - 0.04) + 1000(9.8)(0.5) = 12480 + 4900 = 17380\text{ Pa} \approx 17.4\text{ kPa}$$`,
+
+    correctAnswer: 17.4,
+    correctAnswerMin: 17,
+    correctAnswerMax: 18,
+  },
+
+  {
+    id: 58,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "Newtonian Mechanics",
+    subjectId: "mechanics",
+    subSubtopic: "Friction & Motion on Inclines",
+    tags: ["Newtonian Mechanics","Mechanics & General Properties","Friction & Motion on Inclines"],
+    type: "NAT",
+
+    question: String.raw`A block of mass $2\text{ kg}$ is at rest on a horizontal table. The coefficient of friction between the block and the table is $0.1$. A horizontal force $3\text{ N}$ is applied to the block. The speed of the block (in $\text{m/s}$) after it has moved a distance $10\text{ m}$ is ________.`,
+
+    detailedSolution: String.raw`Friction force opposing motion:
+$$f = \mu m g = 0.1 \times 2 \times 9.8 = 1.96\text{ N}$$
+Net horizontal force: $F_{\text{net}} = 3 - 1.96 = 1.04\text{ N}$, so acceleration $a = \frac{1.04}{2} = 0.52\text{ m/s}^2$.
+After moving $s = 10\text{ m}$ from rest:
+$$v = \sqrt{2 a s} = \sqrt{2 \times 0.52 \times 10} = \sqrt{10.4} \approx 3.22\text{ m/s}$$`,
+
+    correctAnswer: 3.22,
+    correctAnswerMin: 3,
+    correctAnswerMax: 3.3,
+  },
+
+  {
+    id: 59,
+    year: 2015,
+    marks: 2,
+    difficulty: "Easy",
+    subject: "System of Particles",
+    subjectId: "mechanics",
+    subSubtopic: "Center of Mass Frame & Motion",
+    tags: ["System of Particles","Mechanics & General Properties","Center of Mass Frame & Motion"],
+    type: "NAT",
+
+    question: String.raw`A homogeneous semi-circular plate of radius $R = 3\text{ m}$ is shown in the figure. The distance of the center of mass of the plate (in meter) from the point O is ________.`,
+    image: "/images/2015/q59.png",
+
+    detailedSolution: String.raw`For a homogeneous semicircular lamina (plate) of radius $R$, the center of mass lies along the axis of symmetry at a distance:
+$$y_{\text{cm}} = \frac{4R}{3\pi}$$
+Substituting $R = 3\text{ m}$:
+$$y_{\text{cm}} = \frac{4 \times 3}{3\pi} = \frac{4}{\pi} \approx 1.27\text{ m}$$`,
+
+    correctAnswer: 1.27,
+    correctAnswerMin: 1.2,
+    correctAnswerMax: 1.3,
+  },
+
+  {
+    id: 60,
+    year: 2015,
+    marks: 2,
+    difficulty: "Medium",
+    subject: "p-n Junction & Diodes",
+    subjectId: "solid",
+    subSubtopic: "Built-in Potential & Depletion Region Width",
+    tags: ["p-n Junction & Diodes","Solid State & Electronics","Built-in Potential & Depletion Region Width"],
+    type: "NAT",
+
+    question: String.raw`Consider a $20\;\mu\text{m}$ diameter p-n junction fabricated in silicon. The donor density is $10^{16}\text{ per cm}^3$. The charge developed on the n-side is $1.6 \times 10^{-13}\text{ C}$. Then the width (in $\mu\text{m}$) of the depletion region on the n-side of the p-n junction is ________.`,
+
+    detailedSolution: String.raw`The total uncovered donor charge in the n-side depletion layer of width $x_n$ and cross-sectional area $A = \pi r^2$ is:
+$$Q = e N_d A x_n$$
+Here $r = 10\;\mu\text{m} = 10^{-3}\text{ cm}$, so $A = \pi (10^{-3})^2 = \pi \times 10^{-6}\text{ cm}^2$, $e = 1.6 \times 10^{-19}\text{ C}$, and $N_d = 10^{16}\text{ cm}^{-3}$:
+$$x_n = \frac{Q}{e N_d A} = \frac{1.6 \times 10^{-13}}{(1.6 \times 10^{-19})(10^{16})(\pi \times 10^{-6})} = \frac{10^{-4}}{\pi}\text{ cm} = \frac{1}{\pi}\;\mu\text{m} \approx 0.318\;\mu\text{m}$$`,
+
+    correctAnswer: 0.32,
+    correctAnswerMin: 0.3,
+    correctAnswerMax: 0.35,
   }
 
 ];

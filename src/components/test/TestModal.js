@@ -36,7 +36,7 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
   const [types, setTypes] = useState(["MCQ", "MSQ", "NAT"]);
   const [duration, setDuration] = useState(5);
   const [yearMode, setYearMode] = useState("All");
-  const [customYearStart, setCustomYearStart] = useState(2018);
+  const [customYearStart, setCustomYearStart] = useState(2015);
   const [customYearEnd, setCustomYearEnd] = useState(2026);
 
   // Toggle helpers
@@ -535,7 +535,7 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
                   type="number" 
                   value={customYearStart}
                   onChange={(e) => setCustomYearStart(Number(e.target.value))}
-                  min={2018}
+                  min={2015}
                   max={2026}
                   className="w-24 bg-transparent border-b border-zinc-800 pb-1.5 text-white text-base font-light outline-none focus:border-white transition text-center"
                 />
@@ -544,7 +544,7 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
                   type="number" 
                   value={customYearEnd}
                   onChange={(e) => setCustomYearEnd(Number(e.target.value))}
-                  min={2018}
+                  min={2015}
                   max={2026}
                   className="w-24 bg-transparent border-b border-zinc-800 pb-1.5 text-white text-base font-light outline-none focus:border-white transition text-center"
                 />

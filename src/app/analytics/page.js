@@ -174,8 +174,12 @@ function AnalyticsContent() {
       }
     });
 
-    // Years available (2018–2026)
+    // Years available (dynamic)
     const years = [...new Set(questions.map(q => q.year))].sort((a, b) => a - b);
+    const minYear = years[0] || 2015;
+    const maxYear = years[years.length - 1] || 2026;
+    const yearCount = years.length;
+    const totalMarks = questions.reduce((acc, q) => acc + (q.marks || 0), 0);
 
     // Year-by-year subject matrix data for charts
     const yearlySubjectData = years.map(yr => {
@@ -226,6 +230,10 @@ function AnalyticsContent() {
     return {
       totalQuestions,
       years,
+      minYear,
+      maxYear,
+      yearCount,
+      totalMarks,
       difficultyCounts,
       subjectCounts,
       yearlySubjectData,
@@ -274,7 +282,7 @@ function AnalyticsContent() {
       <ProPaywallCard
         title="Unlock IIT JAM & Personal Analytics"
         featureName="JAM & Personal Analytics"
-        description="Get full access to 9-year IIT JAM exam trends, subject & difficulty weightage matrices, high-yield topic leaderboards, and your personal accuracy insights with a one-time payment of ₹499."
+        description={`Get full access to ${jamStats.yearCount}-year IIT JAM exam trends, subject & difficulty weightage matrices, high-yield topic leaderboards, and your personal accuracy insights with a one-time payment of ₹499.`}
       />
     );
   }
@@ -294,7 +302,7 @@ function AnalyticsContent() {
               IIT JAM <span className="text-zinc-400">Analytics</span>
             </h1>
             <p className="text-zinc-400 text-xs sm:text-sm mt-1 font-normal">
-              9-Year Exam Distribution (2018–2026), Subject Breakdown & Difficulty Insights
+              {jamStats.yearCount}-Year Exam Distribution ({jamStats.minYear}–{jamStats.maxYear}), Subject Breakdown & Difficulty Insights
             </p>
           </div>
 
@@ -353,14 +361,14 @@ function AnalyticsContent() {
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-zinc-400 text-xs font-medium uppercase tracking-wider">Total Questions</span>
                   <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-900 text-zinc-400 border border-zinc-800 font-medium">
-                    9 Years
+                    {jamStats.yearCount} Years
                   </span>
                 </div>
                 <p className="text-3xl font-bold text-white tracking-tight">{jamStats.totalQuestions}</p>
                 <div className="mt-3 flex items-center gap-2 text-xs text-zinc-500">
                   <span>60 Qs / Year</span>
                   <span>•</span>
-                  <span>900 Total Marks</span>
+                  <span>{jamStats.totalMarks} Total Marks</span>
                 </div>
               </div>
 
@@ -502,7 +510,7 @@ function AnalyticsContent() {
                     onChange={(e) => setSelectedYearFilter(e.target.value)}
                     className="bg-zinc-900 border border-zinc-800 text-xs font-medium text-white px-3.5 py-2 rounded-xl outline-none focus:border-zinc-600"
                   >
-                    <option value="All">All Years (2018–2026)</option>
+                    <option value="All">All Years ({jamStats.minYear}–{jamStats.maxYear})</option>
                     {jamStats.years.map(y => (
                       <option key={y} value={y.toString()}>IIT JAM {y}</option>
                     ))}
@@ -637,7 +645,7 @@ function AnalyticsContent() {
                   Year-by-Year Subject & Difficulty Matrix
                 </h2>
                 <p className="text-xs text-zinc-400 mt-1">
-                  Complete breakdown of question counts per subject and difficulty tier for each exam year (2018–2026)
+                  Complete breakdown of question counts per subject and difficulty tier for each exam year ({jamStats.minYear}–{jamStats.maxYear})
                 </p>
               </div>
 
@@ -699,7 +707,7 @@ function AnalyticsContent() {
                     {/* Overall Summary Row */}
                     <tr className="bg-zinc-900/70 font-semibold border-t border-zinc-700">
                       <td className="py-3.5 px-3 text-white">
-                        Total (9 Years)
+                        Total ({jamStats.yearCount} Years)
                       </td>
                       {Object.keys(SUBJECT_CONFIG).map(sId => (
                         <td key={sId} className="py-3.5 px-2.5 text-center font-semibold text-white">
@@ -716,7 +724,7 @@ function AnalyticsContent() {
                         {jamStats.difficultyCounts.Hard}
                       </td>
                       <td className="py-3.5 px-3 text-right font-bold text-white text-sm">
-                        540
+                        {jamStats.totalQuestions}
                       </td>
                     </tr>
                   </tbody>
