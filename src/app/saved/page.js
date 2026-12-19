@@ -468,6 +468,73 @@ export default function IITJamPhysicsHub() {
     return [...new Set(questionsList.map((q) => q.year))].sort((a, b) => b - a);
   }, [questionsList]);
 
+  const savedFilterOptions = useMemo(() => {
+    const yearQs =
+      selectedYear === "All"
+        ? questionsList
+        : questionsList.filter((q) => q.year.toString() === selectedYear);
+
+    const subjects = syllabus.filter((s) =>
+      yearQs.some((q) => s.subtopics.includes(q.subject) || q.subjectId === s.id)
+    );
+
+    const scopedSubjects =
+      selectedSubjectFilter === "All"
+        ? subjects
+        : subjects.filter(
+            (s) => s.name === selectedSubjectFilter || s.id === selectedSubjectFilter
+          );
+
+    const presentSubtopics = new Set(yearQs.map((q) => q.subject).filter(Boolean));
+    const subtopicGroups = scopedSubjects
+      .map((s) => ({
+        subjectId: s.id,
+        subjectName: s.name,
+        subtopics: s.subtopics.filter((t) => presentSubtopics.has(t)),
+      }))
+      .filter((g) => g.subtopics.length > 0);
+
+    const subSubBaseQs = yearQs.filter((q) => {
+      const subjObj =
+        selectedSubjectFilter === "All"
+          ? null
+          : syllabus.find(
+              (s) => s.name === selectedSubjectFilter || s.id === selectedSubjectFilter
+            );
+      const subjOk = !subjObj
+        ? true
+        : subjObj.subtopics.includes(q.subject) || q.subjectId === subjObj.id;
+      const subOk =
+        selectedSubtopic === "All"
+          ? true
+          : q.subject === selectedSubtopic || q.tags?.includes(selectedSubtopic);
+      return subjOk && subOk;
+    });
+    const presentSubSubs = new Set(
+      subSubBaseQs.map((q) => q.subSubtopic).filter(Boolean)
+    );
+
+    const subSubtopicGroups = [];
+    for (const group of subtopicGroups) {
+      const subj = syllabus.find((s) => s.id === group.subjectId);
+      if (!subj?.subSubtopics) continue;
+      const relevantSubtopics =
+        selectedSubtopic === "All"
+          ? group.subtopics
+          : group.subtopics.filter((t) => t === selectedSubtopic);
+      for (const topic of relevantSubtopics) {
+        const items = (subj.subSubtopics[topic] || []).filter((ss) =>
+          presentSubSubs.has(ss)
+        );
+        if (items.length > 0) {
+          subSubtopicGroups.push({ subtopic: topic, items });
+        }
+      }
+    }
+
+    return { subjects, subtopicGroups, subSubtopicGroups };
+  }, [questionsList, selectedYear, selectedSubjectFilter, selectedSubtopic]);
+
   const filteredQuestions = useMemo(() => {
     let list = questionsList;
 
@@ -1037,6 +1104,8 @@ export default function IITJamPhysicsHub() {
                       return;
                     }
                     setSelectedYear(e.target.value);
+                    setSelectedSubtopic("All");
+                    setSelectedSubSubtopic("All");
                   }}
                   className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium ${
                     !isPro
@@ -1071,48 +1140,77 @@ export default function IITJamPhysicsHub() {
                   }`}
                 >
                   <option value="All">{isPro ? "All Subjects" : "🔒 All Subjects (Pro)"}</option>
-                  {syllabus.map((s) => (
+                  {savedFilterOptions.subjects.map((s) => (
                     <option key={s.id} value={s.name}>
                       {s.name}
                     </option>
                   ))}
                 </select>
 
-                {isPro && selectedSubjectFilter !== "All" && (
-                  <>
-                    <select
-                      value={selectedSubtopic}
-                      onChange={(e) => {
-                        setSelectedSubtopic(e.target.value);
-                        setSelectedSubSubtopic("All");
-                      }}
-                      className="rounded-2xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-white outline-none focus:border-zinc-600 hover:border-zinc-700 transition font-medium max-w-[200px] truncate"
-                    >
-                      <option value="All">All Subtopics</option>
-                      {syllabus.find(s => s.name === selectedSubjectFilter || s.id === selectedSubjectFilter)?.subtopics.map(topic => (
-                        <option key={topic} value={topic}>{topic}</option>
-                      ))}
-                    </select>
+                <select
+                  value={isPro ? selectedSubtopic : "All"}
+                  onMouseDown={(e) => handleProFilterMouseDown(e, "Topic-wise Filter")}
+                  onChange={(e) => {
+                    if (!isPro) {
+                      openUpgradeModal("Topic-wise Filter");
+                      return;
+                    }
+                    setSelectedSubtopic(e.target.value);
+                    setSelectedSubSubtopic("All");
+                  }}
+                  className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium max-w-[200px] truncate ${
+                    !isPro
+                      ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
+                      : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
+                  }`}
+                >
+                  <option value="All">{isPro ? "All Subtopics" : "🔒 All Subtopics (Pro)"}</option>
+                  {selectedSubjectFilter === "All"
+                    ? savedFilterOptions.subtopicGroups.map((group) => (
+                        <optgroup key={group.subjectId} label={group.subjectName}>
+                          {group.subtopics.map((topic) => (
+                            <option key={topic} value={topic}>{topic}</option>
+                          ))}
+                        </optgroup>
+                      ))
+                    : savedFilterOptions.subtopicGroups.flatMap((group) =>
+                        group.subtopics.map((topic) => (
+                          <option key={topic} value={topic}>{topic}</option>
+                        ))
+                      )}
+                </select>
 
-                    <select
-                      value={selectedSubSubtopic}
-                      onChange={(e) => setSelectedSubSubtopic(e.target.value)}
-                      className="rounded-2xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-white outline-none focus:border-zinc-600 hover:border-zinc-700 transition font-medium max-w-[230px] truncate"
-                    >
-                      <option value="All">All Sub-subtopics</option>
-                      {(() => {
-                        const subj = syllabus.find(s => s.name === selectedSubjectFilter || s.id === selectedSubjectFilter);
-                        if (!subj?.subSubtopics) return null;
-                        const list = selectedSubtopic === "All"
-                          ? Object.values(subj.subSubtopics).flat()
-                          : (subj.subSubtopics[selectedSubtopic] || []);
-                        return list.map(subSub => (
-                          <option key={subSub} value={subSub}>{subSub}</option>
-                        ));
-                      })()}
-                    </select>
-                  </>
-                )}
+                <select
+                  value={isPro ? selectedSubSubtopic : "All"}
+                  onMouseDown={(e) => handleProFilterMouseDown(e, "Topic-wise Filter")}
+                  onChange={(e) => {
+                    if (!isPro) {
+                      openUpgradeModal("Topic-wise Filter");
+                      return;
+                    }
+                    setSelectedSubSubtopic(e.target.value);
+                  }}
+                  className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium max-w-[230px] truncate ${
+                    !isPro
+                      ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
+                      : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
+                  }`}
+                >
+                  <option value="All">{isPro ? "All Sub-subtopics" : "🔒 All Sub-subtopics (Pro)"}</option>
+                  {selectedSubtopic === "All"
+                    ? savedFilterOptions.subSubtopicGroups.map((group) => (
+                        <optgroup key={group.subtopic} label={group.subtopic}>
+                          {group.items.map((subSub) => (
+                            <option key={`${group.subtopic}-${subSub}`} value={subSub}>{subSub}</option>
+                          ))}
+                        </optgroup>
+                      ))
+                    : savedFilterOptions.subSubtopicGroups.flatMap((group) =>
+                        group.items.map((subSub) => (
+                          <option key={`${group.subtopic}-${subSub}`} value={subSub}>{subSub}</option>
+                        ))
+                      )}
+                </select>
 
                 <select
                   value={isPro ? selectedType : "All"}
