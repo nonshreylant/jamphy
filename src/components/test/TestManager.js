@@ -1,50 +1,56 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import TestModal from "./TestModal";
 import TestOverview from "./TestOverview";
 import TestInterface from "./TestInterface";
 import TestResult from "./TestResult";
 
-export default function TestManager({ allQuestions, onClose }) {
+export default function TestManager({ allQuestions, onClose, presetPaperYear = null }) {
+  // Build official 3-hour full paper preset if presetPaperYear is provided
+  const presetBundle = useMemo(() => {
+    if (!presetPaperYear) return null;
+    const yearNum = Number(presetPaperYear);
+    const paperQuestions = allQuestions
+      .filter((q) => Number(q.year) === yearNum)
+      .sort((a, b) => Number(a.id) - Number(b.id));
+
+    if (paperQuestions.length === 0) return null;
+
+    return {
+      questions: paperQuestions,
+      config: {
+        title: `IIT JAM ${yearNum} Physics · Official CBT Mock`,
+        isFullPaper: true,
+        paperYear: yearNum,
+        syllabusMode: "full",
+        types: ["MCQ", "MSQ", "NAT"],
+        duration: 180,
+        numQuestions: paperQuestions.length,
+      },
+    };
+  }, [allQuestions, presetPaperYear]);
+
   // testState: 'config' | 'overview' | 'active' | 'result'
-  const [testState, setTestState] = useState("config");
-  const [config, setConfig] = useState(null);
-  const [testQuestions, setTestQuestions] = useState([]);
+  const [testState, setTestState] = useState(presetBundle ? "overview" : "config");
+  const [config, setConfig] = useState(presetBundle ? presetBundle.config : null);
+  const [testQuestions, setTestQuestions] = useState(presetBundle ? presetBundle.questions : []);
   const [answers, setAnswers] = useState(null);
 
   const handleGenerate = (newConfig) => {
-    // Filter questions based on newConfig
-    let filtered = allQuestions.filter(q => {
-      // 1. Syllabus
-      if (newConfig.syllabusMode === "specific") {
-        // Need to check if the question's subject maps to the selected chapters
-        // In the data, syllabus subtopics map to q.subject. Wait, the modal selects chapter IDs (like "math", "mechanics").
-        // But the question's subject is the *subtopic* name (e.g. "Linear Algebra").
-        // We need the syllabus array to map chapter ID to its subtopics.
-        // Let's import syllabus to do this check.
-        // Wait, it's easier if we pass syllabus down or import it directly.
-        // Actually I will import it.
-      }
-      return true; // We'll refine this logic inside the component.
-    });
-
-    // Filtering logic
     const { syllabus } = require("../../data/syllabus");
-    
+
     let allowedSubtopicsSet = null;
     if (newConfig.syllabusMode === "specific") {
       if (newConfig.selectedChapters && newConfig.selectedChapters.length > 0) {
         const allowedSubtopics = syllabus
-          .filter(s => newConfig.selectedChapters.includes(s.id))
-          .flatMap(s => s.subtopics);
+          .filter((s) => newConfig.selectedChapters.includes(s.id))
+          .flatMap((s) => s.subtopics);
         allowedSubtopicsSet = new Set(allowedSubtopics);
       }
     }
 
-    filtered = allQuestions.filter(q => {
-      // 1. Types
+    const filtered = allQuestions.filter((q) => {
       if (!newConfig.types.includes(q.type)) return false;
 
-      // 2. Years
       if (newConfig.yearMode !== "All") {
         if (newConfig.yearMode === "Last 3") {
           if (q.year < 2024) return false;
@@ -55,7 +61,6 @@ export default function TestManager({ allQuestions, onClose }) {
         }
       }
 
-      // 3. Syllabus (Sub-subtopic, Subtopic, or Chapter granularity)
       if (newConfig.syllabusMode === "specific") {
         if (newConfig.selectedSubSubtopics && newConfig.selectedSubSubtopics.length > 0) {
           const subSubSet = new Set(newConfig.selectedSubSubtopics);
@@ -76,7 +81,6 @@ export default function TestManager({ allQuestions, onClose }) {
       return true;
     });
 
-    // Randomize and slice to numQuestions
     // Fisher-Yates shuffle
     const shuffled = [...filtered];
     for (let i = shuffled.length - 1; i > 0; i--) {
@@ -108,31 +112,30 @@ export default function TestManager({ allQuestions, onClose }) {
   return (
     <>
       {testState === "config" && (
-        <TestModal 
-          onClose={onClose} 
-          onGenerate={handleGenerate} 
-        />
+        <TestModal onClose={onClose} onGenerate={handleGenerate} />
       )}
       {testState === "overview" && (
-        <TestOverview 
-          config={config} 
-          questionsCount={testQuestions.length} 
-          onStart={handleStart} 
-          onCancel={onClose} 
+        <TestOverview
+          config={config}
+          questionsCount={testQuestions.length}
+          onStart={handleStart}
+          onCancel={onClose}
         />
       )}
       {testState === "active" && (
-        <TestInterface 
-          questions={testQuestions} 
-          durationMins={config.duration} 
-          onSubmit={handleSubmit} 
+        <TestInterface
+          questions={testQuestions}
+          durationMins={config.duration}
+          testTitle={config.title || "Test Mode"}
+          onSubmit={handleSubmit}
         />
       )}
       {testState === "result" && (
-        <TestResult 
-          questions={testQuestions} 
-          answers={answers} 
-          onClose={onClose} 
+        <TestResult
+          questions={testQuestions}
+          answers={answers}
+          config={config}
+          onClose={onClose}
         />
       )}
     </>

@@ -2,8 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import MathText from "../MathText";
 import InlineLofiPlayer from "../InlineLofiPlayer";
+import JamCalculator from "../JamCalculator";
+import ConstantsFormulaDrawer from "../ConstantsFormulaDrawer";
 
-export default function TestInterface({ questions, durationMins, onSubmit }) {
+export default function TestInterface({ questions, durationMins, testTitle = "Test Mode", onSubmit }) {
   const [timeRemaining, setTimeRemaining] = useState(durationMins * 60);
   const [currentIndex, setCurrentIndex] = useState(0);
   
@@ -20,6 +22,8 @@ export default function TestInterface({ questions, durationMins, onSubmit }) {
 
   const [currentValue, setCurrentValue] = useState(null);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  const [isCalcOpen, setIsCalcOpen] = useState(false);
+  const [isConstantsOpen, setIsConstantsOpen] = useState(false);
 
   const handleFinalSubmitRef = useRef();
 
@@ -161,32 +165,63 @@ export default function TestInterface({ questions, durationMins, onSubmit }) {
     <div className="fixed inset-0 z-[100] bg-black/95 sm:bg-black/30 backdrop-blur-xl flex flex-col h-[100dvh] text-white overflow-hidden font-sans">
       
       {/* Top Bar */}
-      <div className="h-14 sm:h-16 border-b border-zinc-800 bg-transparent flex items-center justify-between px-3 sm:px-6 md:px-12 shrink-0 gap-2">
-        <div className="flex gap-4 md:gap-8 items-center min-w-0">
-          <div className="font-light text-base sm:text-2xl tracking-wide text-white truncate">Test Mode</div>
+      <div className="h-14 sm:h-16 border-b border-zinc-800 bg-transparent flex items-center justify-between px-3 sm:px-6 md:px-10 shrink-0 gap-2">
+        <div className="flex gap-4 md:gap-6 items-center min-w-0">
+          <div className="font-light text-sm sm:text-xl tracking-wide text-white truncate max-w-[140px] sm:max-w-[280px]">{testTitle}</div>
           
           {/* Legend Overview */}
-          <div className="hidden lg:flex gap-4 text-xs font-bold uppercase">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-sm bg-green-500"></div> Attempted ({stats.answered})
+          <div className="hidden xl:flex gap-4 text-xs font-medium text-zinc-400">
+            <div className="flex items-center gap-1.5">
+              <div className="w-2.5 h-2.5 rounded-sm bg-green-500"></div> {stats.answered}
             </div>
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-sm bg-red-500"></div> Unattempted ({stats.visited})
+            <div className="flex items-center gap-1.5">
+              <div className="w-2.5 h-2.5 rounded-sm bg-red-500"></div> {stats.visited}
             </div>
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-sm bg-purple-500"></div> Review ({stats.review})
+            <div className="flex items-center gap-1.5">
+              <div className="w-2.5 h-2.5 rounded-sm bg-purple-500"></div> {stats.review}
             </div>
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-sm bg-zinc-700"></div> Not Visited ({stats.unvisited})
+            <div className="flex items-center gap-1.5">
+              <div className="w-2.5 h-2.5 rounded-sm bg-zinc-700"></div> {stats.unvisited}
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 sm:gap-6 shrink-0">
-          <div className="hidden sm:block">
+        <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <div className="hidden lg:block">
             <InlineLofiPlayer />
           </div>
-          <div className={`text-base sm:text-2xl font-black font-mono ${timeRemaining < 300 ? 'text-red-500 animate-pulse' : 'text-white'}`}>
+          <button
+            type="button"
+            onClick={() => setIsCalcOpen((prev) => !prev)}
+            title="IIT JAM Scientific Virtual Calculator"
+            className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-medium transition cursor-pointer flex items-center gap-1.5 ${
+              isCalcOpen
+                ? "bg-white text-black border-white"
+                : "bg-white/[0.05] border-white/10 text-zinc-200 hover:bg-white/10"
+            }`}
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="11" x2="8" y2="11.01" />
+              <line x1="12" y1="11" x2="12" y2="11.01" />
+              <line x1="16" y1="11" x2="16" y2="11.01" />
+              <line x1="8" y1="15" x2="8" y2="15.01" />
+              <line x1="12" y1="15" x2="12" y2="15.01" />
+              <line x1="16" y1="15" x2="16" y2="15.01" />
+            </svg>
+            <span className="hidden sm:inline">Calc</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsConstantsOpen(true)}
+            title="Useful Constants & Formula Sheet"
+            className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-[11px] font-medium text-zinc-200 transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span className="font-serif italic text-xs">ħ</span>
+            <span className="hidden sm:inline">Constants</span>
+          </button>
+          <div className={`text-sm sm:text-xl font-bold font-mono tabular-nums ${timeRemaining < 300 ? 'text-red-500 animate-pulse' : 'text-white'}`}>
             {formatTime(timeRemaining)}
           </div>
           <button
@@ -198,7 +233,7 @@ export default function TestInterface({ questions, durationMins, onSubmit }) {
           </button>
           <button 
             onClick={handleFinalSubmit}
-            className="text-xs sm:text-sm font-medium sm:font-light tracking-wider sm:tracking-widest text-zinc-300 sm:text-zinc-400 uppercase hover:text-white transition border border-zinc-700 sm:border-0 sm:border-b sm:border-transparent sm:hover:border-white px-2.5 py-1.5 sm:px-0 sm:py-0 sm:pb-1 rounded-xl sm:rounded-none"
+            className="text-xs sm:text-sm font-medium sm:font-light tracking-wider sm:tracking-widest text-zinc-300 sm:text-zinc-400 uppercase hover:text-white transition border border-zinc-700 sm:border-0 sm:border-b sm:border-transparent sm:hover:border-white px-2.5 py-1.5 sm:px-0 sm:py-0 sm:pb-1 rounded-xl sm:rounded-none cursor-pointer"
           >
             Submit<span className="hidden sm:inline"> Test</span>
           </button>
@@ -220,6 +255,12 @@ export default function TestInterface({ questions, durationMins, onSubmit }) {
             </span>
             <span className="text-xs sm:text-sm font-medium tracking-widest text-zinc-500 uppercase">
               {activeQuestion.subject}
+            </span>
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-zinc-300">
+              +{activeQuestion.marks || 1}M{" "}
+              {activeQuestion.type === "MCQ"
+                ? `/ −${(activeQuestion.marks || 1) === 2 ? "⅔" : "⅓"}`
+                : "/ 0 neg"}
             </span>
           </div>
 
@@ -369,6 +410,13 @@ export default function TestInterface({ questions, durationMins, onSubmit }) {
         </div>
 
       </div>
+
+      <JamCalculator isOpen={isCalcOpen} onClose={() => setIsCalcOpen(false)} />
+      <ConstantsFormulaDrawer
+        isOpen={isConstantsOpen}
+        onClose={() => setIsConstantsOpen(false)}
+        initialSubjectId={activeQuestion?.subjectId}
+      />
     </div>
   );
 }

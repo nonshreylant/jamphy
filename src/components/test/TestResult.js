@@ -3,9 +3,66 @@
 import { useMemo, useState, useEffect } from "react";
 import MathText from "../MathText";
 
-export default function TestResult({ questions, answers, onClose }) {
+function getEstimatedJamRank(scoreOutOf100) {
+  if (scoreOutOf100 >= 68) {
+    return {
+      air: "AIR 1 – 50",
+      tier: "IISc Bangalore · IIT Bombay · IIT Delhi",
+      note: "Top-tier score historically competitive for every premier IIT & IISc Physics program.",
+      accent: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
+    };
+  }
+  if (scoreOutOf100 >= 58) {
+    return {
+      air: "AIR 50 – 150",
+      tier: "IIT Bombay · IIT Delhi · IIT Kanpur",
+      note: "Strong top-IIT score comfortably clearing old-IIT M.Sc. Physics cutoffs in most years.",
+      accent: "text-emerald-300 border-emerald-500/25 bg-emerald-500/10",
+    };
+  }
+  if (scoreOutOf100 >= 48) {
+    return {
+      air: "AIR 150 – 350",
+      tier: "IIT Madras · IIT Roorkee · IIT Kharagpur · IIT Guwahati",
+      note: "Competitive for established IITs and Integrated PhD shortlists.",
+      accent: "text-zinc-100 border-white/20 bg-white/[0.06]",
+    };
+  }
+  if (scoreOutOf100 >= 38) {
+    return {
+      air: "AIR 350 – 750",
+      tier: "IIT BHU · IIT Hyderabad · IIT Indore · Top NITs",
+      note: "Solid IIT/NIT range — tightening MCQ negative marks can push you into the top 250.",
+      accent: "text-amber-300 border-amber-500/25 bg-amber-500/10",
+    };
+  }
+  if (scoreOutOf100 >= 28) {
+    return {
+      air: "AIR 750 – 1,600",
+      tier: "Newer IITs · NIT Trichy · NIT Warangal · NIT Surathkal",
+      note: "Typically clears General cutoff with good NIT options; review missed concepts in your Vault.",
+      accent: "text-amber-200 border-amber-500/20 bg-amber-500/[0.07]",
+    };
+  }
+  if (scoreOutOf100 >= 20) {
+    return {
+      air: "Near General Cutoff (~1,600 – 3,000)",
+      tier: "Borderline General · OBC-NCL / EWS / SC / ST Qualifying",
+      note: "Close to historical General qualifying cutoffs (~22–28). Focus on accuracy in 1-mark MCQs & NATs.",
+      accent: "text-zinc-300 border-white/15 bg-white/[0.04]",
+    };
+  }
+  return {
+    air: "Below Typical General Cutoff",
+    tier: "Focus on High-Yield Topics & Mistakes Vault",
+    note: "Historical General qualifying cutoffs usually sit around 22–28/100. Drill your weak topics and retake!",
+    accent: "text-rose-300 border-rose-500/25 bg-rose-500/10",
+  };
+}
+
+export default function TestResult({ questions, answers, config = null, onClose }) {
   const [filter, setFilter] = useState("all");
-  const [expandedQuestionId, setExpandedQuestionId] = useState(null);
+  const [expandedQuestionKey, setExpandedQuestionKey] = useState(null);
 
   const getCorrectOptions = (question) => {
     if (question.type === "NAT") return [String(question.correctAnswer)];
@@ -18,7 +75,7 @@ export default function TestResult({ questions, answers, onClose }) {
     if (!first || !second) return false;
     if (first.length !== second.length) return false;
     const firstSet = new Set(first);
-    return second.every(val => firstSet.has(val));
+    return second.every((val) => firstSet.has(val));
   };
 
   const processedQuestions = useMemo(() => {
@@ -26,43 +83,56 @@ export default function TestResult({ questions, answers, onClose }) {
       const userAns = answers[i]?.value;
       const status = answers[i]?.status;
       const correctOpts = getCorrectOptions(q);
-      
+      const qMarks = Number(q.marks) || 1;
+
       let isCorrect = false;
       let isAttempted = false;
 
-      const isEmpty = userAns === null || userAns === "" || (Array.isArray(userAns) && userAns.length === 0);
-      
-      if (!isEmpty && status !== 'unvisited') {
+      const isEmpty =
+        userAns === null ||
+        userAns === "" ||
+        (Array.isArray(userAns) && userAns.length === 0);
+
+      if (!isEmpty && status !== "unvisited") {
         isAttempted = true;
         if (q.type === "NAT") {
           const entered = Number(String(userAns).trim());
           if (!isNaN(entered)) {
             if (q.correctAnswerMin !== undefined && q.correctAnswerMax !== undefined) {
               if (entered >= q.correctAnswerMin && entered <= q.correctAnswerMax) isCorrect = true;
-            } else {
-              if (entered === Number(q.correctAnswer)) isCorrect = true;
+            } else if (entered === Number(q.correctAnswer)) {
+              isCorrect = true;
             }
           }
         } else if (q.type === "MSQ") {
           if (arraysMatch(Array.isArray(userAns) ? userAns : [], correctOpts)) isCorrect = true;
-        } else {
-          if (userAns === correctOpts[0]) isCorrect = true;
+        } else if (userAns === correctOpts[0]) {
+          isCorrect = true;
         }
       }
 
       let qStatus = "unattempted";
+      let marksAwarded = 0;
       if (isAttempted) {
         qStatus = isCorrect ? "correct" : "wrong";
+        if (isCorrect) {
+          marksAwarded = qMarks;
+        } else if (q.type === "MCQ") {
+          marksAwarded = -(qMarks / 3);
+        }
       }
 
       return {
         ...q,
+        uniqueKey: `${q.year}-${q.id}-${i}`,
         originalIndex: i,
+        qMarks,
+        marksAwarded,
         userAns,
         correctOpts,
         isCorrect,
         isAttempted,
-        qStatus
+        qStatus,
       };
     });
   }, [questions, answers]);
@@ -71,19 +141,59 @@ export default function TestResult({ questions, answers, onClose }) {
     let correct = 0;
     let wrong = 0;
     let unattempted = 0;
+    let rawMarks = 0;
+    let maxMarks = 0;
+    let negativeMarks = 0;
 
-    processedQuestions.forEach(pq => {
+    const sections = {
+      MCQ: { marks: 0, max: 0, correct: 0, wrong: 0, total: 0 },
+      MSQ: { marks: 0, max: 0, correct: 0, wrong: 0, total: 0 },
+      NAT: { marks: 0, max: 0, correct: 0, wrong: 0, total: 0 },
+    };
+
+    processedQuestions.forEach((pq) => {
+      maxMarks += pq.qMarks;
+      rawMarks += pq.marksAwarded;
+      if (pq.marksAwarded < 0) negativeMarks += Math.abs(pq.marksAwarded);
+
       if (pq.qStatus === "correct") correct++;
       else if (pq.qStatus === "wrong") wrong++;
       else unattempted++;
+
+      const sec = sections[pq.type];
+      if (sec) {
+        sec.total++;
+        sec.max += pq.qMarks;
+        sec.marks += pq.marksAwarded;
+        if (pq.qStatus === "correct") sec.correct++;
+        else if (pq.qStatus === "wrong") sec.wrong++;
+      }
     });
 
-    return { correct, wrong, unattempted, total: questions.length };
-  }, [processedQuestions]);
+    const normalized100 = maxMarks > 0 ? (rawMarks / maxMarks) * 100 : 0;
+
+    return {
+      correct,
+      wrong,
+      unattempted,
+      total: questions.length,
+      rawMarks: Number(rawMarks.toFixed(2)),
+      maxMarks,
+      negativeMarks: Number(negativeMarks.toFixed(2)),
+      normalized100: Number(normalized100.toFixed(2)),
+      sections,
+    };
+  }, [processedQuestions, questions.length]);
+
+  const rankEstimate = useMemo(() => {
+    const showRank = Boolean(config?.isFullPaper) || results.maxMarks === 100;
+    if (!showRank) return null;
+    return getEstimatedJamRank(results.rawMarks);
+  }, [config, results.maxMarks, results.rawMarks]);
 
   const filteredQuestions = useMemo(() => {
     if (filter === "all") return processedQuestions;
-    return processedQuestions.filter(pq => pq.qStatus === filter);
+    return processedQuestions.filter((pq) => pq.qStatus === filter);
   }, [processedQuestions, filter]);
 
   useEffect(() => {
@@ -91,76 +201,162 @@ export default function TestResult({ questions, answers, onClose }) {
       for (let i = 0; i < processedQuestions.length; i++) {
         const pq = processedQuestions[i];
         if (!pq.isAttempted) continue;
-        
-        await fetch('/api/vault', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ questionId: `${pq.year}-${pq.id}`, isCorrect: pq.isCorrect })
-        }).catch(err => console.error(err));
-        
-        const selectedAnsStr = Array.isArray(pq.userAns) 
-          ? pq.userAns.map(a => a + 1).sort().join(',') 
-          : (pq.type === 'MCQ' ? String(Number(pq.userAns) + 1) : String(pq.userAns));
-        
-        await fetch('/api/attempts', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
-            questionId: `${pq.year}-${pq.id}`, 
-            isCorrect: pq.isCorrect, 
-            timeTaken: 0, 
-            subject: pq.subject, 
-            selectedAnswer: selectedAnsStr 
-          })
-        }).catch(err => console.error(err));
+
+        await fetch("/api/vault", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ questionId: `${pq.year}-${pq.id}`, isCorrect: pq.isCorrect }),
+        }).catch((err) => console.error(err));
+
+        const selectedAnsStr = Array.isArray(pq.userAns)
+          ? pq.userAns
+              .map((a) => a + 1)
+              .sort()
+              .join(",")
+          : pq.type === "MCQ"
+          ? String(Number(pq.userAns) + 1)
+          : String(pq.userAns);
+
+        await fetch("/api/attempts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            questionId: `${pq.year}-${pq.id}`,
+            isCorrect: pq.isCorrect,
+            timeTaken: 0,
+            subject: pq.subject,
+            selectedAnswer: selectedAnsStr,
+          }),
+        }).catch((err) => console.error(err));
       }
     };
     updateVault();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const score = results.correct;
-
   return (
-    <div className="fixed inset-0 z-[100] bg-black/30 backdrop-blur-xl flex flex-col items-center p-6 overflow-y-auto font-sans text-white">
-      
-      <div className="w-full max-w-4xl mt-12 flex flex-col items-center">
-        <h1 className="text-6xl font-light tracking-wide mb-4">Test Submitted</h1>
-        <p className="text-zinc-400 mb-16 font-light tracking-wide text-lg">Here is your performance summary</p>
+    <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-2xl flex flex-col items-center p-4 sm:p-6 overflow-y-auto font-sans text-white">
+      <div className="w-full max-w-4xl my-8 sm:my-12 flex flex-col items-center">
+        <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-500 mb-2">
+          {config?.title || "Performance Summary"}
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-light tracking-wide mb-3 text-center">
+          Test Submitted
+        </h1>
+        <p className="text-zinc-400 mb-10 font-light text-sm text-center">
+          Scored using official IIT JAM Physics marking (+1/−⅓, +2/−⅔ for MCQ; no negative for MSQ &amp; NAT)
+        </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 w-full mb-16">
+        {/* Official JAM Score + Question Counts */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 w-full mb-8 pb-8 border-b border-white/10 tabular-nums">
+          <div className="col-span-2 md:col-span-2 flex flex-col items-center md:items-start justify-center">
+            <div className="text-zinc-500 text-[11px] font-medium uppercase tracking-[0.2em] mb-1">
+              Official JAM Score
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-5xl font-light text-white">{results.rawMarks}</span>
+              <span className="text-lg font-light text-zinc-500">/ {results.maxMarks}</span>
+            </div>
+            {results.negativeMarks > 0 && (
+              <span className="text-xs font-light text-rose-400/90 mt-1">
+                −{results.negativeMarks} negative marks in MCQs
+              </span>
+            )}
+          </div>
+
           <div className="flex flex-col items-center justify-center">
-            <div className="text-6xl font-light text-white mb-2">{results.total}</div>
-            <div className="text-zinc-500 font-medium uppercase tracking-[0.2em]">Total</div>
+            <div className="text-4xl font-light text-emerald-400 mb-1">{results.correct}</div>
+            <div className="text-zinc-500 text-[11px] font-medium uppercase tracking-[0.18em]">
+              Correct
+            </div>
           </div>
           <div className="flex flex-col items-center justify-center">
-            <div className="text-6xl font-light text-green-400 mb-2">{results.correct}</div>
-            <div className="text-green-500/70 font-medium uppercase tracking-[0.2em]">Correct</div>
+            <div className="text-4xl font-light text-rose-400 mb-1">{results.wrong}</div>
+            <div className="text-zinc-500 text-[11px] font-medium uppercase tracking-[0.18em]">
+              Wrong
+            </div>
           </div>
           <div className="flex flex-col items-center justify-center">
-            <div className="text-6xl font-light text-red-400 mb-2">{results.wrong}</div>
-            <div className="text-red-500/70 font-medium uppercase tracking-[0.2em]">Wrong</div>
-          </div>
-          <div className="flex flex-col items-center justify-center">
-            <div className="text-6xl font-light text-zinc-500 mb-2">{results.unattempted}</div>
-            <div className="text-zinc-600 font-medium uppercase tracking-[0.2em]">Unattempted</div>
+            <div className="text-4xl font-light text-zinc-400 mb-1">{results.unattempted}</div>
+            <div className="text-zinc-500 text-[11px] font-medium uppercase tracking-[0.18em]">
+              Skipped
+            </div>
           </div>
         </div>
 
+        {/* Section-wise Breakdown */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mb-8 tabular-nums">
+          {[
+            { key: "MCQ", label: "Section A · MCQ" },
+            { key: "MSQ", label: "Section B · MSQ" },
+            { key: "NAT", label: "Section C · NAT" },
+          ].map(({ key, label }) => {
+            const s = results.sections[key];
+            if (!s || s.total === 0) return null;
+            return (
+              <div
+                key={key}
+                className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] flex flex-col justify-between"
+              >
+                <span className="text-[11px] uppercase tracking-[0.16em] text-zinc-500 font-medium">
+                  {label}
+                </span>
+                <div className="flex items-baseline justify-between mt-2">
+                  <span className="text-xl font-light text-white">
+                    {Number(s.marks.toFixed(2))} <span className="text-xs text-zinc-500">/ {s.max}</span>
+                  </span>
+                  <span className="text-xs text-zinc-400">
+                    {s.correct}✓ · {s.wrong}✗
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Estimated IIT JAM Physics AIR & Cutoff Guide (for full 100-mark papers) */}
+        {rankEstimate && (
+          <div className={`w-full mb-12 p-6 rounded-2xl border ${rankEstimate.accent}`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.22em] opacity-80 font-medium">
+                  Estimated IIT JAM Physics Standing (Historical Benchmark)
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-light text-white mt-1">
+                  {rankEstimate.air}
+                </h2>
+              </div>
+              <div className="text-xs font-medium text-zinc-200 sm:text-right">
+                {rankEstimate.tier}
+              </div>
+            </div>
+            <p className="text-xs font-light text-zinc-300 leading-relaxed">
+              {rankEstimate.note}{" "}
+              <span className="text-zinc-500">
+                (Actual AIR varies each year with paper difficulty &amp; candidate pool.)
+              </span>
+            </p>
+          </div>
+        )}
+
         {/* Filters */}
-        <div className="w-full mb-12 flex gap-8 justify-center overflow-x-auto pb-2 scrollbar-hide">
+        <div className="w-full mb-8 flex gap-6 sm:gap-8 justify-center overflow-x-auto pb-2 scrollbar-hide">
           {[
             { id: "all", label: "All Questions" },
             { id: "correct", label: "Correct" },
             { id: "wrong", label: "Incorrect" },
-            { id: "unattempted", label: "Unattempted" }
-          ].map(f => (
+            { id: "unattempted", label: "Unattempted" },
+          ].map((f) => (
             <button
               key={f.id}
-              onClick={() => { setFilter(f.id); setExpandedQuestionId(null); }}
-              className={`text-xl font-light tracking-wide whitespace-nowrap transition pb-1 ${
-                filter === f.id 
-                  ? "text-white border-b border-white" 
+              type="button"
+              onClick={() => {
+                setFilter(f.id);
+                setExpandedQuestionKey(null);
+              }}
+              className={`text-sm sm:text-base font-light tracking-wide whitespace-nowrap transition pb-1.5 cursor-pointer ${
+                filter === f.id
+                  ? "text-white border-b border-white"
                   : "text-zinc-500 hover:text-zinc-300"
               }`}
             >
@@ -169,96 +365,162 @@ export default function TestResult({ questions, answers, onClose }) {
           ))}
         </div>
 
-        {/* Detailed Review (Accordion List) */}
-        <div className="w-full mb-12 space-y-3 text-left">
+        {/* Detailed Review Accordion */}
+        <div className="w-full mb-12 space-y-2 text-left">
           {filteredQuestions.length === 0 ? (
-            <div className="text-center py-12 text-zinc-500">No questions found for this filter.</div>
+            <div className="text-center py-12 text-zinc-500 text-sm">
+              No questions found for this filter.
+            </div>
           ) : (
             filteredQuestions.map((q) => {
-              const isExpanded = expandedQuestionId === q.id;
-              
-              let badgeStyle = "bg-zinc-800 text-zinc-400";
-              let badgeLabel = "Unattempted";
-              
+              const isExpanded = expandedQuestionKey === q.uniqueKey;
+
+              let badgeStyle = "text-zinc-500";
+              let badgeLabel = "Skipped";
+
               if (q.qStatus === "correct") {
-                badgeStyle = "bg-green-500/20 text-green-400";
-                badgeLabel = "Correct";
+                badgeStyle = "text-emerald-400";
+                badgeLabel = `+${q.qMarks}`;
               } else if (q.qStatus === "wrong") {
-                badgeStyle = "bg-red-500/20 text-red-400";
-                badgeLabel = "Wrong";
+                badgeStyle = "text-rose-400";
+                badgeLabel = q.type === "MCQ" ? `${q.marksAwarded.toFixed(2)}` : "0";
               }
 
               return (
-                <div key={q.id} className="border-b border-zinc-800 transition-all duration-300">
-                  {/* Header (Always Visible) */}
-                  <button 
-                    onClick={() => setExpandedQuestionId(isExpanded ? null : q.id)}
-                    className="w-full py-6 flex items-center justify-between gap-4 hover:pl-4 transition-all text-left group"
+                <div
+                  key={q.uniqueKey}
+                  className="border-b border-white/[0.08] transition-all duration-300"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setExpandedQuestionKey(isExpanded ? null : q.uniqueKey)}
+                    className="w-full py-5 flex items-center justify-between gap-4 hover:pl-2 transition-all text-left group cursor-pointer"
                   >
-                    <div className="flex items-center gap-6 min-w-0">
-                      <span className="text-xl font-light text-zinc-500 group-hover:text-white transition">
-                        {String(q.originalIndex + 1).padStart(2, '0')}
+                    <div className="flex items-center gap-4 min-w-0">
+                      <span className="text-sm font-mono text-zinc-500 group-hover:text-white transition">
+                        {String(q.originalIndex + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-zinc-300 font-light truncate max-w-xs md:max-w-xl text-lg group-hover:text-white transition">
-                        {q.question.replace(/\\\[.*?\\\]|\\\(.*?\\\)/g, '...').slice(0, 80).trim()}...
+                      <span className="text-zinc-300 font-light truncate max-w-[200px] sm:max-w-xl text-sm sm:text-base group-hover:text-white transition">
+                        {q.question.replace(/\\\[.*?\\\]|\\\(.*?\\\)|\$[^$]+\$/g, "...").slice(0, 80).trim()}...
                       </span>
                     </div>
-                    <div className="flex items-center gap-6 shrink-0">
-                      <span className={`text-sm font-medium tracking-widest uppercase ${badgeStyle}`}>
+                    <div className="flex items-center gap-4 shrink-0">
+                      <span className={`text-xs font-mono font-medium uppercase ${badgeStyle}`}>
                         {badgeLabel}
                       </span>
-                      <svg className={`w-6 h-6 text-zinc-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 9l-7 7-7-7" />
+                      <svg
+                        className={`w-4 h-4 text-zinc-500 transition-transform ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7" />
                       </svg>
                     </div>
                   </button>
 
-                  {/* Expanded Content */}
                   {isExpanded && (
-                    <div className="py-8 pl-12 pr-4 bg-transparent">
-                      <div className="flex gap-4 mb-8">
-                        <span className="text-zinc-500 text-sm font-medium tracking-widest uppercase">{q.type}</span>
-                        <span className="text-zinc-700 text-sm">|</span>
-                        <span className="text-zinc-500 text-sm font-medium tracking-widest uppercase">{q.subject}</span>
+                    <div className="py-6 pl-4 sm:pl-10 pr-2 bg-transparent space-y-6">
+                      <div className="flex gap-3 text-xs text-zinc-500 uppercase tracking-widest">
+                        <span>{q.type}</span>
+                        <span>·</span>
+                        <span>{q.year} Q{q.id}</span>
+                        <span>·</span>
+                        <span>{q.subject}</span>
                       </div>
-                      
-                      <MathText className="text-xl text-white mb-12 leading-relaxed font-light">{q.question}</MathText>
-                      
-                      <div className="grid gap-6 mb-12">
+
+                      <div className="text-base sm:text-lg text-white leading-relaxed font-light overflow-x-auto">
+                        <MathText>{q.question}</MathText>
+                      </div>
+
+                      {(q.questionImage || q.image) && (
+                        <div>
+                          <img
+                            src={q.questionImage || q.image}
+                            alt="Question diagram"
+                            className="max-h-[300px] max-w-full w-auto rounded-xl border border-white/10"
+                          />
+                        </div>
+                      )}
+
+                      <div className="grid gap-3">
                         {q.type === "NAT" ? (
-                          <div className="flex gap-16">
+                          <div className="flex gap-12">
                             <div>
-                              <div className="text-zinc-500 text-sm font-medium uppercase tracking-[0.2em] mb-2">Your Answer</div>
-                              <div className={`text-3xl font-light ${!q.isAttempted ? 'text-zinc-500' : q.isCorrect ? 'text-green-400' : 'text-red-400'}`}>{q.isAttempted ? q.userAns : "-"}</div>
+                              <div className="text-zinc-500 text-[11px] font-medium uppercase tracking-[0.2em] mb-1">
+                                Your Answer
+                              </div>
+                              <div
+                                className={`text-2xl font-light font-mono ${
+                                  !q.isAttempted
+                                    ? "text-zinc-500"
+                                    : q.isCorrect
+                                    ? "text-emerald-400"
+                                    : "text-rose-400"
+                                }`}
+                              >
+                                {q.isAttempted ? q.userAns : "—"}
+                              </div>
                             </div>
                             <div>
-                              <div className="text-zinc-500 text-sm font-medium uppercase tracking-[0.2em] mb-2">Correct Answer</div>
-                              <div className="text-3xl font-light text-white">{q.correctAnswerMin !== undefined ? `${q.correctAnswerMin} - ${q.correctAnswerMax}` : q.correctAnswer}</div>
+                              <div className="text-zinc-500 text-[11px] font-medium uppercase tracking-[0.2em] mb-1">
+                                Official Key
+                              </div>
+                              <div className="text-2xl font-light font-mono text-white">
+                                {q.correctAnswerMin !== undefined
+                                  ? `${q.correctAnswerMin} – ${q.correctAnswerMax}`
+                                  : q.correctAnswer}
+                              </div>
                             </div>
                           </div>
                         ) : (
                           q.options.map((opt, optIndex) => {
-                            const isUserSelected = q.type === "MSQ" ? (Array.isArray(q.userAns) && q.userAns.includes(optIndex)) : q.userAns === optIndex;
+                            const isUserSelected =
+                              q.type === "MSQ"
+                                ? Array.isArray(q.userAns) && q.userAns.includes(optIndex)
+                                : q.userAns === optIndex;
                             const isOptionCorrect = q.correctOpts.includes(optIndex);
-                            
+                            const optImg = q.optionImages?.[optIndex];
+
                             let style = "text-zinc-500";
                             let icon = null;
-                            
+
                             if (isOptionCorrect) {
-                              style = "text-green-400";
-                              icon = <svg className="w-6 h-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>;
+                              style = "text-emerald-400";
+                              icon = (
+                                <svg className="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                </svg>
+                              );
                             } else if (isUserSelected && !isOptionCorrect) {
-                              style = "text-red-400";
-                              icon = <svg className="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>;
+                              style = "text-rose-400";
+                              icon = (
+                                <svg className="w-5 h-5 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                              );
                             }
-                            
+
                             return (
-                              <div key={optIndex} className={`flex gap-6 items-start ${style}`}>
-                                <div className="text-xl font-light w-6">
+                              <div key={optIndex} className={`flex gap-4 items-start ${style}`}>
+                                <div className="text-sm font-mono w-5 pt-0.5">
                                   {String.fromCharCode(65 + optIndex)}.
                                 </div>
-                                <div className="flex-1">
-                                  <MathText className={`text-xl font-light ${isOptionCorrect ? 'text-white' : (isUserSelected ? 'text-white' : 'text-zinc-400')}`}>{opt}</MathText>
+                                <div className="flex-1 space-y-2">
+                                  {opt && (
+                                    <div className={`text-sm sm:text-base font-light ${isOptionCorrect || isUserSelected ? "text-white" : "text-zinc-400"}`}>
+                                      <MathText>{opt}</MathText>
+                                    </div>
+                                  )}
+                                  {optImg && (
+                                    <img
+                                      src={optImg}
+                                      alt={`Option ${String.fromCharCode(65 + optIndex)}`}
+                                      className="max-h-32 w-auto rounded-lg border border-white/10 bg-white p-1"
+                                    />
+                                  )}
                                 </div>
                                 {icon && <div className="shrink-0">{icon}</div>}
                               </div>
@@ -268,16 +530,13 @@ export default function TestResult({ questions, answers, onClose }) {
                       </div>
 
                       {q.detailedSolution && (
-                        <div className="pt-12 mt-12 border-t border-zinc-800">
-                          <h4 className="text-sm font-medium text-zinc-500 uppercase tracking-[0.2em] mb-6 flex items-center gap-3">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                            </svg>
+                        <div className="pt-6 border-t border-white/[0.08]">
+                          <h4 className="text-[11px] font-medium text-zinc-500 uppercase tracking-[0.2em] mb-3">
                             Detailed Solution
                           </h4>
-                          <MathText className="text-zinc-300 leading-relaxed font-light text-lg">
-                            {q.detailedSolution}
-                          </MathText>
+                          <div className="text-zinc-300 leading-relaxed font-light text-sm sm:text-base overflow-x-auto">
+                            <MathText>{q.detailedSolution}</MathText>
+                          </div>
                         </div>
                       )}
                     </div>
@@ -288,14 +547,12 @@ export default function TestResult({ questions, answers, onClose }) {
           )}
         </div>
 
-        <button 
+        <button
+          type="button"
           onClick={onClose}
-          className="mt-16 text-3xl font-light tracking-widest text-zinc-500 uppercase hover:text-white transition group flex items-center gap-4"
+          className="mt-4 px-8 py-3 rounded-xl bg-white text-black text-xs font-medium tracking-[0.18em] uppercase hover:bg-zinc-200 transition cursor-pointer"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 group-hover:-translate-x-2 transition-transform">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 15.75L3 12m0 0l3.75-3.75M3 12h18" />
-          </svg>
-          Return to Practice
+          ← Return to Practice
         </button>
       </div>
     </div>

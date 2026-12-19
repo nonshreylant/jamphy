@@ -18,6 +18,8 @@ import GoalSettingsModal from "../../components/GoalSettingsModal";
 import InlineLofiPlayer from "../../components/InlineLofiPlayer";
 import { usePro, ProLockBadge } from "../../components/ProProvider";
 import AdminEditQuestionModal, { AdminQuestionMenu } from "../../components/AdminEditQuestionModal";
+import JamCalculator from "../../components/JamCalculator";
+import ConstantsFormulaDrawer from "../../components/ConstantsFormulaDrawer";
 import { applyOverridesToList, getQuestionKey } from "../../lib/questionOverrides";
 import { motion, AnimatePresence } from "framer-motion";
 import * as htmlToImage from "html-to-image";
@@ -263,7 +265,10 @@ export default function IITJamPhysicsHub() {
   };
 
   const [testActive, setTestActive] = useState(false);
+  const [mockPaperYear, setMockPaperYear] = useState(null);
   const [liveRoomActive, setLiveRoomActive] = useState(false);
+  const [isCalcOpen, setIsCalcOpen] = useState(false);
+  const [isConstantsOpen, setIsConstantsOpen] = useState(false);
 
   const [browseMode, setBrowseMode] = useState("subject");
   const [selectedBrowseYear, setSelectedBrowseYear] = useState(null);
@@ -1311,8 +1316,10 @@ export default function IITJamPhysicsHub() {
 
                   {availableYears.map((year) => (
 
-                    <button
+                    <div
                       key={year}
+                      role="button"
+                      tabIndex={0}
                       onClick={() => {
                         setSelectedBrowseYear(year);
                         setSelectedSubject(null);
@@ -1321,13 +1328,40 @@ export default function IITJamPhysicsHub() {
                         setSelectedSubSubtopic("All");
                         setSelectedType("All");
                       }}
-                      className="rounded-[20px] border border-white/10 bg-white/5 backdrop-blur-2xl p-4 text-left hover:bg-white/10 hover:border-white/20 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 flex flex-col items-start group"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelectedBrowseYear(year);
+                          setSelectedSubject(null);
+                          setSelectedSubjectFilter("All");
+                          setSelectedSubtopic("All");
+                          setSelectedSubSubtopic("All");
+                          setSelectedType("All");
+                        }
+                      }}
+                      className="rounded-[20px] border border-white/10 bg-white/5 backdrop-blur-2xl p-4 text-left hover:bg-white/10 hover:border-white/20 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 flex flex-col items-start group cursor-pointer"
                     >
-                      <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-base mb-2 group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-                          <path d="M12 17v5"/>
-                          <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
-                        </svg>
+                      <div className="w-full flex items-center justify-between mb-2">
+                        <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-base group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                            <path d="M12 17v5"/>
+                            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+                          </svg>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            requirePro(`IIT JAM ${year} 3-Hr Mock`, () => {
+                              setMockPaperYear(year);
+                              setTestActive(true);
+                            });
+                          }}
+                          className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white hover:text-black border border-white/15 text-[11px] font-medium text-zinc-200 transition cursor-pointer"
+                          title={`Attempt complete IIT JAM ${year} paper as a 3-hour CBT mock`}
+                        >
+                          3-Hr Mock →
+                        </button>
                       </div>
 
                       <h3 className="text-base font-bold tracking-wide text-white/90 mb-1 group-hover:text-white transition-colors">
@@ -1335,10 +1369,10 @@ export default function IITJamPhysicsHub() {
                       </h3>
                       
                       <div className="text-zinc-400 text-xs font-medium flex items-center gap-1.5 group-hover:text-white transition-colors mt-auto pt-2">
-                        Attempt 
+                        Browse 60 Qs
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                       </div>
-                    </button>
+                    </div>
 
                   ))}
 
@@ -1370,9 +1404,30 @@ export default function IITJamPhysicsHub() {
                 <span>←</span> Back to Browse
               </button>
 
-              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight mb-6 sm:mb-8 text-white">
-                {selectedSubject ? selectedSubject.name : `IIT JAM ${selectedBrowseYear}`}
-              </h2>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                  {selectedSubject ? selectedSubject.name : `IIT JAM ${selectedBrowseYear}`}
+                </h2>
+
+                {selectedBrowseYear && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      requirePro(`IIT JAM ${selectedBrowseYear} 3-Hr Mock`, () => {
+                        setMockPaperYear(selectedBrowseYear);
+                        setTestActive(true);
+                      })
+                    }
+                    className="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-white text-black text-xs font-semibold uppercase tracking-[0.14em] hover:bg-zinc-200 transition flex items-center gap-2 shadow-lg cursor-pointer"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span>Attempt Full Paper (3-Hr Mock)</span>
+                  </button>
+                )}
+              </div>
 
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 mb-6 sm:mb-8 items-center">
 
@@ -1730,19 +1785,50 @@ export default function IITJamPhysicsHub() {
               className="max-w-7xl mx-auto px-4 md:px-6 py-6"
             >
 
-              <div className="flex justify-between items-center mb-6">
+              <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
                 <button
                   onClick={() => setActiveQuestion(null)}
-                  className="text-zinc-500 hover:text-white transition-colors"
+                  className="text-zinc-500 hover:text-white transition-colors text-sm"
                 >
                   ← Back to Questions
                 </button>
                 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsCalcOpen((prev) => !prev)}
+                    title="IIT JAM Scientific Virtual Calculator"
+                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all cursor-pointer ${
+                      isCalcOpen
+                        ? "border-white bg-white text-black font-medium"
+                        : "border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 font-light"
+                    }`}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="4" y="2" width="16" height="20" rx="2" />
+                      <line x1="8" y1="6" x2="16" y2="6" />
+                      <line x1="8" y1="11" x2="8" y2="11.01" />
+                      <line x1="12" y1="11" x2="12" y2="11.01" />
+                      <line x1="16" y1="11" x2="16" y2="11.01" />
+                      <line x1="8" y1="15" x2="8" y2="15.01" />
+                      <line x1="12" y1="15" x2="12" y2="15.01" />
+                      <line x1="16" y1="15" x2="16" y2="15.01" />
+                    </svg>
+                    <span>Calc</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsConstantsOpen(true)}
+                    title="Official Constants & Formula Sheet"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 text-xs sm:text-sm font-light tracking-wide transition-all cursor-pointer"
+                  >
+                    <span className="font-serif italic text-sm leading-none">ħ</span>
+                    <span>Formulas</span>
+                  </button>
                   <button
                     onClick={handleShareQuestion}
                     disabled={isSharing}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm tracking-wide transition-all ${
+                    className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all ${
                       copiedImage
                         ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400 font-medium"
                         : "border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 text-zinc-300 font-light"
@@ -2353,7 +2439,11 @@ export default function IITJamPhysicsHub() {
           {testActive && isPro && (
             <TestManager
               allQuestions={questionsList}
-              onClose={() => setTestActive(false)}
+              presetPaperYear={mockPaperYear}
+              onClose={() => {
+                setTestActive(false);
+                setMockPaperYear(null);
+              }}
             />
           )}
 
@@ -2433,6 +2523,12 @@ export default function IITJamPhysicsHub() {
           onSaved={handleQuestionEdited}
         />
       )}
+      <JamCalculator isOpen={isCalcOpen} onClose={() => setIsCalcOpen(false)} />
+      <ConstantsFormulaDrawer
+        isOpen={isConstantsOpen}
+        onClose={() => setIsConstantsOpen(false)}
+        initialSubjectId={activeQuestion?.subjectId || selectedSubject?.id || "math"}
+      />
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-zinc-700 text-white px-6 py-3 rounded-full font-medium shadow-2xl z-[99999] animate-in fade-in slide-in-from-bottom-4">

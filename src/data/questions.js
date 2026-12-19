@@ -3829,8 +3829,6 @@ Using \(r_1 = \frac{m_2}{m_1+m_2}(r_1+r_2)\), we get Kepler's Third Law:
       String.raw`$(112),\ (220)$`,
     ],
 
-    image: "/images/33_25.png",
-
     detailedSolution: String.raw`Two crystal lattice planes \((h_1 k_1 l_1)\) and \((h_2 k_2 l_2)\) in a cubic system are perpendicular if their corresponding normal vectors are orthogonal.
 The condition for orthogonality is the dot product of their Miller indices being zero:
 \(h_1 h_2 + k_1 k_2 + l_1 l_2 = 0\)
