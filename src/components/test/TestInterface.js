@@ -73,7 +73,29 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
   };
 
   const handleNATAnswer = (e) => {
-    setCurrentValue(e.target.value);
+    const val = e.target.value;
+    // Allow signed real number entry (including intermediate "-" or "." states)
+    if (val === "" || /^-?\d*\.?\d*$/.test(val)) {
+      setCurrentValue(val);
+    }
+  };
+
+  const handleNATKeypad = (key) => {
+    setCurrentValue((prev) => {
+      const s = prev === null || prev === undefined ? "" : String(prev);
+      if (key === "CLEAR") return "";
+      if (key === "BKSP") return s.slice(0, -1);
+      if (key === "SIGN") {
+        if (!s) return "-";
+        return s.startsWith("-") ? s.slice(1) : `-${s}`;
+      }
+      if (key === ".") {
+        if (s.includes(".")) return s;
+        if (s === "" || s === "-") return `${s}0.`;
+        return `${s}.`;
+      }
+      return `${s}${key}`;
+    });
   };
 
   const formatTime = (seconds) => {
@@ -246,21 +268,26 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
         <div className="flex-1 flex flex-col overflow-y-auto relative px-4 sm:px-6 md:px-24">
           
           <div className="py-5 sm:py-8 md:py-16 flex-1 max-w-5xl mx-auto w-full">
-            <div className="flex items-center gap-3 sm:gap-6 mb-6 sm:mb-12 flex-wrap">
+            <div className="flex items-center gap-3 sm:gap-5 mb-6 sm:mb-10 flex-wrap">
             <span className="text-lg sm:text-xl font-light text-zinc-500">
               {String(currentIndex + 1).padStart(2, '0')}
             </span>
-            <span className="text-xs sm:text-sm font-medium tracking-widest text-zinc-500 uppercase">
-              {activeQuestion.type}
+            <span className="text-xs sm:text-sm font-medium tracking-widest text-zinc-400 uppercase">
+              {activeQuestion.type === "MCQ"
+                ? "Section-A · MCQ"
+                : activeQuestion.type === "MSQ"
+                ? "Section-B · MSQ"
+                : "Section-C · NAT"}
             </span>
             <span className="text-xs sm:text-sm font-medium tracking-widest text-zinc-500 uppercase">
               {activeQuestion.subject}
             </span>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-zinc-300">
-              +{activeQuestion.marks || 1}M{" "}
+            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-zinc-300">
               {activeQuestion.type === "MCQ"
-                ? `/ −${(activeQuestion.marks || 1) === 2 ? "⅔" : "⅓"}`
-                : "/ 0 neg"}
+                ? `+${activeQuestion.marks || 1}M / −${(activeQuestion.marks || 1) === 2 ? "⅔" : "⅓"} wrong`
+                : activeQuestion.type === "MSQ"
+                ? `+${activeQuestion.marks || 2}M · No neg · No partial`
+                : `+${activeQuestion.marks || 1}M · No negative`}
             </span>
           </div>
 
@@ -281,14 +308,50 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
           {/* Options / Input */}
           <div className="mb-24 sm:mb-32">
             {isNAT ? (
-              <div className="max-w-md">
+              <div className="max-w-xs space-y-4">
                 <input
-                  type="number"
-                  value={currentValue || ""}
+                  type="text"
+                  inputMode="decimal"
+                  value={currentValue ?? ""}
                   onChange={handleNATAnswer}
-                  placeholder="Enter your answer"
-                  className="w-full bg-transparent border-b border-zinc-700 pb-2 text-white text-2xl sm:text-3xl font-light outline-none focus:border-white transition placeholder-zinc-700"
+                  placeholder="Enter signed real number"
+                  className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-3 text-white text-2xl font-mono font-light outline-none focus:border-white/50 transition placeholder-zinc-600"
                 />
+                {/* Official IIT JAM Style Virtual Numeric Keypad */}
+                <div className="p-3 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2 select-none">
+                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-zinc-500 px-1">
+                    <span>Virtual Numeric Keypad</span>
+                    <span>Signed Real</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {["7", "8", "9", "4", "5", "6", "1", "2", "3", "SIGN", "0", "."].map((key) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => handleNATKeypad(key)}
+                        className="h-11 rounded-xl bg-white/[0.07] hover:bg-white/[0.15] active:scale-95 border border-white/10 text-base font-mono text-white transition cursor-pointer"
+                      >
+                        {key === "SIGN" ? "±" : key}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => handleNATKeypad("BKSP")}
+                      className="h-10 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-xs uppercase tracking-wider text-zinc-300 transition cursor-pointer"
+                    >
+                      ⌫ Backspace
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleNATKeypad("CLEAR")}
+                      className="h-10 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-xs uppercase tracking-wider text-rose-300 transition cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">

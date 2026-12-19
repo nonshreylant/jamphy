@@ -83,14 +83,23 @@ export default function TestResult({ questions, answers, config = null, onClose 
       const userAns = answers[i]?.value;
       const status = answers[i]?.status;
       const correctOpts = getCorrectOptions(q);
-      const qMarks = Number(q.marks) || 1;
+      const fallbackMarks =
+        q.type === "MSQ"
+          ? 2
+          : (q.id >= 1 && q.id <= 10) || (q.id >= 41 && q.id <= 50)
+          ? 1
+          : 2;
+      const qMarks = Number(q.marks) || fallbackMarks;
 
       let isCorrect = false;
       let isAttempted = false;
 
+      const trimmedStr = typeof userAns === "string" ? userAns.trim() : "";
       const isEmpty =
         userAns === null ||
+        userAns === undefined ||
         userAns === "" ||
+        (q.type === "NAT" && ["-", ".", "-."].includes(trimmedStr)) ||
         (Array.isArray(userAns) && userAns.length === 0);
 
       if (!isEmpty && status !== "unvisited") {
@@ -243,8 +252,8 @@ export default function TestResult({ questions, answers, config = null, onClose 
         <h1 className="text-4xl sm:text-5xl font-light tracking-wide mb-3 text-center">
           Test Submitted
         </h1>
-        <p className="text-zinc-400 mb-10 font-light text-sm text-center">
-          Scored using official IIT JAM Physics marking (+1/−⅓, +2/−⅔ for MCQ; no negative for MSQ &amp; NAT)
+        <p className="text-zinc-400 mb-10 font-light text-xs sm:text-sm text-center max-w-2xl leading-relaxed">
+          Section-A (MCQ): +1/−⅓ &amp; +2/−⅔ · Section-B (MSQ): +2 (no negative, no partial credit) · Section-C (NAT): +1/+2 (no negative) · Unattempted: 0
         </p>
 
         {/* Official JAM Score + Question Counts */}
