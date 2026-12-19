@@ -166,8 +166,8 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
   const qLower = searchQuery.trim().toLowerCase();
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-2xl flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto font-sans text-zinc-100">
-      <div className="w-full max-w-4xl flex flex-col my-8 mt-16 bg-zinc-950/90 border border-zinc-800/80 rounded-[32px] p-6 sm:p-10 shadow-2xl">
+    <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-2xl flex flex-col items-center justify-start sm:justify-center p-3 sm:p-6 overflow-y-auto font-sans text-zinc-100">
+      <div className="w-full max-w-4xl flex flex-col my-4 sm:my-8 bg-zinc-950/95 border border-zinc-800/80 rounded-3xl sm:rounded-[32px] p-5 sm:p-10 shadow-2xl">
         
         <div className="flex items-start justify-between mb-8 pb-4 border-b border-zinc-800/60">
           <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
@@ -232,7 +232,7 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs font-light">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-light">
                     <button 
                       onClick={selectAll}
                       className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-zinc-300 hover:text-white transition"

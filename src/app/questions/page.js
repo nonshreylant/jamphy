@@ -46,6 +46,20 @@ export default function IITJamPhysicsHub() {
   const { navigateWithTransition } = useTransitionContext();
   const isAdmin = Boolean(session?.user?.isAdmin);
   const [editingQuestion, setEditingQuestion] = useState(null);
+  const [isOptionsMenuOpen, setIsOptionsMenuOpen] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const optionsMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOptionsMenuOpen) return;
+    const handleOutside = (e) => {
+      if (optionsMenuRef.current && !optionsMenuRef.current.contains(e.target)) {
+        setIsOptionsMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [isOptionsMenuOpen]);
 
   const handleProFilterMouseDown = (e, label) => {
     if (!isPro) {
@@ -53,7 +67,6 @@ export default function IITJamPhysicsHub() {
       openUpgradeModal(label);
     }
   };
-  const cursorRef = useRef(null);
   const [mounted, setMounted] = useState(false);
   const [goalData, setGoalData] = useState({ target: 20, completed: 0, percentage: 0 });
   const [searchQuery, setSearchQuery] = useState("");
@@ -895,9 +908,9 @@ export default function IITJamPhysicsHub() {
     <div className="min-h-screen text-white overflow-x-hidden relative z-0">
       <div className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/bgpicdarker.png')" }} />
 
-      <nav className="border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-4 shrink-0">
+      <nav className="border-b border-white/10 bg-zinc-950/85 backdrop-blur-xl sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <Link
               href="/"
               onClick={(e) => {
@@ -911,18 +924,18 @@ export default function IITJamPhysicsHub() {
                 alt="Logo"
                 width={120}
                 height={32}
-                className="h-auto w-32 object-contain shrink-0"
+                className="h-auto w-20 sm:w-28 md:w-32 object-contain shrink-0"
                 priority
               />
             </Link>
           </div>
-          <div className="flex gap-4 items-center min-w-0">
+          <div className="flex gap-2 sm:gap-3.5 md:gap-4 items-center min-w-0">
             {session?.user && (
               <div className="relative group cursor-pointer flex flex-col items-center shrink-0">
                 {/* Desktop Goal Bar */}
                 <div className="hidden sm:flex items-center gap-2 py-2">
                   <span className="text-[12px] text-zinc-400 font-light tracking-wide hidden md:inline">Goal</span>
-                  <div className="w-36 h-2 rounded-full bg-zinc-800 overflow-hidden relative border border-zinc-700/30">
+                  <div className="w-28 lg:w-36 h-2 rounded-full bg-zinc-800 overflow-hidden relative border border-zinc-700/30">
                     <div 
                       className="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full transition-all duration-500" 
                       style={{ width: `${Math.min(goalData.percentage, 100)}%` }}
@@ -930,8 +943,13 @@ export default function IITJamPhysicsHub() {
                   </div>
                 </div>
 
-                {/* Mobile Goal Circle */}
-                <div className="flex sm:hidden items-center justify-center py-2 shrink-0">
+                {/* Mobile Goal Circle — tap directly to edit goal */}
+                <button
+                  type="button"
+                  onClick={() => setIsGoalModalOpen(true)}
+                  aria-label="Daily goal progress"
+                  className="flex sm:hidden items-center justify-center py-1 shrink-0"
+                >
                   <div className="relative w-8 h-8 flex items-center justify-center">
                     <svg className="w-full h-full transform -rotate-90">
                       <circle
@@ -958,10 +976,10 @@ export default function IITJamPhysicsHub() {
                       {Math.round(goalData.percentage)}%
                     </span>
                   </div>
-                </div>
+                </button>
                 
-                {/* Tooltip/Popover below the bar, visible only when group-hovered */}
-                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 scale-95 pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto transition-all duration-200 z-50 transform origin-top">
+                {/* Desktop Tooltip/Popover */}
+                <div className="hidden sm:block absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 scale-95 pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto transition-all duration-200 z-50 transform origin-top">
                   <div className="bg-zinc-900 border border-zinc-800 text-white text-xs px-4 py-3 rounded-2xl shadow-2xl whitespace-nowrap flex flex-col items-center gap-2">
                     <div className="font-medium text-zinc-300">
                       {goalData.completed} out of {goalData.target} questions done ({Math.round(goalData.percentage)}%)
@@ -977,8 +995,23 @@ export default function IITJamPhysicsHub() {
               </div>
             )}
 
+            {/* Mobile Search Toggle Button */}
             {session?.user && (
-              <div className="relative w-32 sm:w-48 z-[60]">
+              <button
+                type="button"
+                onClick={() => setIsMobileSearchOpen((prev) => !prev)}
+                aria-label="Search friends"
+                className="flex md:hidden items-center justify-center w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition shrink-0"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+            )}
+
+            {session?.user && (
+              <div className="hidden md:block relative w-44 lg:w-48 z-[60]">
                 <input 
                   type="text" 
                   placeholder="Search friends..." 
@@ -1048,49 +1081,130 @@ export default function IITJamPhysicsHub() {
             <InlineLofiPlayer />
             <UserMenu session={session} />
 
-            {/* Three-line Options Dropdown Menu */}
+            {/* Three-line Options Dropdown Menu — tap/click friendly on mobile & desktop */}
             {session?.user && (
-              <div className="relative shrink-0 group/menu">
-                <button 
-                  className="w-[38px] h-[38px] rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
+              <div className="relative shrink-0" ref={optionsMenuRef}>
+                <button
+                  type="button"
+                  aria-label="Open menu"
+                  aria-expanded={isOptionsMenuOpen}
+                  onClick={() => setIsOptionsMenuOpen((prev) => !prev)}
+                  className="w-9 h-9 sm:w-[38px] sm:h-[38px] rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 flex items-center justify-center transition-all cursor-pointer focus:outline-none"
                 >
-                  <div className="flex flex-col justify-between w-4 h-3.5 cursor-pointer transition-transform duration-300 group-hover/menu:rotate-90 py-[2px] px-[0.5px]">
-                    <span className="w-full h-[1.5px] bg-zinc-300 group-hover/menu:bg-white rounded-full transition-colors"></span>
-                    <span className="w-full h-[1.5px] bg-zinc-300 group-hover/menu:bg-white rounded-full transition-colors"></span>
-                    <span className="w-full h-[1.5px] bg-zinc-300 group-hover/menu:bg-white rounded-full transition-colors"></span>
+                  <div className={`flex flex-col justify-between w-4 h-3.5 transition-transform duration-200 py-[2px] px-[0.5px] ${isOptionsMenuOpen ? "rotate-90" : ""}`}>
+                    <span className="w-full h-[1.5px] bg-zinc-300 rounded-full transition-colors"></span>
+                    <span className="w-full h-[1.5px] bg-zinc-300 rounded-full transition-colors"></span>
+                    <span className="w-full h-[1.5px] bg-zinc-300 rounded-full transition-colors"></span>
                   </div>
                 </button>
                 
-                <div className="absolute right-0 top-full pt-3 w-56 opacity-0 scale-95 pointer-events-none group-hover/menu:opacity-100 group-hover/menu:scale-100 group-hover/menu:pointer-events-auto transition-all duration-200 z-50 transform origin-top-right">
-                  <div className="bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden">
-                    <div className="py-2">
-                      <button
-                        onClick={() => requirePro("Create Custom Tests", () => setTestActive(true))}
-                        className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
-                      >
-                        <span>Create Test</span>
-                        {!isPro && <ProLockBadge />}
-                      </button>
-                      <button
-                        onClick={() => requirePro("Live Study Rooms", () => setLiveRoomActive(true))}
-                        className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
-                      >
-                        <span>Live Room</span>
-                        {!isPro && <ProLockBadge />}
-                      </button>
-                      <Link
-                        href="/sprint"
-                        className="block w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
-                      >
-                        Sprint Mode
-                      </Link>
+                {isOptionsMenuOpen && (
+                  <div className="absolute right-0 top-full mt-2.5 w-56 z-50">
+                    <div className="bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden">
+                      <div className="py-2">
+                        <Link
+                          href="/analytics"
+                          onClick={() => setIsOptionsMenuOpen(false)}
+                          className="flex sm:hidden items-center justify-between w-full text-left px-4 py-2.5 text-sm text-cyan-400 hover:bg-zinc-800 hover:text-cyan-300 transition-colors"
+                        >
+                          <span>JAM Analytics</span>
+                          {!isPro && <ProLockBadge />}
+                        </Link>
+                        <button
+                          onClick={() => {
+                            setIsOptionsMenuOpen(false);
+                            requirePro("Create Custom Tests", () => setTestActive(true));
+                          }}
+                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
+                        >
+                          <span>Create Test</span>
+                          {!isPro && <ProLockBadge />}
+                        </button>
+                        <button
+                          onClick={() => {
+                            setIsOptionsMenuOpen(false);
+                            requirePro("Live Study Rooms", () => setLiveRoomActive(true));
+                          }}
+                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
+                        >
+                          <span>Live Room</span>
+                          {!isPro && <ProLockBadge />}
+                        </button>
+                        <Link
+                          href="/sprint"
+                          onClick={() => setIsOptionsMenuOpen(false)}
+                          className="block w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
+                        >
+                          Sprint Mode
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
               </div>
             )}
           </div>
         </div>
+
+        {/* Collapsible Mobile Friend Search Bar */}
+        {session?.user && isMobileSearchOpen && (
+          <div className="md:hidden px-3 pb-3 pt-1 border-t border-white/5">
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search friends..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => { if (searchQuery.length >= 1) setShowSearchDropdown(true); }}
+                autoFocus
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-500/50 transition-colors"
+              />
+              {isSearching && (
+                <div className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 border border-white/20 border-t-white rounded-full animate-spin"></div>
+              )}
+              {showSearchDropdown && searchResults.length > 0 && (
+                <div className="mt-2 w-full bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-64 overflow-y-auto text-left">
+                  {searchResults.map(user => (
+                    <div key={user.id} className="flex items-center justify-between p-3 border-b border-zinc-800/50">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-full overflow-hidden bg-zinc-800 relative flex-shrink-0">
+                          {user.image ? (
+                            <Image src={user.image} alt={user.name} fill className="object-cover" sizes="32px" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-xs font-bold bg-gradient-to-br from-indigo-500 to-purple-500">
+                              {user.name?.[0]?.toUpperCase()}
+                            </div>
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <Link href={`/profile/${user.id}`} className="block font-bold text-xs text-white truncate">{user.name}</Link>
+                          <div className="text-[10px] text-zinc-500" style={{color: LEAGUE_COLORS[user.currentLeague]}}>{user.currentLeague}</div>
+                        </div>
+                      </div>
+                      {!user.isSelf && (
+                        <button
+                          onClick={() => toggleFollow(user.id)}
+                          className={`text-[11px] px-3 py-1 rounded-lg font-bold border transition ${
+                            myFollows.has(user.id)
+                            ? "border-zinc-700 bg-zinc-800 text-white"
+                            : "border-cyan-500/50 bg-cyan-500/10 text-cyan-400"
+                          }`}
+                        >
+                          {myFollows.has(user.id) ? "Following" : "Follow"}
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {showSearchDropdown && searchQuery.length >= 1 && searchResults.length === 0 && !isSearching && (
+                <div className="mt-2 w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-3 text-center text-xs text-zinc-500">
+                  No users found
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Auth Overlay */}
@@ -1138,20 +1252,20 @@ export default function IITJamPhysicsHub() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22, ease: "easeInOut" }}
-              className="max-w-7xl mx-auto px-6 py-6"
+              className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6"
             >
 
-              <div className="flex justify-center mb-6 mt-2">
-                <div className="bg-white/[0.02] backdrop-blur-xl p-1.5 rounded-full flex gap-1 inline-flex border border-white/5 shadow-xl">
+              <div className="flex justify-center mb-6 mt-1 sm:mt-2">
+                <div className="bg-white/[0.02] backdrop-blur-xl p-1 sm:p-1.5 rounded-full flex gap-1 inline-flex border border-white/5 shadow-xl max-w-full">
                   <button 
                     onClick={() => setBrowseMode('subject')}
-                    className={`px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 ${browseMode === 'subject' ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`px-4 sm:px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 whitespace-nowrap ${browseMode === 'subject' ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
                     Choose by Subject
                   </button>
                   <button 
                     onClick={() => requirePro("Year-wise PYQ Section", () => setBrowseMode('year'))}
-                    className={`flex items-center gap-2 px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 ${browseMode === 'year' && isPro ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 whitespace-nowrap ${browseMode === 'year' && isPro ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
                     <span>Choose by Year</span>
                     {!isPro && <ProLockBadge />}
@@ -1160,7 +1274,7 @@ export default function IITJamPhysicsHub() {
               </div>
 
               {browseMode === 'subject' || !isPro ? (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto">
 
                   {syllabus.map((subject) => (
 
@@ -1173,7 +1287,7 @@ export default function IITJamPhysicsHub() {
                         setSelectedSubtopic("All");
                         setSelectedSubSubtopic("All");
                       }}
-                      className="rounded-[20px] border border-white/10 bg-white/5 backdrop-blur-2xl p-4 text-left hover:bg-white/10 hover:border-white/20 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 flex flex-col items-start group"
+                      className="rounded-[20px] border border-white/10 bg-white/5 backdrop-blur-2xl p-4 text-left hover:bg-white/10 hover:border-white/20 sm:hover:-translate-y-1 active:scale-[0.99] hover:shadow-2xl transition-all duration-300 flex flex-col items-start group"
                     >
                       <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg mb-2 group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
                         {icons[subject.id]}
@@ -1243,7 +1357,7 @@ export default function IITJamPhysicsHub() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22, ease: "easeInOut" }}
-              className="max-w-7xl mx-auto px-6 py-16"
+              className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-16"
             >
 
               <button
@@ -1251,16 +1365,16 @@ export default function IITJamPhysicsHub() {
                   setSelectedSubject(null);
                   setSelectedBrowseYear(null);
                 }}
-                className="text-zinc-500 hover:text-white mb-8 transition font-medium flex items-center gap-2"
+                className="text-zinc-500 hover:text-white mb-5 sm:mb-8 transition font-medium flex items-center gap-2 text-sm sm:text-base"
               >
                 <span>←</span> Back to Browse
               </button>
 
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-8 text-white">
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight mb-6 sm:mb-8 text-white">
                 {selectedSubject ? selectedSubject.name : `IIT JAM ${selectedBrowseYear}`}
               </h2>
 
-              <div className="flex flex-wrap gap-3 mb-8 items-center">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 mb-6 sm:mb-8 items-center">
 
                 {selectedSubject && (
                   <select
@@ -1275,7 +1389,7 @@ export default function IITJamPhysicsHub() {
                       setSelectedSubtopic("All");
                       setSelectedSubSubtopic("All");
                     }}
-                    className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium ${
+                    className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium ${
                       !isPro
                         ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                         : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
@@ -1310,7 +1424,7 @@ export default function IITJamPhysicsHub() {
                       setSelectedSubtopic(e.target.value);
                       setSelectedSubSubtopic("All");
                     }}
-                    className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium max-w-[200px] truncate ${
+                    className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[200px] truncate ${
                       !isPro
                         ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                         : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
@@ -1344,7 +1458,7 @@ export default function IITJamPhysicsHub() {
                       }
                       setSelectedSubSubtopic(e.target.value);
                     }}
-                    className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium max-w-[230px] truncate ${
+                    className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[230px] truncate ${
                       !isPro
                         ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                         : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
@@ -1373,7 +1487,7 @@ export default function IITJamPhysicsHub() {
                         setSelectedSubtopic("All");
                         setSelectedSubSubtopic("All");
                       }}
-                      className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium max-w-[200px] truncate ${
+                      className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[200px] truncate ${
                         !isPro
                           ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                           : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
@@ -1396,7 +1510,7 @@ export default function IITJamPhysicsHub() {
                         setSelectedSubtopic(e.target.value);
                         setSelectedSubSubtopic("All");
                       }}
-                      className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium max-w-[200px] truncate ${
+                      className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[200px] truncate ${
                         !isPro
                           ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                           : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
@@ -1428,7 +1542,7 @@ export default function IITJamPhysicsHub() {
                         }
                         setSelectedSubSubtopic(e.target.value);
                       }}
-                      className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium max-w-[230px] truncate ${
+                      className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[230px] truncate ${
                         !isPro
                           ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                           : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
@@ -1462,7 +1576,7 @@ export default function IITJamPhysicsHub() {
                     }
                     setSelectedType(e.target.value);
                   }}
-                  className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium ${
+                  className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium ${
                     !isPro
                       ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                       : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
@@ -1484,7 +1598,7 @@ export default function IITJamPhysicsHub() {
                     }
                     setSelectedDifficulty(e.target.value);
                   }}
-                  className={`rounded-2xl border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition font-medium ${
+                  className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium ${
                     !isPro
                       ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                       : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
@@ -1529,7 +1643,7 @@ export default function IITJamPhysicsHub() {
                 questions
               </div>
 
-              <div className="grid gap-6">
+              <div className="grid gap-4 sm:gap-6">
 
                 {filteredQuestions.map((question) => (
 
@@ -1542,7 +1656,7 @@ export default function IITJamPhysicsHub() {
                         setActiveQuestion(question);
                         resetQuestionState();
                       }}
-                      className={`w-full rounded-3xl border border-zinc-800 bg-zinc-950 p-8 text-left hover:bg-zinc-900 transition ${isAdmin ? "pr-16" : ""}`}
+                      className={`w-full rounded-2xl sm:rounded-3xl border border-zinc-800 bg-zinc-950 p-5 sm:p-8 text-left hover:bg-zinc-900 active:scale-[0.995] transition ${isAdmin ? "pr-14 sm:pr-16" : ""}`}
                     >
 
                       <div className="flex gap-2 mb-4 flex-wrap items-center">
@@ -1585,14 +1699,14 @@ export default function IITJamPhysicsHub() {
 
                       </div>
 
-                      <MathText className="question-preview text-lg leading-relaxed text-zinc-200 line-clamp-3 overflow-hidden">
+                      <MathText className="question-preview text-base sm:text-lg leading-relaxed text-zinc-200 line-clamp-3 overflow-hidden">
                         {question.question}
                       </MathText>
 
                     </button>
 
                     {isAdmin && (
-                      <div className="absolute top-6 right-6 z-20">
+                      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20">
                         <AdminQuestionMenu onEdit={() => setEditingQuestion(question)} />
                       </div>
                     )}
@@ -1773,7 +1887,7 @@ export default function IITJamPhysicsHub() {
 
                 </div>
 
-                <MathText className="question-copy text-[18px] md:text-[20px] leading-[1.8] text-zinc-100 font-normal overflow-x-auto">
+                <MathText className="question-copy text-[16px] sm:text-[18px] md:text-[20px] leading-[1.7] sm:leading-[1.8] text-zinc-100 font-normal overflow-x-auto">
                   {activeQuestion.question}
                 </MathText>
 
@@ -1887,25 +2001,25 @@ export default function IITJamPhysicsHub() {
                               }}
                               className={`
     w-full
-    rounded-3xl
+    rounded-2xl sm:rounded-3xl
     border
-    p-4 md:p-6
+    p-3.5 sm:p-5 md:p-6
     text-left
     transition
     overflow-hidden
-    min-h-[120px]
+    min-h-[76px] sm:min-h-[120px]
     ${style}
   `}
                             >
 
-                              <div className="flex gap-4 items-start w-full min-w-0 overflow-hidden">
+                              <div className="flex gap-3 sm:gap-4 items-start w-full min-w-0 overflow-hidden">
 
                                 <div
                                   className={`
-      w-12 h-12 shrink-0
-      ${isMSQ ? "rounded-[16px]" : "rounded-full"}
+      w-9 h-9 sm:w-12 sm:h-12 shrink-0
+      ${isMSQ ? "rounded-xl sm:rounded-[16px]" : "rounded-full"}
       flex items-center justify-center
-      text-xl text-white
+      text-base sm:text-xl text-white
       ${isSelected
                                       ? "bg-blue-600"
                                       : "bg-zinc-700"
@@ -1955,7 +2069,7 @@ export default function IITJamPhysicsHub() {
                           isCorrect !== null ||
                           (isMSQ ? (!Array.isArray(selectedAnswer) || selectedAnswer.length === 0) : selectedAnswer === null)
                         }
-                        className="mt-6 rounded-2xl bg-white px-6 py-4 text-lg font-bold text-black disabled:opacity-40"
+                        className="mt-5 sm:mt-6 w-full sm:w-auto rounded-2xl bg-white px-6 py-3.5 sm:py-4 text-base sm:text-lg font-bold text-black disabled:opacity-40"
                       >
                         Submit Answer
                       </button>
@@ -1966,22 +2080,22 @@ export default function IITJamPhysicsHub() {
 
                 )}
 
-                <div className="mt-8 flex items-center justify-between gap-4 flex-wrap">
+                <div className="mt-6 sm:mt-8 flex items-center justify-between gap-2.5 sm:gap-4">
 
-                  <div className="flex gap-4">
+                  <div className="flex items-center gap-2 sm:gap-4">
                     <button
                       onClick={() =>
                         goToQuestion(currentQuestionIndex - 1)
                       }
                       disabled={!hasPreviousQuestion}
-                      className="rounded-2xl border border-zinc-700 px-6 py-4 text-lg font-bold text-white hover:bg-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="rounded-2xl border border-zinc-700 px-3.5 py-3 sm:px-6 sm:py-4 text-sm sm:text-lg font-bold text-white hover:bg-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
                     >
-                      ← Previous Question
+                      ← Prev<span className="hidden sm:inline">ious Question</span>
                     </button>
 
                     <button
                       onClick={toggleVault}
-                      className={`flex items-center justify-center w-16 h-[60px] rounded-2xl border transition-all ${
+                      className={`flex items-center justify-center w-12 h-[46px] sm:w-16 sm:h-[60px] rounded-2xl border transition-all shrink-0 ${
                         vaultItems.has(`${activeQuestion.year}-${activeQuestion.id}`) || vaultItems.has(String(activeQuestion.id))
                           ? "bg-amber-500/20 border-amber-500 text-amber-500 hover:bg-amber-500/30"
                           : "bg-zinc-900 border-zinc-700 text-zinc-400 hover:bg-zinc-800 hover:text-white"
@@ -1989,11 +2103,11 @@ export default function IITJamPhysicsHub() {
                       title="Save Question"
                     >
                       {vaultItems.has(`${activeQuestion.year}-${activeQuestion.id}`) || vaultItems.has(String(activeQuestion.id)) ? (
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 sm:w-6 sm:h-6">
                           <path fillRule="evenodd" d="M6.32 2.577a49.255 49.255 0 0 1 11.36 0c1.497.174 2.57 1.46 2.57 2.93V21a.75.75 0 0 1-1.085.67L12 18.089l-7.165 3.583A.75.75 0 0 1 3.75 21V5.507c0-1.47 1.073-2.756 2.57-2.93Z" clipRule="evenodd" />
                         </svg>
                       ) : (
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 sm:w-6 sm:h-6">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
                         </svg>
                       )}
@@ -2005,9 +2119,9 @@ export default function IITJamPhysicsHub() {
                       goToQuestion(currentQuestionIndex + 1)
                     }
                     disabled={!hasNextQuestion}
-                    className="rounded-2xl bg-white px-6 py-4 text-lg font-bold text-black disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="rounded-2xl bg-white px-4 py-3 sm:px-6 sm:py-4 text-sm sm:text-lg font-bold text-black disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
                   >
-                    Next Question →
+                    Next<span className="hidden sm:inline"> Question</span> →
                   </button>
 
                 </div>

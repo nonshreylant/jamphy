@@ -151,9 +151,10 @@ export default function ProfilePage() {
               
               <div className="lg:col-span-2 space-y-12">
                 {/* CALENDAR HEATMAP */}
-                <div className="border-b border-zinc-800 pb-12">
-                  <h3 className="text-xl font-light tracking-wide mb-8">Activity Calendar</h3>
-                  <div className="grid grid-rows-7 grid-flow-col gap-1.5 w-fit">
+                <div className="border-b border-zinc-800 pb-10 sm:pb-12">
+                  <h3 className="text-xl font-light tracking-wide mb-6 sm:mb-8">Activity Calendar</h3>
+                  <div className="overflow-x-auto max-w-full pb-2">
+                    <div className="grid grid-rows-7 grid-flow-col gap-1.5 w-fit">
                     {/* Render a simple grid of squares for the last 91 days (13 weeks) */}
                     {Array.from({ length: 91 }).map((_, i) => {
                       const d = new Date();
@@ -175,6 +176,7 @@ export default function ProfilePage() {
                         />
                       );
                     })}
+                    </div>
                   </div>
                   <div className="flex items-center gap-1.5 mt-6 text-xs text-zinc-500 font-light tracking-widest uppercase justify-end">
                     <span>Less</span>

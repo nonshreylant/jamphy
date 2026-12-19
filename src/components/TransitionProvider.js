@@ -17,20 +17,34 @@ export function TransitionProvider({ children }) {
   }, [pathname]);
 
   const navigateWithTransition = (href) => {
+    const isTouchOrSmall =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768);
+    if (isTouchOrSmall) {
+      router.push(href);
+      return;
+    }
     setIsPending(true);
     setTimeout(() => {
       router.push(href);
-    }, 600); // Give 600ms for fade-in animation to complete
+    }, 350);
   };
 
   const triggerStateTransition = (callback) => {
+    const isTouchOrSmall =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768);
+    if (isTouchOrSmall) {
+      callback();
+      return;
+    }
     setIsPending(true);
     setTimeout(() => {
       callback();
       setTimeout(() => {
         setIsPending(false);
-      }, 150); // Smooth out the finish state
-    }, 600); // Give 600ms for fade-in animation to complete
+      }, 120);
+    }, 350);
   };
 
   return (

@@ -19,12 +19,20 @@
   }
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
 }
 
 .math-copy {
@@ -102,6 +110,31 @@ body {
 
 .math-copy p {
   width: 100%;
+}
+
+@media (max-width: 640px) {
+  .math-copy .katex {
+    font-size: 1em;
+  }
+
+  .math-copy .katex-display {
+    margin: 0.75rem 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .math-copy .katex-display > .katex {
+    font-size: 1.05em;
+  }
+
+  .option-copy .katex {
+    font-size: 1.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ball {
+    animation-duration: 1.6s;
+  }
 }
 
 /* Orbiting loading ball animation */

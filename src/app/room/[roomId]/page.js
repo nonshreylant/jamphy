@@ -250,7 +250,7 @@ export default function RoomPage({ params }) {
   const inviteLink = typeof window !== 'undefined' ? `${window.location.origin}/room/${roomId}` : '';
 
   return (
-    <div className="min-h-screen bg-black pt-24 px-6">
+    <div className="min-h-[100dvh] bg-black pt-8 sm:pt-24 pb-10 px-4 sm:px-6">
       {hasStarted && !hasConfirmed && (
         <TestOverview
           config={room.config}
@@ -259,11 +259,11 @@ export default function RoomPage({ params }) {
           onCancel={() => router.push('/')}
         />
       )}
-      <div className="max-w-4xl mx-auto bg-zinc-950 border border-zinc-800 rounded-[32px] p-8 md:p-12 shadow-2xl">
-        <div className="flex justify-between items-start mb-10">
+      <div className="max-w-4xl mx-auto bg-zinc-950 border border-zinc-800 rounded-3xl sm:rounded-[32px] p-5 sm:p-8 md:p-12 shadow-2xl">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-8 sm:mb-10">
           <div>
-            <h1 className="text-4xl font-black text-white mb-2">Live Study Room</h1>
-            <p className="text-zinc-400">Waiting for players to join... The host will start the session.</p>
+            <h1 className="text-2xl sm:text-4xl font-black text-white mb-2">Live Study Room</h1>
+            <p className="text-sm sm:text-base text-zinc-400">Waiting for players to join... The host will start the session.</p>
           </div>
           <div className="text-right">
             <div className="inline-block bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2">
