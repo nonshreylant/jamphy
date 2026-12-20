@@ -97,8 +97,8 @@ export default function UserMenu() {
       )}
 
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-56 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden z-50 transform origin-top-right transition-all">
-          <div className="px-4 py-3 border-b border-zinc-800">
+        <div className="absolute right-0 mt-3 w-56 bg-zinc-950/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.65)] overflow-hidden z-50 transform origin-top-right transition-all">
+          <div className="px-4 py-3 border-b border-white/10">
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm font-medium text-white truncate">
                 {session.user?.name}
@@ -145,7 +145,7 @@ export default function UserMenu() {
             <Link
               href="/analytics"
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-between px-4 py-2.5 text-sm text-cyan-400 hover:bg-zinc-800 hover:text-cyan-300 transition-colors"
+              className="flex items-center justify-between px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
             >
               <span>Analytics</span>
               {!isPro && <ProLockBadge />}

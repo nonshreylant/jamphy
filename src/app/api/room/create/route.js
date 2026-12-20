@@ -80,7 +80,7 @@ export async function POST(req) {
       return Response.json({ error: "No questions found matching criteria." }, { status: 400 });
     }
 
-    const questionIds = finalQuestions.map(q => q.id);
+    const questionIds = finalQuestions.map(q => `${q.year}-${q.id}`);
 
     // Create the room
     const room = await prisma.liveRoom.create({

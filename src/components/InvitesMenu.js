@@ -108,9 +108,9 @@ export default function InvitesMenu() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-72 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden z-50 origin-top-right transition-all">
-          <div className="px-4 py-3 border-b border-zinc-800">
-            <p className="text-sm font-bold text-white uppercase tracking-wider">Notifications</p>
+        <div className="absolute right-0 mt-3 w-72 bg-zinc-950/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.65)] overflow-hidden z-50 origin-top-right transition-all">
+          <div className="px-4 py-3 border-b border-white/10">
+            <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.14em]">Notifications</p>
           </div>
           <div className="max-h-64 overflow-y-auto p-2">
             {totalCount === 0 ? (

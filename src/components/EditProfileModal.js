@@ -113,10 +113,10 @@ export default function EditProfileModal({ onClose }) {
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-2xl">
-        <div className="bg-black/20 border border-white/5 w-full max-w-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col backdrop-blur-xl">
-          <div className="flex justify-between items-center p-6 border-b border-white/5">
-          <h2 className="text-xl font-light tracking-widest uppercase text-white">Edit Profile</h2>
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
+        <div className="bg-zinc-950/95 border border-white/10 rounded-[28px] w-full max-w-2xl overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.75)] max-h-[90vh] flex flex-col backdrop-blur-2xl">
+          <div className="flex justify-between items-center p-6 border-b border-white/10">
+          <h2 className="text-lg font-semibold tracking-wide text-white">Edit Profile</h2>
           <button onClick={onClose} className="text-zinc-500 hover:text-white transition p-2">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

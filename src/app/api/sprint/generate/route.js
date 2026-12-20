@@ -1,31 +1,58 @@
-import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { questions as staticQuestions } from '../../../../data/questions';
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { questions as staticQuestions } from "../../../../data/questions";
+import { advancedQuestions } from "../../../../data/advancedQuestions";
+import { syllabus } from "../../../../data/syllabus";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req) {
   try {
-    const dbQuestions = await prisma.question.findMany({
-      where: { status: 'APPROVED', type: 'MCQ' }
-    });
-    
-    const staticMCQs = staticQuestions.filter(q => q.type === 'MCQ');
+    const { searchParams } = new URL(req.url);
+    const rawCount = Number.parseInt(searchParams.get("count") || "10", 10);
+    const count = Number.isInteger(rawCount) ? Math.min(Math.max(rawCount, 5), 30) : 10;
+    const subjectId = searchParams.get("subjectId") || "all";
+    const includeAdvanced = searchParams.get("includeAdvanced") === "true";
 
-    const allQuestions = [...dbQuestions, ...staticMCQs];
+    let dbQuestions = [];
+    try {
+      dbQuestions = await prisma.question.findMany({
+        where: { status: "APPROVED", type: "MCQ" },
+      });
+    } catch {
+      dbQuestions = [];
+    }
 
-    if (!allQuestions || allQuestions.length === 0) {
+    const staticMCQs = staticQuestions.filter((q) => q.type === "MCQ");
+    const advMCQs = includeAdvanced
+      ? advancedQuestions.filter((q) => q.type === "MCQ")
+      : [];
+
+    let pool = [...staticMCQs, ...advMCQs, ...dbQuestions];
+
+    if (subjectId && subjectId !== "all") {
+      const targetSubject = syllabus.find((s) => s.id === subjectId);
+      if (targetSubject) {
+        pool = pool.filter(
+          (q) =>
+            q.subjectId === targetSubject.id ||
+            targetSubject.subtopics.includes(q.subject) ||
+            q.tags?.includes(targetSubject.name)
+        );
+      }
+    }
+
+    if (pool.length === 0) {
       return NextResponse.json({ questions: [] });
     }
 
-    // Fisher-Yates Shuffle
-    for (let i = allQuestions.length - 1; i > 0; i--) {
+    // Fisher-Yates shuffle
+    for (let i = pool.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [allQuestions[i], allQuestions[j]] = [allQuestions[j], allQuestions[i]];
+      [pool[i], pool[j]] = [pool[j], pool[i]];
     }
 
-    // Return 10
-    const sprintQuestions = allQuestions.slice(0, 10);
-
-    return NextResponse.json({ questions: sprintQuestions });
+    return NextResponse.json({ questions: pool.slice(0, count) });
   } catch (error) {
     console.error("Error generating sprint questions:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
