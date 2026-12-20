@@ -17,6 +17,8 @@ import MathText from "../../components/MathText";
 import { useTransitionContext } from "../../components/TransitionProvider";
 import GoalSettingsModal from "../../components/GoalSettingsModal";
 import DailyGoalWidget from "../../components/DailyGoalWidget";
+import SoundToggleButton from "../../components/SoundToggleButton";
+import { playAnswerSound } from "../../lib/soundEffects";
 import InlineLofiPlayer from "../../components/InlineLofiPlayer";
 import { usePro, ProLockBadge } from "../../components/ProProvider";
 import AdminEditQuestionModal, { AdminQuestionMenu } from "../../components/AdminEditQuestionModal";
@@ -808,6 +810,7 @@ export default function IITJamPhysicsHub() {
     const [correctOptionIndex] = getCorrectOptions(activeQuestion);
     const correct = selectedAnswer === correctOptionIndex;
     setIsCorrect(correct);
+    playAnswerSound(correct);
 
     const timeTaken = Math.floor((Date.now() - questionLoadTime.current) / 1000);
 
@@ -874,6 +877,7 @@ export default function IITJamPhysicsHub() {
       getCorrectOptions(activeQuestion)
     );
     setIsCorrect(correct);
+    playAnswerSound(correct);
 
     const timeTaken = Math.floor((Date.now() - questionLoadTime.current) / 1000);
 
@@ -923,6 +927,7 @@ export default function IITJamPhysicsHub() {
     }
 
     setIsCorrect(correct);
+    playAnswerSound(correct);
 
     const timeTaken = Math.floor((Date.now() - questionLoadTime.current) / 1000);
 
@@ -1881,6 +1886,7 @@ export default function IITJamPhysicsHub() {
                 </button>
 
                 <div className="flex items-center flex-wrap gap-2">
+                  <SoundToggleButton />
                   <button
                     type="button"
                     onClick={() => setIsCalcOpen((prev) => !prev)}
