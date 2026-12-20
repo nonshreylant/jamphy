@@ -1,7 +1,9 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { syllabus } from "../../data/syllabus";
+import { questions as staticQuestions } from "../../data/questions";
 
-export default function TestModal({ onClose, onGenerate, title = "Create Test" }) {
+export default function TestModal({ onClose, onGenerate, title = "Create Test", allQuestions = null }) {
+  const questionPool = allQuestions && allQuestions.length > 0 ? allQuestions : staticQuestions;
   const [syllabusMode, setSyllabusMode] = useState("full");
   
   // Flatten all sub-subtopics into a master map for fast lookup
@@ -32,12 +34,57 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
   const [expandedSubtopics, setExpandedSubtopics] = useState(() => new Set());
   const [searchQuery, setSearchQuery] = useState("");
 
-  const [numQuestions, setNumQuestions] = useState(30);
+  const [numQuestionsInput, setNumQuestionsInput] = useState("30");
   const [types, setTypes] = useState(["MCQ", "MSQ", "NAT"]);
-  const [duration, setDuration] = useState(5);
+  const [durationInput, setDurationInput] = useState("30");
   const [yearMode, setYearMode] = useState("All");
   const [customYearStart, setCustomYearStart] = useState(2015);
   const [customYearEnd, setCustomYearEnd] = useState(2026);
+
+  // Live count of questions matching current Types + Years filters, grouped by subSubtopic
+  const { subSubCountMap, availableCount } = useMemo(() => {
+    const baseFiltered = questionPool.filter((q) => {
+      if (!types.includes(q.type)) return false;
+      if (yearMode === "Last 3" && q.year < 2024) return false;
+      if (yearMode === "Last 5" && q.year < 2022) return false;
+      if (yearMode === "Custom" && (q.year < customYearStart || q.year > customYearEnd)) {
+        return false;
+      }
+      return true;
+    });
+
+    const counts = {};
+    baseFiltered.forEach((q) => {
+      if (q.subSubtopic) {
+        counts[q.subSubtopic] = (counts[q.subSubtopic] || 0) + 1;
+      }
+    });
+
+    const totalMatching =
+      syllabusMode === "full"
+        ? baseFiltered.length
+        : selectedSubSubtopics.size === 0
+        ? 0
+        : baseFiltered.filter((q) => q.subSubtopic && selectedSubSubtopics.has(q.subSubtopic)).length;
+
+    return { subSubCountMap: counts, availableCount: totalMatching };
+  }, [questionPool, types, yearMode, customYearStart, customYearEnd, syllabusMode, selectedSubSubtopics]);
+
+  const parsedNumQuestions = numQuestionsInput === "" ? 0 : Number(numQuestionsInput);
+  const parsedDuration = durationInput === "" ? 0 : Number(durationInput);
+
+  // Automatically clamp selected question count whenever availableCount changes
+  useEffect(() => {
+    if (availableCount > 0) {
+      setNumQuestionsInput((prev) => {
+        if (prev === "") return String(Math.min(30, availableCount));
+        const n = Number(prev);
+        if (!Number.isFinite(n) || n < 1) return "1";
+        if (n > availableCount) return String(availableCount);
+        return prev;
+      });
+    }
+  }, [availableCount]);
 
   // Toggle helpers
   const toggleSubject = (subjectId) => {
@@ -148,14 +195,17 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
       }
     });
 
+    const finalNumQuestions = Math.min(availableCount, Math.max(1, parsedNumQuestions || 1));
+    const finalDuration = Math.min(360, Math.max(1, parsedDuration || 30));
+
     onGenerate({
       syllabusMode,
       selectedChapters: activeChapters,
       selectedSubtopics: activeSubtopics,
       selectedSubSubtopics: Array.from(selectedSubSubtopics),
-      numQuestions,
+      numQuestions: finalNumQuestions,
       types,
-      duration,
+      duration: finalDuration,
       yearMode,
       customYearStart,
       customYearEnd,
@@ -432,10 +482,13 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
                                                 </svg>
                                               )}
                                             </div>
-                                            <span className={`text-[11px] font-light tracking-wide transition select-none ${
+                                            <span className={`text-[11px] font-light tracking-wide transition select-none flex-1 ${
                                               isSelected ? "text-white" : "text-zinc-400 group-hover:text-zinc-200"
                                             }`}>
                                               {subSubName}
+                                            </span>
+                                            <span className="text-[10px] font-mono text-zinc-500 shrink-0">
+                                              {subSubCountMap[subSubName] || 0} Qs
                                             </span>
                                           </div>
                                         );
@@ -458,34 +511,117 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
           {/* Question Count & Duration */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
             <div className="space-y-3">
-              <label className="text-xs font-medium text-zinc-400 tracking-[0.2em] uppercase">Questions</label>
-              <input 
-                type="number" 
-                value={numQuestions}
-                onChange={(e) => setNumQuestions(Number(e.target.value))}
-                min={1}
-                max={100}
-                className="w-full bg-transparent border-b border-zinc-800 pb-2 text-white text-xl font-light outline-none focus:border-white transition placeholder-zinc-700"
-              />
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-medium text-zinc-400 tracking-[0.2em] uppercase">Questions</label>
+                <span className={`text-[11px] font-mono ${availableCount === 0 ? "text-rose-400" : "text-zinc-400"}`}>
+                  Max {availableCount}
+                </span>
+              </div>
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  disabled={availableCount === 0 || parsedNumQuestions <= 1}
+                  onClick={() =>
+                    setNumQuestionsInput(String(Math.max(1, (parsedNumQuestions || 1) - 1)))
+                  }
+                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  -
+                </button>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={availableCount === 0 ? "0" : numQuestionsInput}
+                  disabled={availableCount === 0}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    if (!/^\d*$/.test(raw)) return;
+                    if (raw === "") {
+                      setNumQuestionsInput("");
+                      return;
+                    }
+                    const n = Number(raw);
+                    if (n > availableCount) {
+                      setNumQuestionsInput(String(availableCount));
+                    } else {
+                      setNumQuestionsInput(String(n));
+                    }
+                  }}
+                  onBlur={() => {
+                    if (availableCount === 0) return;
+                    if (numQuestionsInput === "" || Number(numQuestionsInput) < 1) {
+                      setNumQuestionsInput("1");
+                    } else if (Number(numQuestionsInput) > availableCount) {
+                      setNumQuestionsInput(String(availableCount));
+                    }
+                  }}
+                  className="w-20 bg-transparent border-b border-zinc-800 pb-2 text-center text-white text-xl font-light outline-none focus:border-white transition disabled:opacity-40"
+                />
+                <button
+                  type="button"
+                  disabled={availableCount === 0 || parsedNumQuestions >= availableCount}
+                  onClick={() =>
+                    setNumQuestionsInput(
+                      String(Math.min(availableCount, (parsedNumQuestions || 0) + 1))
+                    )
+                  }
+                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+              {availableCount === 0 && (syllabusMode === "full" || selectedSubSubtopics.size > 0) && (
+                <p className="text-[11px] text-rose-400 font-light">
+                  No questions match your current topic, type, and year filters.
+                </p>
+              )}
             </div>
             
             <div className="space-y-3">
               <label className="text-xs font-medium text-zinc-400 tracking-[0.2em] uppercase">Duration (Mins)</label>
               <div className="flex items-center gap-4">
-                <button 
-                  onClick={() => setDuration(Math.max(5, duration - 5))}
-                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg"
-                >-</button>
-                <input 
-                  type="number" 
-                  value={duration}
-                  onChange={(e) => setDuration(Math.max(5, Number(e.target.value)))}
-                  className="w-16 bg-transparent border-b border-zinc-800 pb-2 text-center text-white text-xl font-light outline-none focus:border-white transition"
+                <button
+                  type="button"
+                  disabled={parsedDuration <= 1}
+                  onClick={() =>
+                    setDurationInput(String(Math.max(1, (parsedDuration || 5) - 5)))
+                  }
+                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  -
+                </button>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={durationInput}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    if (!/^\d*$/.test(raw)) return;
+                    if (raw === "") {
+                      setDurationInput("");
+                      return;
+                    }
+                    const n = Number(raw);
+                    setDurationInput(String(Math.min(360, n)));
+                  }}
+                  onBlur={() => {
+                    if (durationInput === "" || Number(durationInput) < 1) {
+                      setDurationInput("5");
+                    }
+                  }}
+                  placeholder="30"
+                  className="w-20 bg-transparent border-b border-zinc-800 pb-2 text-center text-white text-xl font-light outline-none focus:border-white transition placeholder-zinc-700"
                 />
-                <button 
-                  onClick={() => setDuration(duration + 5)}
-                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg"
-                >+</button>
+                <button
+                  type="button"
+                  disabled={parsedDuration >= 360}
+                  onClick={() =>
+                    setDurationInput(String(Math.min(360, (parsedDuration || 0) + 5)))
+                  }
+                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  +
+                </button>
               </div>
             </div>
           </div>
@@ -564,8 +700,8 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test" }
 
           <button 
             onClick={handleGenerate}
-            disabled={types.length === 0 || (syllabusMode === "specific" && selectedSubSubtopics.size === 0) || numQuestions < 1 || duration < 5}
-            className="px-6 py-2.5 rounded-2xl bg-white text-black text-sm font-medium tracking-wide uppercase hover:bg-zinc-200 transition disabled:opacity-20 disabled:cursor-not-allowed group flex items-center gap-2"
+            disabled={types.length === 0 || (syllabusMode === "specific" && selectedSubSubtopics.size === 0) || availableCount === 0 || parsedNumQuestions < 1 || parsedDuration < 1}
+            className="px-6 py-2.5 rounded-2xl bg-white text-black text-sm font-medium tracking-wide uppercase hover:bg-zinc-200 transition disabled:opacity-20 disabled:cursor-not-allowed group flex items-center gap-2 cursor-pointer"
           >
             Start
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform">

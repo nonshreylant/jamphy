@@ -112,12 +112,13 @@ export default function TestManager({ allQuestions, onClose, presetPaperYear = n
   return (
     <>
       {testState === "config" && (
-        <TestModal onClose={onClose} onGenerate={handleGenerate} />
+        <TestModal onClose={onClose} onGenerate={handleGenerate} allQuestions={allQuestions} />
       )}
       {testState === "overview" && (
         <TestOverview
           config={config}
           questionsCount={testQuestions.length}
+          testQuestions={testQuestions}
           onStart={handleStart}
           onCancel={onClose}
         />
