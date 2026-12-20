@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import UserMenu from "../../components/UserMenu";
 import InvitesMenu from "../../components/InvitesMenu";
 import { questions as staticQuestions } from "../../data/questions";
+import { advancedQuestions as staticAdvancedQuestions } from "../../data/advancedQuestions";
 import { syllabus } from "../../data/syllabus";
 import TestManager from "../../components/test/TestManager";
 import TestModal from "../../components/test/TestModal";
@@ -153,10 +154,14 @@ export default function IITJamPhysicsHub() {
         if (bookmarksData.bookmarks) {
           const overrides = questionsData?.overrides || {};
           const dbQuestions = questionsData?.questions || [];
-          const existingKeys = new Set(staticQuestions.map((q) => `${q.year}-${q.id}`));
+          const existingKeys = new Set([
+            ...staticQuestions.map((q) => `${q.year}-${q.id}`),
+            ...staticAdvancedQuestions.map((q) => `${q.year}-${q.id}`),
+          ]);
           const mergedQuestions = applyOverridesToList(
             [
               ...staticQuestions,
+              ...staticAdvancedQuestions,
               ...dbQuestions.filter((q) => !existingKeys.has(`${q.year}-${q.id}`)),
             ],
             overrides

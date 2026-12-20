@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import UserMenu from "../../components/UserMenu";
 import InvitesMenu from "../../components/InvitesMenu";
 import { questions as staticQuestions } from "../../data/questions";
+import { advancedQuestions as staticAdvancedQuestions } from "../../data/advancedQuestions";
 import { syllabus } from "../../data/syllabus";
 import TestManager from "../../components/test/TestManager";
 import TestModal from "../../components/test/TestModal";
@@ -78,6 +79,8 @@ export default function IITJamPhysicsHub() {
   const [myFollows, setMyFollows] = useState(new Set());
   const [isGoalModalOpen, setIsGoalModalOpen] = useState(false);
   const [questionsList, setQuestionsList] = useState(staticQuestions);
+  const [advancedQuestionsList, setAdvancedQuestionsList] = useState(staticAdvancedQuestions);
+  const FREE_ADVANCED_LIMIT = 3;
   const [isSharing, setIsSharing] = useState(false);
   const [copiedImage, setCopiedImage] = useState(false);
   const captureRef = useRef(null);
@@ -88,13 +91,13 @@ export default function IITJamPhysicsHub() {
       setIsSharing(true);
       // Brief delay to let the UI update and fonts load in the hidden div
       await new Promise(r => setTimeout(r, 120));
-      
+
       const dataBlob = await htmlToImage.toBlob(captureRef.current, {
         quality: 1,
         backgroundColor: '#09090b', // zinc-950
         pixelRatio: 2, // High res for retina
       });
-      
+
       if (!dataBlob) {
         throw new Error("Failed to generate image");
       }
@@ -122,7 +125,7 @@ export default function IITJamPhysicsHub() {
       // from pasting two copies of the image.
       if (navigator.clipboard && window.ClipboardItem) {
         await navigator.clipboard.write([
-          new ClipboardItem({ 
+          new ClipboardItem({
             'image/png': dataBlob
           })
         ]);
@@ -162,6 +165,7 @@ export default function IITJamPhysicsHub() {
           }
           return base;
         });
+        setAdvancedQuestionsList(prev => applyOverridesToList(prev, overrides));
       })
       .catch(console.error);
   }, []);
@@ -169,6 +173,9 @@ export default function IITJamPhysicsHub() {
   const handleQuestionEdited = (updatedQuestion) => {
     const updatedKey = getQuestionKey(updatedQuestion);
     setQuestionsList(prev =>
+      prev.map(q => (getQuestionKey(q) === updatedKey ? updatedQuestion : q))
+    );
+    setAdvancedQuestionsList(prev =>
       prev.map(q => (getQuestionKey(q) === updatedKey ? updatedQuestion : q))
     );
     setActiveQuestion(prev =>
@@ -277,6 +284,12 @@ export default function IITJamPhysicsHub() {
   const [selectedSubject, setSelectedSubject] =
     useState(null);
 
+  const [subjectTab, setSubjectTab] =
+    useState("jam");
+
+  const [selectedExam, setSelectedExam] =
+    useState("All");
+
   const [selectedYear, setSelectedYear] =
     useState("All");
 
@@ -315,7 +328,7 @@ export default function IITJamPhysicsHub() {
   const [isReporting, setIsReporting] = useState(false);
   const [vaultItems, setVaultItems] = useState(new Set());
   const [toastMessage, setToastMessage] = useState("");
-  
+
   const [showDiscussion, setShowDiscussion] = useState(false);
   const [newComment, setNewComment] = useState("");
   const [isSubmittingComment, setIsSubmittingComment] = useState(false);
@@ -418,7 +431,7 @@ export default function IITJamPhysicsHub() {
     if (currentlySaved) {
       try {
         await fetch(`/api/bookmarks?questionId=${qid}`, { method: "DELETE" });
-        await fetch(`/api/bookmarks?questionId=${legacyQid}`, { method: "DELETE" }).catch(() => {});
+        await fetch(`/api/bookmarks?questionId=${legacyQid}`, { method: "DELETE" }).catch(() => { });
         setVaultItems(prev => {
           const next = new Set(prev);
           next.delete(qid);
@@ -478,19 +491,41 @@ export default function IITJamPhysicsHub() {
     return [...new Set(questionsList.map((q) => q.year))].sort((a, b) => b - a);
   }, [questionsList]);
 
+  const availableExams = useMemo(() => {
+    return [...new Set(advancedQuestionsList.map((q) => q.examTag).filter(Boolean))];
+  }, [advancedQuestionsList]);
+
+  const isAdvancedTab = Boolean(selectedSubject && subjectTab === "advanced");
+
+  const subjectCounts = useMemo(() => {
+    const counts = {};
+    for (const s of syllabus) {
+      const jam = questionsList.filter(
+        (q) => s.subtopics.includes(q.subject) || q.subjectId === s.id || q.tags?.includes(s.name)
+      ).length;
+      const adv = advancedQuestionsList.filter(
+        (q) => s.subtopics.includes(q.subject) || q.subjectId === s.id || q.tags?.includes(s.name)
+      ).length;
+      counts[s.id] = { jam, adv };
+    }
+    return counts;
+  }, [questionsList, advancedQuestionsList]);
+
   // Dynamic, non-empty Subtopic & Sub-subtopic options for Subject-wise mode
   const subjectModeOptions = useMemo(() => {
     if (!selectedSubject) {
       return { subtopics: [], subSubtopics: [] };
     }
-    const baseQs = questionsList.filter((q) => {
+    const sourceList = isAdvancedTab ? advancedQuestionsList : questionsList;
+    const baseQs = sourceList.filter((q) => {
       const subjectMatch =
         selectedSubject.subtopics.includes(q.subject) ||
         q.subjectId === selectedSubject.id ||
         q.tags?.includes(selectedSubject.name);
-      const yearMatch =
-        selectedYear === "All" ? true : q.year === Number(selectedYear);
-      return subjectMatch && yearMatch;
+      const timeMatch = isAdvancedTab
+        ? (selectedExam === "All" ? true : q.examTag === selectedExam)
+        : (selectedYear === "All" ? true : q.year === Number(selectedYear));
+      return subjectMatch && timeMatch;
     });
 
     const presentSubtopics = new Set(baseQs.map((q) => q.subject).filter(Boolean));
@@ -500,8 +535,8 @@ export default function IITJamPhysicsHub() {
       selectedSubtopic === "All"
         ? baseQs
         : baseQs.filter(
-            (q) => q.subject === selectedSubtopic || q.tags?.includes(selectedSubtopic)
-          );
+          (q) => q.subject === selectedSubtopic || q.tags?.includes(selectedSubtopic)
+        );
     const presentSubSubs = new Set(
       subSubBaseQs.map((q) => q.subSubtopic).filter(Boolean)
     );
@@ -516,7 +551,7 @@ export default function IITJamPhysicsHub() {
     );
 
     return { subtopics, subSubtopics };
-  }, [questionsList, selectedSubject, selectedYear, selectedSubtopic]);
+  }, [questionsList, advancedQuestionsList, isAdvancedTab, selectedSubject, selectedYear, selectedExam, selectedSubtopic]);
 
   // Dynamic, non-empty Subject, Subtopic & Sub-subtopic options for Year-wise mode
   const yearModeOptions = useMemo(() => {
@@ -548,8 +583,8 @@ export default function IITJamPhysicsHub() {
         selectedSubjectFilter === "All"
           ? true
           : syllabus
-              .find((s) => s.id === selectedSubjectFilter)
-              ?.subtopics.includes(q.subject) || q.subjectId === selectedSubjectFilter;
+            .find((s) => s.id === selectedSubjectFilter)
+            ?.subtopics.includes(q.subject) || q.subjectId === selectedSubjectFilter;
       const subOk =
         selectedSubtopic === "All"
           ? true
@@ -582,8 +617,9 @@ export default function IITJamPhysicsHub() {
   }, [questionsList, selectedBrowseYear, selectedSubjectFilter, selectedSubtopic]);
 
   const filteredQuestions = useMemo(() => {
+    const sourceList = isAdvancedTab ? advancedQuestionsList : questionsList;
 
-    return questionsList.filter((q) => {
+    return sourceList.filter((q) => {
 
       const subjectMatch = selectedSubject
         ? (selectedSubject.subtopics.includes(q.subject) || q.subjectId === selectedSubject.id || q.tags?.includes(selectedSubject.name))
@@ -593,10 +629,11 @@ export default function IITJamPhysicsHub() {
         ? q.year === selectedBrowseYear
         : true;
 
-      const yearFilterMatch =
-        selectedYear === "All"
+      const yearFilterMatch = isAdvancedTab
+        ? (selectedExam === "All" ? true : q.examTag === selectedExam)
+        : (selectedYear === "All"
           ? true
-          : q.year === Number(selectedYear);
+          : q.year === Number(selectedYear));
 
       const subtopicMatch =
         selectedSubtopic === "All"
@@ -642,14 +679,17 @@ export default function IITJamPhysicsHub() {
 
   }, [
     selectedSubject,
+    isAdvancedTab,
     selectedBrowseYear,
     selectedYear,
+    selectedExam,
     selectedSubtopic,
     selectedSubSubtopic,
     selectedSubjectFilter,
     selectedType,
     selectedDifficulty,
     questionsList,
+    advancedQuestionsList,
   ]);
 
   const currentQuestionIndex =
@@ -694,6 +734,11 @@ export default function IITJamPhysicsHub() {
 
       return;
 
+    }
+
+    if (isAdvancedTab && !isPro && index >= FREE_ADVANCED_LIMIT) {
+      openUpgradeModal("Advanced Questions (TIFR & JEST)");
+      return;
     }
 
     setActiveQuestion(
@@ -769,9 +814,9 @@ export default function IITJamPhysicsHub() {
     const [correctOptionIndex] = getCorrectOptions(activeQuestion);
     const correct = selectedAnswer === correctOptionIndex;
     setIsCorrect(correct);
-    
+
     const timeTaken = Math.floor((Date.now() - questionLoadTime.current) / 1000);
-    
+
     if (session?.user) {
       const questionId = `${activeQuestion.year}-${activeQuestion.id}`;
       fetch('/api/vault', {
@@ -779,7 +824,7 @@ export default function IITJamPhysicsHub() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ questionId, isCorrect: correct })
       }).catch(err => console.error(err));
-      
+
       fetch('/api/attempts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -833,9 +878,9 @@ export default function IITJamPhysicsHub() {
       getCorrectOptions(activeQuestion)
     );
     setIsCorrect(correct);
-    
+
     const timeTaken = Math.floor((Date.now() - questionLoadTime.current) / 1000);
-    
+
     if (session?.user) {
       const questionId = `${activeQuestion.year}-${activeQuestion.id}`;
       fetch('/api/vault', {
@@ -843,7 +888,7 @@ export default function IITJamPhysicsHub() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ questionId, isCorrect: correct })
       }).catch(err => console.error(err));
-      
+
       fetch('/api/attempts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -861,7 +906,7 @@ export default function IITJamPhysicsHub() {
     if (isNaN(enteredAnswer)) {
       return;
     }
-    
+
     let correct = false;
 
     if (
@@ -878,11 +923,11 @@ export default function IITJamPhysicsHub() {
       );
       correct = enteredAnswer === correctAnswer;
     }
-    
+
     setIsCorrect(correct);
-    
+
     const timeTaken = Math.floor((Date.now() - questionLoadTime.current) / 1000);
-    
+
     if (session?.user) {
       const questionId = `${activeQuestion.year}-${activeQuestion.id}`;
       fetch('/api/vault', {
@@ -890,14 +935,14 @@ export default function IITJamPhysicsHub() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ questionId, isCorrect: correct })
       }).catch(err => console.error(err));
-      
+
       fetch('/api/attempts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ questionId, isCorrect: correct, timeTaken, subject: activeQuestion.subject, selectedAnswer: String(enteredAnswer) })
       })
-      .then(() => fetchGoalData())
-      .catch(err => console.error(err));
+        .then(() => fetchGoalData())
+        .catch(err => console.error(err));
     }
   };
 
@@ -941,8 +986,8 @@ export default function IITJamPhysicsHub() {
                 <div className="hidden sm:flex items-center gap-2 py-2">
                   <span className="text-[12px] text-zinc-400 font-light tracking-wide hidden md:inline">Goal</span>
                   <div className="w-28 lg:w-36 h-2 rounded-full bg-zinc-800 overflow-hidden relative border border-zinc-700/30">
-                    <div 
-                      className="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full transition-all duration-500" 
+                    <div
+                      className="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full transition-all duration-500"
                       style={{ width: `${Math.min(goalData.percentage, 100)}%` }}
                     />
                   </div>
@@ -982,14 +1027,14 @@ export default function IITJamPhysicsHub() {
                     </span>
                   </div>
                 </button>
-                
+
                 {/* Desktop Tooltip/Popover */}
                 <div className="hidden sm:block absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 scale-95 pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto transition-all duration-200 z-50 transform origin-top">
                   <div className="bg-zinc-900 border border-zinc-800 text-white text-xs px-4 py-3 rounded-2xl shadow-2xl whitespace-nowrap flex flex-col items-center gap-2">
                     <div className="font-medium text-zinc-300">
                       {goalData.completed} out of {goalData.target} questions done ({Math.round(goalData.percentage)}%)
                     </div>
-                    <button 
+                    <button
                       onClick={() => setIsGoalModalOpen(true)}
                       className="text-cyan-400 font-bold hover:text-cyan-300 transition-colors uppercase tracking-wider text-[10px]"
                     >
@@ -1017,9 +1062,9 @@ export default function IITJamPhysicsHub() {
 
             {session?.user && (
               <div className="hidden md:block relative w-44 lg:w-48 z-[60]">
-                <input 
-                  type="text" 
-                  placeholder="Search friends..." 
+                <input
+                  type="text"
+                  placeholder="Search friends..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => { if (searchQuery.length >= 1) setShowSearchDropdown(true); }}
@@ -1029,7 +1074,7 @@ export default function IITJamPhysicsHub() {
                 {isSearching && (
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 border border-white/20 border-t-white rounded-full animate-spin"></div>
                 )}
-                
+
                 {showSearchDropdown && searchResults.length > 0 && (
                   <div className="absolute top-full mt-2 w-64 bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-64 overflow-y-auto text-left right-0">
                     {searchResults.map(user => (
@@ -1046,17 +1091,16 @@ export default function IITJamPhysicsHub() {
                           </div>
                           <div className="min-w-0">
                             <Link href={`/profile/${user.id}`} className="block font-bold text-xs text-white hover:text-cyan-400 transition truncate w-24">{user.name}</Link>
-                            <div className="text-[10px] text-zinc-500" style={{color: LEAGUE_COLORS[user.currentLeague]}}>{user.currentLeague}</div>
+                            <div className="text-[10px] text-zinc-500" style={{ color: LEAGUE_COLORS[user.currentLeague] }}>{user.currentLeague}</div>
                           </div>
                         </div>
                         {!user.isSelf && (
-                          <button 
+                          <button
                             onClick={() => toggleFollow(user.id)}
-                            className={`text-[10px] px-2.5 py-1 rounded-lg font-bold border transition ${
-                              myFollows.has(user.id) 
-                              ? "border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700" 
-                              : "border-cyan-500/50 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20"
-                            }`}
+                            className={`text-[10px] px-2.5 py-1 rounded-lg font-bold border transition ${myFollows.has(user.id)
+                                ? "border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700"
+                                : "border-cyan-500/50 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20"
+                              }`}
                           >
                             {myFollows.has(user.id) ? "Following" : "Follow"}
                           </button>
@@ -1065,7 +1109,7 @@ export default function IITJamPhysicsHub() {
                     ))}
                   </div>
                 )}
-                
+
                 {showSearchDropdown && searchQuery.length >= 1 && searchResults.length === 0 && !isSearching && (
                   <div className="absolute top-full mt-2 w-64 bg-zinc-950 border border-zinc-800 rounded-2xl p-3 text-center text-xs text-zinc-500 shadow-2xl right-0">
                     No users found
@@ -1102,7 +1146,7 @@ export default function IITJamPhysicsHub() {
                     <span className="w-full h-[1.5px] bg-zinc-300 rounded-full transition-colors"></span>
                   </div>
                 </button>
-                
+
                 {isOptionsMenuOpen && (
                   <div className="absolute right-0 top-full mt-2.5 w-56 z-50">
                     <div className="bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden">
@@ -1183,17 +1227,16 @@ export default function IITJamPhysicsHub() {
                         </div>
                         <div className="min-w-0">
                           <Link href={`/profile/${user.id}`} className="block font-bold text-xs text-white truncate">{user.name}</Link>
-                          <div className="text-[10px] text-zinc-500" style={{color: LEAGUE_COLORS[user.currentLeague]}}>{user.currentLeague}</div>
+                          <div className="text-[10px] text-zinc-500" style={{ color: LEAGUE_COLORS[user.currentLeague] }}>{user.currentLeague}</div>
                         </div>
                       </div>
                       {!user.isSelf && (
                         <button
                           onClick={() => toggleFollow(user.id)}
-                          className={`text-[11px] px-3 py-1 rounded-lg font-bold border transition ${
-                            myFollows.has(user.id)
-                            ? "border-zinc-700 bg-zinc-800 text-white"
-                            : "border-cyan-500/50 bg-cyan-500/10 text-cyan-400"
-                          }`}
+                          className={`text-[11px] px-3 py-1 rounded-lg font-bold border transition ${myFollows.has(user.id)
+                              ? "border-zinc-700 bg-zinc-800 text-white"
+                              : "border-cyan-500/50 bg-cyan-500/10 text-cyan-400"
+                            }`}
                         >
                           {myFollows.has(user.id) ? "Following" : "Follow"}
                         </button>
@@ -1262,13 +1305,13 @@ export default function IITJamPhysicsHub() {
 
               <div className="flex justify-center mb-6 mt-1 sm:mt-2">
                 <div className="bg-white/[0.02] backdrop-blur-xl p-1 sm:p-1.5 rounded-full flex gap-1 inline-flex border border-white/5 shadow-xl max-w-full">
-                  <button 
+                  <button
                     onClick={() => setBrowseMode('subject')}
                     className={`px-4 sm:px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 whitespace-nowrap ${browseMode === 'subject' ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
                     Choose by Subject
                   </button>
-                  <button 
+                  <button
                     onClick={() => requirePro("Year-wise PYQ Section", () => setBrowseMode('year'))}
                     className={`flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 whitespace-nowrap ${browseMode === 'year' && isPro ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
@@ -1279,7 +1322,7 @@ export default function IITJamPhysicsHub() {
               </div>
 
               {browseMode === 'subject' || !isPro ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto">
 
                   {syllabus.map((subject) => (
 
@@ -1288,22 +1331,33 @@ export default function IITJamPhysicsHub() {
                       onClick={() => {
                         setSelectedSubject(subject);
                         setSelectedBrowseYear(null);
+                        setSubjectTab("jam");
+                        setSelectedExam("All");
                         setSelectedYear("All");
                         setSelectedSubtopic("All");
                         setSelectedSubSubtopic("All");
+                        setSelectedType("All");
+                        setSelectedDifficulty("All");
                       }}
                       className="rounded-[20px] border border-white/10 bg-white/5 backdrop-blur-2xl p-4 text-left hover:bg-white/10 hover:border-white/20 sm:hover:-translate-y-1 active:scale-[0.99] hover:shadow-2xl transition-all duration-300 flex flex-col items-start group"
                     >
-                      <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg mb-2 group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
-                        {icons[subject.id]}
+                      <div className="w-full flex items-center justify-between mb-2">
+                        <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
+                          {icons[subject.id]}
+                        </div>
+                        {subjectCounts[subject.id]?.adv > 0 && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-[10px] font-semibold tracking-wide text-indigo-300">
+                            +{subjectCounts[subject.id].adv} TIFR & JEST
+                          </span>
+                        )}
                       </div>
 
                       <h3 className="text-base font-bold tracking-wide text-white/90 mb-1 group-hover:text-white transition-colors">
                         {subject.name}
                       </h3>
-                      
+
                       <div className="text-zinc-400 text-xs font-medium flex items-center gap-1.5 group-hover:text-white transition-colors mt-auto pt-2">
-                        Explore Questions 
+                        {subjectCounts[subject.id]?.jam || 0} JAM PYQs · Explore
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                       </div>
                     </button>
@@ -1312,7 +1366,7 @@ export default function IITJamPhysicsHub() {
 
                 </div>
               ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto">
 
                   {availableYears.map((year) => (
 
@@ -1344,8 +1398,8 @@ export default function IITJamPhysicsHub() {
                       <div className="w-full flex items-center justify-between mb-2">
                         <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-base group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-                            <path d="M12 17v5"/>
-                            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+                            <path d="M12 17v5" />
+                            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
                           </svg>
                         </div>
                         <button
@@ -1367,7 +1421,7 @@ export default function IITJamPhysicsHub() {
                       <h3 className="text-base font-bold tracking-wide text-white/90 mb-1 group-hover:text-white transition-colors">
                         {year} Questions
                       </h3>
-                      
+
                       <div className="text-zinc-400 text-xs font-medium flex items-center gap-1.5 group-hover:text-white transition-colors mt-auto pt-2">
                         Browse 60 Qs
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -1398,6 +1452,8 @@ export default function IITJamPhysicsHub() {
                 onClick={() => {
                   setSelectedSubject(null);
                   setSelectedBrowseYear(null);
+                  setSubjectTab("jam");
+                  setSelectedExam("All");
                 }}
                 className="text-zinc-500 hover:text-white mb-5 sm:mb-8 transition font-medium flex items-center gap-2 text-sm sm:text-base"
               >
@@ -1408,6 +1464,47 @@ export default function IITJamPhysicsHub() {
                 <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
                   {selectedSubject ? selectedSubject.name : `IIT JAM ${selectedBrowseYear}`}
                 </h2>
+
+                {selectedSubject && (
+                  <div className="self-start sm:self-auto bg-white/[0.03] backdrop-blur-xl p-1 rounded-full inline-flex gap-1 border border-white/10 shadow-lg max-w-full overflow-x-auto">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubjectTab("jam");
+                        setSelectedExam("All");
+                        setSelectedSubtopic("All");
+                        setSelectedSubSubtopic("All");
+                        setSelectedType("All");
+                        setSelectedDifficulty("All");
+                      }}
+                      className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all whitespace-nowrap cursor-pointer ${subjectTab === "jam"
+                          ? "bg-white text-black shadow-md"
+                          : "text-zinc-400 hover:text-white"
+                        }`}
+                    >
+                      IIT JAM PYQs ({subjectCounts[selectedSubject.id]?.jam || 0})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubjectTab("advanced");
+                        setSelectedYear("All");
+                        setSelectedExam("All");
+                        setSelectedSubtopic("All");
+                        setSelectedSubSubtopic("All");
+                        setSelectedType("All");
+                        setSelectedDifficulty("All");
+                      }}
+                      className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all whitespace-nowrap cursor-pointer ${subjectTab === "advanced"
+                          ? "bg-indigo-500/25 text-indigo-100 border border-indigo-400/40 shadow-md"
+                          : "text-zinc-400 hover:text-indigo-200"
+                        }`}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+                      <span>Advanced · TIFR & JEST ({subjectCounts[selectedSubject.id]?.adv || 0})</span>
+                    </button>
+                  </div>
+                )}
 
                 {selectedBrowseYear && (
                   <button
@@ -1431,7 +1528,7 @@ export default function IITJamPhysicsHub() {
 
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 mb-6 sm:mb-8 items-center">
 
-                {selectedSubject && (
+                {selectedSubject && !isAdvancedTab && (
                   <select
                     value={isPro ? selectedYear : "All"}
                     onMouseDown={(e) => handleProFilterMouseDown(e, "Year Filter")}
@@ -1444,11 +1541,10 @@ export default function IITJamPhysicsHub() {
                       setSelectedSubtopic("All");
                       setSelectedSubSubtopic("All");
                     }}
-                    className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium ${
-                      !isPro
+                    className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium ${!isPro
                         ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                         : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
-                    }`}
+                      }`}
                   >
 
                     <option value="All">
@@ -1467,6 +1563,25 @@ export default function IITJamPhysicsHub() {
                   </select>
                 )}
 
+                {selectedSubject && isAdvancedTab && (
+                  <select
+                    value={selectedExam}
+                    onChange={(e) => {
+                      setSelectedExam(e.target.value);
+                      setSelectedSubtopic("All");
+                      setSelectedSubSubtopic("All");
+                    }}
+                    className="w-full sm:w-auto rounded-2xl border border-indigo-500/30 bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-indigo-100 outline-none transition font-medium focus:border-indigo-400 hover:border-indigo-400/60"
+                  >
+                    <option value="All">All Exams (TIFR & JEST)</option>
+                    {availableExams.map((examTag) => (
+                      <option key={examTag} value={examTag}>
+                        {examTag}
+                      </option>
+                    ))}
+                  </select>
+                )}
+
                 {selectedSubject && (
                   <select
                     value={isPro ? selectedSubtopic : "All"}
@@ -1479,11 +1594,10 @@ export default function IITJamPhysicsHub() {
                       setSelectedSubtopic(e.target.value);
                       setSelectedSubSubtopic("All");
                     }}
-                    className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[200px] truncate ${
-                      !isPro
+                    className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[200px] truncate ${!isPro
                         ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                         : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
-                    }`}
+                      }`}
                   >
                     <option value="All">
                       {isPro ? "All Subtopics" : "🔒 All Subtopics (Pro)"}
@@ -1513,11 +1627,10 @@ export default function IITJamPhysicsHub() {
                       }
                       setSelectedSubSubtopic(e.target.value);
                     }}
-                    className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[230px] truncate ${
-                      !isPro
+                    className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[230px] truncate ${!isPro
                         ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                         : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
-                    }`}
+                      }`}
                   >
                     <option value="All">{isPro ? "All Sub-subtopics" : "🔒 All Sub-subtopics (Pro)"}</option>
                     {subjectModeOptions.subSubtopics.map((subSub) => (
@@ -1542,11 +1655,10 @@ export default function IITJamPhysicsHub() {
                         setSelectedSubtopic("All");
                         setSelectedSubSubtopic("All");
                       }}
-                      className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[200px] truncate ${
-                        !isPro
+                      className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[200px] truncate ${!isPro
                           ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                           : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
-                      }`}
+                        }`}
                     >
                       <option value="All">{isPro ? "All Subjects" : "🔒 All Subjects (Pro)"}</option>
                       {yearModeOptions.subjects.map((s) => (
@@ -1565,26 +1677,25 @@ export default function IITJamPhysicsHub() {
                         setSelectedSubtopic(e.target.value);
                         setSelectedSubSubtopic("All");
                       }}
-                      className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[200px] truncate ${
-                        !isPro
+                      className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[200px] truncate ${!isPro
                           ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                           : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
-                      }`}
+                        }`}
                     >
                       <option value="All">{isPro ? "All Subtopics" : "🔒 All Subtopics (Pro)"}</option>
                       {selectedSubjectFilter === "All"
                         ? yearModeOptions.subtopicGroups.map((group) => (
-                            <optgroup key={group.subjectId} label={group.subjectName}>
-                              {group.subtopics.map((topic) => (
-                                <option key={topic} value={topic}>{topic}</option>
-                              ))}
-                            </optgroup>
-                          ))
-                        : yearModeOptions.subtopicGroups.flatMap((group) =>
-                            group.subtopics.map((topic) => (
+                          <optgroup key={group.subjectId} label={group.subjectName}>
+                            {group.subtopics.map((topic) => (
                               <option key={topic} value={topic}>{topic}</option>
-                            ))
-                          )}
+                            ))}
+                          </optgroup>
+                        ))
+                        : yearModeOptions.subtopicGroups.flatMap((group) =>
+                          group.subtopics.map((topic) => (
+                            <option key={topic} value={topic}>{topic}</option>
+                          ))
+                        )}
                     </select>
 
                     <select
@@ -1597,26 +1708,25 @@ export default function IITJamPhysicsHub() {
                         }
                         setSelectedSubSubtopic(e.target.value);
                       }}
-                      className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[230px] truncate ${
-                        !isPro
+                      className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium max-w-full sm:max-w-[230px] truncate ${!isPro
                           ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                           : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
-                      }`}
+                        }`}
                     >
                       <option value="All">{isPro ? "All Sub-subtopics" : "🔒 All Sub-subtopics (Pro)"}</option>
                       {selectedSubtopic === "All"
                         ? yearModeOptions.subSubtopicGroups.map((group) => (
-                            <optgroup key={group.subtopic} label={group.subtopic}>
-                              {group.items.map((subSub) => (
-                                <option key={`${group.subtopic}-${subSub}`} value={subSub}>{subSub}</option>
-                              ))}
-                            </optgroup>
-                          ))
-                        : yearModeOptions.subSubtopicGroups.flatMap((group) =>
-                            group.items.map((subSub) => (
+                          <optgroup key={group.subtopic} label={group.subtopic}>
+                            {group.items.map((subSub) => (
                               <option key={`${group.subtopic}-${subSub}`} value={subSub}>{subSub}</option>
-                            ))
-                          )}
+                            ))}
+                          </optgroup>
+                        ))
+                        : yearModeOptions.subSubtopicGroups.flatMap((group) =>
+                          group.items.map((subSub) => (
+                            <option key={`${group.subtopic}-${subSub}`} value={subSub}>{subSub}</option>
+                          ))
+                        )}
                     </select>
                   </>
                 )}
@@ -1631,11 +1741,10 @@ export default function IITJamPhysicsHub() {
                     }
                     setSelectedType(e.target.value);
                   }}
-                  className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium ${
-                    !isPro
+                  className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium ${!isPro
                       ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                       : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
-                  }`}
+                    }`}
                 >
                   <option value="All">{isPro ? "All Types" : "🔒 All Types (Pro)"}</option>
                   <option value="MCQ">MCQ</option>
@@ -1653,11 +1762,10 @@ export default function IITJamPhysicsHub() {
                     }
                     setSelectedDifficulty(e.target.value);
                   }}
-                  className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium ${
-                    !isPro
+                  className={`w-full sm:w-auto rounded-2xl border bg-zinc-950 px-3.5 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white outline-none transition font-medium ${!isPro
                       ? "border-amber-500/25 text-zinc-400 cursor-pointer hover:border-amber-500/50"
                       : "border-zinc-800 focus:border-zinc-600 hover:border-zinc-700"
-                  }`}
+                    }`}
                 >
                   <option value="All">{isPro ? "All Difficulties" : "🔒 All Difficulties (Pro)"}</option>
                   <option value="Easy">Easy</option>
@@ -1669,6 +1777,7 @@ export default function IITJamPhysicsHub() {
                   <button
                     onClick={() => {
                       setSelectedYear("All");
+                      setSelectedExam("All");
                       setSelectedSubtopic("All");
                       setSelectedSubSubtopic("All");
                       setSelectedSubjectFilter("All");
@@ -1690,17 +1799,35 @@ export default function IITJamPhysicsHub() {
 
               </div>
 
+              {isAdvancedTab && !isPro && (
+                <div className="mb-6 rounded-2xl border border-indigo-400/25 bg-indigo-500/[0.07] backdrop-blur-xl px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                    <span className="font-semibold text-indigo-300">Advanced Practice (TIFR & JEST):</span>{" "}
+                    First {FREE_ADVANCED_LIMIT} questions in each subject are free to try. Unlock all {advancedQuestionsList.length} verified TIFR GS & JEST problems with Jamphy Pro.
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openUpgradeModal("Advanced Questions (TIFR & JEST)")}
+                    className="self-start sm:self-auto shrink-0 px-4 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-zinc-200 transition cursor-pointer"
+                  >
+                    Unlock All · ₹499
+                  </button>
+                </div>
+              )}
+
               <div className="mb-6 text-zinc-400 text-sm font-medium">
                 Showing{" "}
                 <span className="text-white font-bold">
                   {filteredQuestions.length}
                 </span>{" "}
-                questions
+                {isAdvancedTab ? "advanced (TIFR & JEST) questions" : "questions"}
               </div>
 
               <div className="grid gap-4 sm:gap-6">
 
-                {filteredQuestions.map((question) => (
+                {filteredQuestions.map((question, qIdx) => {
+                  const isLockedAdvanced = isAdvancedTab && !isPro && qIdx >= FREE_ADVANCED_LIMIT;
+                  return (
 
                   <div
                     key={`${question.year}-${question.id}`}
@@ -1708,17 +1835,33 @@ export default function IITJamPhysicsHub() {
                   >
                     <button
                       onClick={() => {
+                        if (isLockedAdvanced) {
+                          openUpgradeModal("Advanced Questions (TIFR & JEST)");
+                          return;
+                        }
                         setActiveQuestion(question);
                         resetQuestionState();
                       }}
-                      className={`w-full rounded-2xl sm:rounded-3xl border border-zinc-800 bg-zinc-950 p-5 sm:p-8 text-left hover:bg-zinc-900 active:scale-[0.995] transition ${isAdmin ? "pr-14 sm:pr-16" : ""}`}
+                      className={`w-full rounded-2xl sm:rounded-3xl border p-5 sm:p-8 text-left active:scale-[0.995] transition ${isLockedAdvanced
+                          ? "border-zinc-800/80 bg-zinc-950/70 hover:border-amber-500/40 hover:bg-zinc-900/60"
+                          : "border-zinc-800 bg-zinc-950 hover:bg-zinc-900"
+                        } ${isAdmin ? "pr-14 sm:pr-16" : ""}`}
                     >
 
                       <div className="flex gap-2 mb-4 flex-wrap items-center">
 
-                        <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-400">
-                          {question.year}
-                        </span>
+                        {question.examTag ? (
+                          <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-semibold tracking-wide ${question.exam === "TIFR"
+                              ? "bg-indigo-500/15 border-indigo-400/30 text-indigo-300"
+                              : "bg-sky-500/15 border-sky-400/30 text-sky-300"
+                            }`}>
+                            {question.examTag} · {question.sourceId}
+                          </span>
+                        ) : (
+                          <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-400">
+                            {question.year}
+                          </span>
+                        )}
 
                         <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-400">
                           {question.subject}
@@ -1741,20 +1884,21 @@ export default function IITJamPhysicsHub() {
                         )}
 
                         {question.difficulty && (
-                          <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
-                            question.difficulty === 'Easy'
+                          <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${question.difficulty === 'Easy'
                               ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                               : question.difficulty === 'Medium'
-                              ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                              : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
-                          }`}>
+                                ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                                : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                            }`}>
                             {question.difficulty}
                           </span>
                         )}
 
+                        {isLockedAdvanced && <ProLockBadge className="ml-auto" />}
+
                       </div>
 
-                      <MathText className="question-preview text-base sm:text-lg leading-relaxed text-zinc-200 line-clamp-3 overflow-hidden">
+                      <MathText className={`question-preview text-base sm:text-lg leading-relaxed line-clamp-3 overflow-hidden ${isLockedAdvanced ? "text-zinc-400" : "text-zinc-200"}`}>
                         {question.question}
                       </MathText>
 
@@ -1767,7 +1911,8 @@ export default function IITJamPhysicsHub() {
                     )}
                   </div>
 
-                ))}
+                  );
+                })}
 
               </div>
 
@@ -1792,17 +1937,16 @@ export default function IITJamPhysicsHub() {
                 >
                   ← Back to Questions
                 </button>
-                
+
                 <div className="flex items-center flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => setIsCalcOpen((prev) => !prev)}
                     title="IIT JAM Scientific Virtual Calculator"
-                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all cursor-pointer ${
-                      isCalcOpen
+                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all cursor-pointer ${isCalcOpen
                         ? "border-white bg-white text-black font-medium"
                         : "border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 font-light"
-                    }`}
+                      }`}
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <rect x="4" y="2" width="16" height="20" rx="2" />
@@ -1828,11 +1972,10 @@ export default function IITJamPhysicsHub() {
                   <button
                     onClick={handleShareQuestion}
                     disabled={isSharing}
-                    className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all ${
-                      copiedImage
+                    className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all ${copiedImage
                         ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400 font-medium"
                         : "border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 text-zinc-300 font-light"
-                    }`}
+                      }`}
                   >
                     {copiedImage ? (
                       <>
@@ -1865,7 +2008,7 @@ export default function IITJamPhysicsHub() {
 
               {/* Hidden Capture Area for Sharing */}
               <div className="fixed top-0 left-0 -z-50 pointer-events-none opacity-0 overflow-hidden">
-                <div 
+                <div
                   ref={captureRef}
                   className="bg-zinc-950 p-10 border border-zinc-800 rounded-3xl flex flex-col w-[800px]"
                   style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
@@ -1873,10 +2016,10 @@ export default function IITJamPhysicsHub() {
                   <div className="flex items-center gap-3 mb-6 pb-6 border-b border-zinc-800/50">
                     <img src="/jamphy2sized.png" alt="Jamphy" className="h-8 object-contain" />
                   </div>
-                  
+
                   <div className="flex gap-2 flex-wrap mb-5">
                     <span className="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-white">
-                      {activeQuestion.year}
+                      {activeQuestion.examTag ? `${activeQuestion.examTag} · ${activeQuestion.sourceId}` : activeQuestion.year}
                     </span>
                     <span className="px-3 py-1 rounded-full bg-zinc-800 text-xs font-semibold text-white">
                       {activeQuestion.subject}
@@ -1904,7 +2047,7 @@ export default function IITJamPhysicsHub() {
                       />
                     </div>
                   )}
-                  
+
                   {(activeQuestion.type === "MCQ" || activeQuestion.type === "MSQ") && activeQuestion.options && (
                     <div className="grid grid-cols-2 gap-4 mt-6">
                       {activeQuestion.options.map((option, index) => (
@@ -1935,9 +2078,18 @@ export default function IITJamPhysicsHub() {
 
                 <div className="flex gap-2 flex-wrap mb-5 items-center">
 
-                  <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300">
-                    {activeQuestion.year}
-                  </span>
+                  {activeQuestion.examTag ? (
+                    <span className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold tracking-wide ${activeQuestion.exam === "TIFR"
+                        ? "bg-indigo-500/15 border-indigo-400/30 text-indigo-300"
+                        : "bg-sky-500/15 border-sky-400/30 text-sky-300"
+                      }`}>
+                      {activeQuestion.examTag} · {activeQuestion.sourceId}
+                    </span>
+                  ) : (
+                    <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300">
+                      {activeQuestion.year}
+                    </span>
+                  )}
 
                   <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300">
                     {activeQuestion.subject}
@@ -1960,13 +2112,12 @@ export default function IITJamPhysicsHub() {
                   )}
 
                   {activeQuestion.difficulty && (
-                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${
-                      activeQuestion.difficulty === 'Easy'
+                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${activeQuestion.difficulty === 'Easy'
                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                         : activeQuestion.difficulty === 'Medium'
-                        ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                        : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
-                    }`}>
+                          ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                          : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                      }`}>
                       {activeQuestion.difficulty}
                     </span>
                   )}
@@ -2181,11 +2332,10 @@ export default function IITJamPhysicsHub() {
 
                     <button
                       onClick={toggleVault}
-                      className={`flex items-center justify-center w-12 h-[46px] sm:w-16 sm:h-[60px] rounded-2xl border transition-all shrink-0 ${
-                        vaultItems.has(`${activeQuestion.year}-${activeQuestion.id}`) || vaultItems.has(String(activeQuestion.id))
+                      className={`flex items-center justify-center w-12 h-[46px] sm:w-16 sm:h-[60px] rounded-2xl border transition-all shrink-0 ${vaultItems.has(`${activeQuestion.year}-${activeQuestion.id}`) || vaultItems.has(String(activeQuestion.id))
                           ? "bg-amber-500/20 border-amber-500 text-amber-500 hover:bg-amber-500/30"
                           : "bg-zinc-900 border-zinc-700 text-zinc-400 hover:bg-zinc-800 hover:text-white"
-                      }`}
+                        }`}
                       title="Save Question"
                     >
                       {vaultItems.has(`${activeQuestion.year}-${activeQuestion.id}`) || vaultItems.has(String(activeQuestion.id)) ? (
@@ -2302,7 +2452,7 @@ export default function IITJamPhysicsHub() {
                   <div className="text-xl font-bold text-white mb-6">
                     Comments {commentsData?.comments ? `(${commentsData.comments.length})` : ""}
                   </div>
-                  
+
                   <div className="space-y-6">
                     {status === "authenticated" ? (
                       <div className="flex gap-4 items-start">
@@ -2336,7 +2486,7 @@ export default function IITJamPhysicsHub() {
                         Please <button onClick={() => signIn()} className="text-cyan-400 font-bold hover:underline">sign in</button> to join the discussion.
                       </div>
                     )}
-                    
+
                     <div className="space-y-4">
                       {!commentsData ? (
                         <div className="text-center py-4 text-zinc-500">Loading comments...</div>
@@ -2448,7 +2598,7 @@ export default function IITJamPhysicsHub() {
           )}
 
           {liveRoomActive && isPro && (
-            <TestModal 
+            <TestModal
               title="Create Live Room"
               onClose={() => setLiveRoomActive(false)}
               onGenerate={async (config) => {

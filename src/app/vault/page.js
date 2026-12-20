@@ -54,8 +54,8 @@ export default function VaultPage() {
   }, [vaultItems]);
 
   const handleStartReview = () => {
-    import("@/data/questions").then((module) => {
-      const allQuestions = [...module.questions, ...dbQuestions];
+    Promise.all([import("@/data/questions"), import("@/data/advancedQuestions")]).then(([jamMod, advMod]) => {
+      const allQuestions = [...jamMod.questions, ...advMod.advancedQuestions, ...dbQuestions];
 
       const loaded = dueItems
         .map((item) => {

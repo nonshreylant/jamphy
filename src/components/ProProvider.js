@@ -36,8 +36,12 @@ const PRO_FEATURES = [
     desc: "Browse & solve complete year-by-year IIT JAM question papers.",
   },
   {
+    title: "Advanced Practice (TIFR & JEST)",
+    desc: "106 curated TIFR GS 2026/2025 & JEST 2024 physics problems with step-by-step solutions.",
+  },
+  {
     title: "All Advanced Filters",
-    desc: "Filter by Year, Topic, Subtopic, Sub-subtopic, Difficulty & Type.",
+    desc: "Filter by Year, Exam, Topic, Subtopic, Sub-subtopic, Difficulty & Type.",
   },
 ];
 
