@@ -147,7 +147,7 @@ model Bookmark {
 model DailyGoal {
   id              String   @id @default(cuid())
   userId          String
-  targetQuestions Int      @default(20)
+  targetQuestions Int      @default(10)
   date            DateTime @db.Date
   user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@unique([userId, date])

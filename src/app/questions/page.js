@@ -16,6 +16,7 @@ import TestModal from "../../components/test/TestModal";
 import MathText from "../../components/MathText";
 import { useTransitionContext } from "../../components/TransitionProvider";
 import GoalSettingsModal from "../../components/GoalSettingsModal";
+import DailyGoalWidget from "../../components/DailyGoalWidget";
 import InlineLofiPlayer from "../../components/InlineLofiPlayer";
 import { usePro, ProLockBadge } from "../../components/ProProvider";
 import AdminEditQuestionModal, { AdminQuestionMenu } from "../../components/AdminEditQuestionModal";
@@ -71,7 +72,7 @@ export default function IITJamPhysicsHub() {
     }
   };
   const [mounted, setMounted] = useState(false);
-  const [goalData, setGoalData] = useState({ target: 20, completed: 0, percentage: 0 });
+  const [goalData, setGoalData] = useState({ target: 10, completed: 0, percentage: 0, streak: 0, bestStreak: 0, goalCompletedToday: false });
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -188,12 +189,17 @@ export default function IITJamPhysicsHub() {
     setTimeout(() => setToastMessage(""), 3000);
   };
 
-  const handleSaveGoal = (newTarget) => {
+  const handleSaveGoal = (newTarget, updatedSummary) => {
     setIsGoalModalOpen(false);
+    if (updatedSummary && typeof updatedSummary.target === "number") {
+      setGoalData(updatedSummary);
+      return;
+    }
     setGoalData(prev => ({
       ...prev,
       target: newTarget,
-      percentage: prev.completed > 0 ? (prev.completed / newTarget) * 100 : 0
+      percentage: prev.completed > 0 ? Math.min((prev.completed / newTarget) * 100, 100) : 0,
+      goalCompletedToday: prev.completed >= newTarget,
     }));
   };
 
@@ -817,7 +823,9 @@ export default function IITJamPhysicsHub() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ questionId, isCorrect: correct, timeTaken, subject: activeQuestion.subject, selectedAnswer: String(selectedAnswer + 1) })
-      }).catch(err => console.error(err));
+      })
+        .then(() => fetchGoalData())
+        .catch(err => console.error(err));
     }
   };
 
@@ -881,7 +889,9 @@ export default function IITJamPhysicsHub() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ questionId, isCorrect: correct, timeTaken, subject: activeQuestion.subject, selectedAnswer: answers.map(a => a + 1).sort().join(',') })
-      }).catch(err => console.error(err));
+      })
+        .then(() => fetchGoalData())
+        .catch(err => console.error(err));
     }
   };
 
@@ -969,68 +979,10 @@ export default function IITJamPhysicsHub() {
           </div>
           <div className="flex gap-2 sm:gap-3.5 md:gap-4 items-center min-w-0">
             {session?.user && (
-              <div className="relative group cursor-pointer flex flex-col items-center shrink-0">
-                {/* Desktop Goal Bar */}
-                <div className="hidden sm:flex items-center gap-2 py-2">
-                  <span className="text-[12px] text-zinc-400 font-light tracking-wide hidden md:inline">Goal</span>
-                  <div className="w-28 lg:w-36 h-2 rounded-full bg-zinc-800 overflow-hidden relative border border-zinc-700/30">
-                    <div
-                      className="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full transition-all duration-500"
-                      style={{ width: `${Math.min(goalData.percentage, 100)}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* Mobile Goal Circle — tap directly to edit goal */}
-                <button
-                  type="button"
-                  onClick={() => setIsGoalModalOpen(true)}
-                  aria-label="Daily goal progress"
-                  className="flex sm:hidden items-center justify-center py-1 shrink-0"
-                >
-                  <div className="relative w-8 h-8 flex items-center justify-center">
-                    <svg className="w-full h-full transform -rotate-90">
-                      <circle
-                        cx="16"
-                        cy="16"
-                        r="12"
-                        className="stroke-zinc-800"
-                        strokeWidth="2.5"
-                        fill="transparent"
-                      />
-                      <circle
-                        cx="16"
-                        cy="16"
-                        r="12"
-                        className="stroke-amber-500"
-                        strokeWidth="2.5"
-                        fill="transparent"
-                        strokeDasharray={2 * Math.PI * 12}
-                        strokeDashoffset={2 * Math.PI * 12 * (1 - Math.min(goalData.percentage, 100) / 100)}
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <span className="absolute text-[8px] font-black text-amber-400">
-                      {Math.round(goalData.percentage)}%
-                    </span>
-                  </div>
-                </button>
-
-                {/* Desktop Tooltip/Popover */}
-                <div className="hidden sm:block absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 scale-95 pointer-events-none group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto transition-all duration-200 z-50 transform origin-top">
-                  <div className="bg-zinc-900 border border-zinc-800 text-white text-xs px-4 py-3 rounded-2xl shadow-2xl whitespace-nowrap flex flex-col items-center gap-2">
-                    <div className="font-medium text-zinc-300">
-                      {goalData.completed} out of {goalData.target} questions done ({Math.round(goalData.percentage)}%)
-                    </div>
-                    <button
-                      onClick={() => setIsGoalModalOpen(true)}
-                      className="text-cyan-400 font-bold hover:text-cyan-300 transition-colors uppercase tracking-wider text-[10px]"
-                    >
-                      Edit Goal
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <DailyGoalWidget
+                goalData={goalData}
+                onEditGoal={() => setIsGoalModalOpen(true)}
+              />
             )}
 
             {/* Mobile Search Toggle Button */}
@@ -2652,6 +2604,9 @@ export default function IITJamPhysicsHub() {
       {isGoalModalOpen && (
         <GoalSettingsModal
           currentTarget={goalData.target}
+          streak={goalData.streak}
+          bestStreak={goalData.bestStreak}
+          completed={goalData.completed}
           onClose={() => setIsGoalModalOpen(false)}
           onSave={handleSaveGoal}
         />
