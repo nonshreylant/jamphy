@@ -136,6 +136,7 @@ export default function TestManager({ allQuestions, onClose, presetPaperYear = n
           questions={testQuestions}
           answers={answers}
           config={config}
+          testMode={config?.isFullPaper ? "FULL_PAPER" : "CUSTOM"}
           onClose={onClose}
         />
       )}

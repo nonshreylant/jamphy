@@ -60,6 +60,7 @@ model User {
   bookmarks           Bookmark[]
   dailyGoals          DailyGoal[]
   attempts            Attempt[]
+  testHistories       TestHistory[]
   userScore           UserScore?
   followers           Follow[]          @relation("Followers")
   following           Follow[]          @relation("Following")
@@ -303,4 +304,27 @@ model QuestionOverride {
   updatedBy   String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model TestHistory {
+  id           String   @id @default(cuid())
+  userId       String
+  title        String
+  mode         String   @default("CUSTOM") // CUSTOM | FULL_PAPER | LIVE_ROOM
+  config       Json?
+  questionKeys Json
+  answers      Json
+  totalQs      Int
+  correct      Int
+  wrong        Int
+  unattempted  Int
+  rawMarks     Float
+  maxMarks     Float
+  accuracy     Float
+  durationMins Int      @default(30)
+  createdAt    DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }

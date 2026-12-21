@@ -434,6 +434,8 @@ export default function RoomPage({ params }) {
           <TestResult
             questions={testQuestions}
             answers={submittedAnswers}
+            config={room.config}
+            testMode="LIVE_ROOM"
             onClose={() => router.push("/questions")}
           />
         </div>

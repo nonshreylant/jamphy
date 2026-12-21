@@ -1,7 +1,37 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import MathText from "../MathText";
+import { syllabus } from "../../data/syllabus";
+
+function deriveTestTitle(config, testMode, totalQuestions) {
+  if (config?.title) return config.title;
+  if (config?.isFullPaper && config?.paperYear) {
+    return `IIT JAM ${config.paperYear} Physics · Official CBT Mock`;
+  }
+  if (testMode === "LIVE_ROOM") {
+    return `Live Study Room · ${totalQuestions} Qs`;
+  }
+  if (config?.syllabusMode === "specific") {
+    if (Array.isArray(config.selectedChapters) && config.selectedChapters.length > 0) {
+      const names = syllabus
+        .filter((s) => config.selectedChapters.includes(s.id))
+        .map((s) => s.name);
+      if (names.length === 1) return `Custom Test · ${names[0]}`;
+      if (names.length === 2) return `Custom Test · ${names[0]} & ${names[1]}`;
+      if (names.length > 2) return `Custom Test · ${names[0]} +${names.length - 1} Subjects`;
+    }
+    if (Array.isArray(config.selectedSubtopics) && config.selectedSubtopics.length > 0) {
+      const first = config.selectedSubtopics[0];
+      return config.selectedSubtopics.length === 1
+        ? `Custom Test · ${first}`
+        : `Custom Test · ${first} +${config.selectedSubtopics.length - 1}`;
+    }
+    return `Custom Topic Test · ${totalQuestions} Qs`;
+  }
+  return `Full Syllabus Mock · ${totalQuestions} Qs`;
+}
 
 function getEstimatedJamRank(scoreOutOf100) {
   if (scoreOutOf100 >= 68) {
@@ -60,9 +90,21 @@ function getEstimatedJamRank(scoreOutOf100) {
   };
 }
 
-export default function TestResult({ questions, answers, config = null, onClose }) {
+export default function TestResult({
+  questions,
+  answers,
+  config = null,
+  testMode = null,
+  isHistoryView = false,
+  saveToHistory = true,
+  closeLabel = "← Return to Practice",
+  onRetake = null,
+  onClose,
+}) {
   const [filter, setFilter] = useState("all");
   const [expandedQuestionKey, setExpandedQuestionKey] = useState(null);
+  const [savedToHistory, setSavedToHistory] = useState(false);
+  const hasSavedRef = useRef(false);
 
   const getCorrectOptions = (question) => {
     if (question.type === "NAT") return [String(question.correctAnswer)];
@@ -206,7 +248,45 @@ export default function TestResult({ questions, answers, config = null, onClose 
   }, [processedQuestions, filter]);
 
   useEffect(() => {
-    const updateVault = async () => {
+    if (isHistoryView || hasSavedRef.current) return;
+    hasSavedRef.current = true;
+
+    const persistResults = async () => {
+      // 1. Save complete test attempt to My Tests history
+      if (saveToHistory) {
+        const attemptedCount = results.correct + results.wrong;
+        const accuracyPct =
+          attemptedCount > 0 ? Number(((results.correct / attemptedCount) * 100).toFixed(1)) : 0;
+        const resolvedMode =
+          testMode || (config?.isFullPaper ? "FULL_PAPER" : "CUSTOM");
+        const resolvedTitle = deriveTestTitle(config, resolvedMode, questions.length);
+
+        fetch("/api/tests", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: resolvedTitle,
+            mode: resolvedMode,
+            config: config || null,
+            questionKeys: questions.map((q) => `${q.year}-${q.id}`),
+            answers: answers || {},
+            totalQs: results.total,
+            correct: results.correct,
+            wrong: results.wrong,
+            unattempted: results.unattempted,
+            rawMarks: results.rawMarks,
+            maxMarks: results.maxMarks,
+            accuracy: accuracyPct,
+            durationMins: Number(config?.duration) || 30,
+          }),
+        })
+          .then((res) => {
+            if (res.ok) setSavedToHistory(true);
+          })
+          .catch((err) => console.error("Failed to save test history:", err));
+      }
+
+      // 2. Sync per-question attempts & Vault
       for (let i = 0; i < processedQuestions.length; i++) {
         const pq = processedQuestions[i];
         if (!pq.isAttempted) continue;
@@ -239,16 +319,23 @@ export default function TestResult({ questions, answers, config = null, onClose 
         }).catch((err) => console.error(err));
       }
     };
-    updateVault();
+    persistResults();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-2xl flex flex-col items-center p-4 sm:p-6 overflow-y-auto font-sans text-white">
       <div className="w-full max-w-4xl my-8 sm:my-12 flex flex-col items-center">
-        <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-500 mb-2">
-          {config?.title || "Performance Summary"}
-        </p>
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
+          <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-500">
+            {deriveTestTitle(config, testMode, questions.length)}
+          </p>
+          {savedToHistory && !isHistoryView && (
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold tracking-wide">
+              Saved to My Tests ✓
+            </span>
+          )}
+        </div>
         <h1 className="text-4xl sm:text-5xl font-light tracking-wide mb-3 text-center">
           Test Submitted
         </h1>
@@ -556,13 +643,32 @@ export default function TestResult({ questions, answers, config = null, onClose 
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-4 px-8 py-3 rounded-xl bg-white text-black text-xs font-medium tracking-[0.18em] uppercase hover:bg-zinc-200 transition cursor-pointer"
-        >
-          ← Return to Practice
-        </button>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-8 py-3 rounded-xl bg-white text-black text-xs font-medium tracking-[0.18em] uppercase hover:bg-zinc-200 transition cursor-pointer"
+          >
+            {closeLabel}
+          </button>
+          {isHistoryView && onRetake && (
+            <button
+              type="button"
+              onClick={onRetake}
+              className="px-7 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-medium tracking-[0.16em] uppercase transition cursor-pointer"
+            >
+              Retake Test
+            </button>
+          )}
+          {!isHistoryView && (
+            <Link
+              href="/tests"
+              className="px-7 py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-zinc-200 hover:text-white text-xs font-medium tracking-[0.16em] uppercase transition"
+            >
+              View My Tests →
+            </Link>
+          )}
+        </div>
       </div>
     </div>
   );

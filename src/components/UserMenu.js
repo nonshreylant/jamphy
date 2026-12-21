@@ -138,9 +138,16 @@ export default function UserMenu() {
             <Link
               href="/saved"
               onClick={() => setIsOpen(false)}
-              className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
+              className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
             >
               Saved Questions
+            </Link>
+            <Link
+              href="/tests"
+              onClick={() => setIsOpen(false)}
+              className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+            >
+              My Tests
             </Link>
             <Link
               href="/analytics"

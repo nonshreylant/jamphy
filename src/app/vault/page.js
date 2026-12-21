@@ -198,7 +198,12 @@ export default function VaultPage() {
   if (testState === "result") {
     return (
       <div className="bg-black min-h-screen">
-        <TestResult questions={dueQuestions} answers={answers} onClose={handleClose} />
+        <TestResult
+          questions={dueQuestions}
+          answers={answers}
+          saveToHistory={false}
+          onClose={handleClose}
+        />
       </div>
     );
   }

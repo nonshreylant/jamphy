@@ -1010,12 +1010,12 @@ export default function IITJamPhysicsHub() {
 
                 {isOptionsMenuOpen && (
                   <div className="absolute right-0 top-full mt-2.5 w-56 z-50">
-                    <div className="bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden">
+                    <div className="bg-zinc-950/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.65)] overflow-hidden">
                       <div className="py-2">
                         <Link
                           href="/analytics"
                           onClick={() => setIsOptionsMenuOpen(false)}
-                          className="flex sm:hidden items-center justify-between w-full text-left px-4 py-2.5 text-sm text-cyan-400 hover:bg-zinc-800 hover:text-cyan-300 transition-colors"
+                          className="flex sm:hidden items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
                         >
                           <span>JAM Analytics</span>
                           {!isPro && <ProLockBadge />}
@@ -1025,17 +1025,24 @@ export default function IITJamPhysicsHub() {
                             setIsOptionsMenuOpen(false);
                             requirePro("Create Custom Tests", () => setTestActive(true));
                           }}
-                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
+                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
                         >
                           <span>Create Test</span>
                           {!isPro && <ProLockBadge />}
                         </button>
+                        <Link
+                          href="/tests"
+                          onClick={() => setIsOptionsMenuOpen(false)}
+                          className="block w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                        >
+                          My Tests
+                        </Link>
                         <button
                           onClick={() => {
                             setIsOptionsMenuOpen(false);
                             requirePro("Live Study Rooms", () => setLiveRoomActive(true));
                           }}
-                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
+                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
                         >
                           <span>Live Room</span>
                           {!isPro && <ProLockBadge />}
@@ -1043,7 +1050,7 @@ export default function IITJamPhysicsHub() {
                         <Link
                           href="/sprint"
                           onClick={() => setIsOptionsMenuOpen(false)}
-                          className="block w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
+                          className="block w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
                         >
                           Sprint Mode
                         </Link>
