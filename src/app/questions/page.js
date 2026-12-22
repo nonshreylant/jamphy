@@ -1138,6 +1138,13 @@ export default function IITJamPhysicsHub() {
                         >
                           Sprint Mode
                         </Link>
+                        <Link
+                          href="/formulas"
+                          onClick={() => setIsOptionsMenuOpen(false)}
+                          className="block w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                        >
+                          Formula Sheet
+                        </Link>
                       </div>
                     </div>
                   </div>
