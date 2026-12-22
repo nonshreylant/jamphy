@@ -608,32 +608,81 @@ export const FORMULA_SHEETS = [
         ],
       },
       {
-        subtopic: "KTG & Statistical Mechanics",
+        subtopic: "Kinetic Theory of Gases",
         formulas: [
           {
-            name: "Maxwell Speeds & Equipartition",
+            name: "Maxwell–Boltzmann Speeds & Equipartition",
             eqs: [
-              String.raw`$v_p = \sqrt{\frac{2k_B T}{m}},\quad \bar{v} = \sqrt{\frac{8k_B T}{\pi m}},\quad v_{\text{rms}} = \sqrt{\frac{3k_B T}{m}}$`,
-              String.raw`$\langle E \rangle = \frac{f}{2}k_B T,\qquad \gamma = 1 + \frac{2}{f}$`,
+              String.raw`$v_p = \sqrt{\frac{2k_B T}{m}},\qquad \bar{v} = \sqrt{\frac{8k_B T}{\pi m}},\qquad v_{\text{rms}} = \sqrt{\frac{3k_B T}{m}}$`,
+              String.raw`$\langle E \rangle = \frac{f}{2}k_B T,\qquad \gamma = 1 + \frac{2}{f},\qquad \lambda = \frac{1}{\sqrt{2}\pi d^2 n}$`,
             ],
             condition: String.raw`Always $v_p < \bar{v} < v_{\text{rms}}$. Diatomic $\text{N}_2$: $f = 3$ (very low $T$), $5$ (room $T$), $7$ (high $T$).`,
           },
+        ],
+      },
+      {
+        subtopic: "Statistical Mechanics",
+        formulas: [
           {
-            name: "Canonical Partition Function",
+            name: "Microstate Counting ($N$ Particles in $g$ States)",
             eqs: [
-              String.raw`$Z = \sum_i g_i e^{-\beta E_i},\qquad F = -k_B T\ln Z$`,
-              String.raw`$\langle E \rangle = -\frac{\partial\ln Z}{\partial\beta},\qquad P = -\left(\frac{\partial F}{\partial V}\right)_T$`,
+              String.raw`Classical (MB): $\Omega_{\text{MB}} = g^N\ \text{(distinguishable)}$`,
+              String.raw`Bosons (BE): $\Omega_{\text{BE}} = \binom{N + g - 1}{N} = \frac{(N + g - 1)!}{N!\,(g - 1)!}$`,
+              String.raw`Fermions (FD): $\Omega_{\text{FD}} = \binom{g}{N} = \frac{g!}{N!\,(g - N)!}$`,
             ],
-            condition: String.raw`For $N$ indistinguishable classical particles, divide by $N!$: $Z_N = Z_1^N / N!$.`,
+            condition: String.raw`Fermions require $N \le g$ (Pauli exclusion); bosons allow unlimited occupancy per state.`,
           },
           {
-            name: "Quantum Distributions & Fermi Gas",
+            name: "Microcanonical, Canonical & Grand Canonical Ensembles",
             eqs: [
-              String.raw`$f_{\text{FD/BE}}(E) = \frac{1}{e^{\beta(E-\mu)} \pm 1}$`,
-              String.raw`3D Fermi gas: $E_F = \frac{\hbar^2}{2m}(3\pi^2 n)^{2/3},\quad P_0 = \frac{2}{5}n E_F$`,
+              String.raw`Microcanonical: $S = k_B\ln\Omega,\qquad \frac{1}{T} = \left(\frac{\partial S}{\partial E}\right)_{V,N}$`,
+              String.raw`Canonical: $Z = \sum_i g_i e^{-\beta E_i},\quad F = -k_B T\ln Z,\quad \langle E \rangle = -\frac{\partial\ln Z}{\partial\beta}$`,
+              String.raw`Grand Canonical: $\mathcal{Z} = \sum_N z^N Z_N,\quad PV = k_B T\ln\mathcal{Z},\quad \langle N \rangle = z\frac{\partial\ln\mathcal{Z}}{\partial z}$`,
             ],
-            condition: String.raw`Bosons require $\mu \le E_0$; photons and phonons have $\mu = 0$. Low-$T$ phonons in $d$ dims: $C_V \propto T^d$.`,
+            condition: String.raw`Here $\beta = \frac{1}{k_B T}$ and fugacity $z = e^{\beta\mu}$. For $N$ indistinguishable classical particles, $Z_N = Z_1^N / N!$.`,
+          },
+          {
+            name: "Energy Fluctuations & Common Partition Functions",
+            eqs: [
+              String.raw`$\langle (\Delta E)^2 \rangle = k_B T^2 C_V$`,
+              String.raw`Spin-$1/2$ ($\pm\mu B$): $Z = 2\cosh(\beta\mu B),\qquad M = N\mu\tanh(\beta\mu B)$`,
+              String.raw`1D QHO: $Z = \frac{1}{2\sinh(\beta\hbar\omega/2)},\qquad \langle E \rangle = \hbar\omega\!\left(\frac{1}{2} + \frac{1}{e^{\beta\hbar\omega} - 1}\right)$`,
+            ],
+            condition: String.raw`Relative energy fluctuation $\frac{\Delta E}{\langle E\rangle} \propto \frac{1}{\sqrt{N}} \to 0$ in the thermodynamic limit. For $\mu B \ll k_B T$, $\chi \propto \frac{1}{T}$ (Curie law).`,
+          },
+          {
+            name: "MB, Bose–Einstein & Fermi–Dirac Distributions",
+            eqs: [
+              String.raw`Maxwell–Boltzmann: $\langle n_i \rangle = e^{-\beta(\varepsilon_i - \mu)}$`,
+              String.raw`Bose–Einstein: $\langle n_i \rangle = \frac{1}{e^{\beta(\varepsilon_i - \mu)} - 1}$`,
+              String.raw`Fermi–Dirac: $\langle n_i \rangle = \frac{1}{e^{\beta(\varepsilon_i - \mu)} + 1}$`,
+            ],
+            condition: String.raw`Bosons always obey $\mu \le \varepsilon_0$ (photons & phonons have $\mu = 0$). Fermions obey $0 \le \langle n_i \rangle \le 1$, with $f(E_F) = \frac{1}{2}$ at any $T > 0$.`,
             diagram: "quantum_distributions",
+          },
+          {
+            name: "Density of States & $d$-Dimensional Scaling ($E = A p^s$)",
+            eqs: [
+              String.raw`$g(E)\,dE \propto V E^{\frac{d}{s} - 1}\,dE,\qquad PV = \frac{s}{d}\,U$`,
+            ],
+            condition: String.raw`3D non-relativistic ($s=2, d=3$): $PV = \frac{2}{3}U$; 3D ultra-relativistic / photons ($s=1, d=3$): $PV = \frac{1}{3}U$; 2D non-relativistic ($s=2, d=2$): $g(E) = \text{const}$ and $PV = U$.`,
+          },
+          {
+            name: "Degenerate Fermi Gas (3D & 2D)",
+            eqs: [
+              String.raw`3D ($T=0$): $E_F = \frac{\hbar^2}{2m}(3\pi^2 n)^{2/3},\quad \langle E \rangle_0 = \frac{3}{5}N E_F,\quad P_0 = \frac{2}{5}n E_F$`,
+              String.raw`2D ($T=0$): $E_F = \frac{\pi\hbar^2 n}{m}$ | Low-$T$ heat capacity: $C_V = \frac{\pi^2}{2}N k_B\frac{T}{T_F}$`,
+            ],
+            condition: String.raw`In $d$ dimensions, $E_F \propto n^{2/d}$ and $\langle E\rangle_0 = \frac{d}{d+2} N E_F$ (spin-$1/2$ degeneracy $g_s = 2$ assumed).`,
+          },
+          {
+            name: "Bose–Einstein Condensation, Photons & Phonons",
+            eqs: [
+              String.raw`3D BEC: $T_c = \frac{2\pi\hbar^2}{m k_B}\!\left(\frac{n}{\zeta(3/2)}\right)^{2/3},\qquad \frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3/2}\ (T < T_c)$`,
+              String.raw`Photons ($\mu = 0$): $U \propto V T^4,\quad S \propto V T^3,\quad C_V \propto T^3$`,
+              String.raw`Debye phonons ($d$ dims): $C_V \propto T^d\ (T \ll \Theta_D)$ | Metals: $C_V = \gamma T + \alpha T^3$`,
+            ],
+            condition: String.raw`Here $\zeta(3/2) \approx 2.612$. No BEC occurs for free non-relativistic bosons in $d \le 2$. Above $T_c$, $N_0/N = 0$.`,
           },
         ],
       },
