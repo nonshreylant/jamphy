@@ -117,17 +117,7 @@ export default function IITJamPrepPlatform() {
             <InlineLofiPlayer />
           </div>
 
-          <div className="flex-1 flex justify-end gap-3 sm:gap-5 items-center min-w-0">
-            <Link
-              href="/formulas"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateWithTransition("/formulas");
-              }}
-              className="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-white/90 text-[11px] font-medium tracking-wide transition whitespace-nowrap"
-            >
-              Formulas
-            </Link>
+          <div className="flex-1 flex justify-end gap-3 sm:gap-6 items-center min-w-0">
             {session?.user && <InvitesMenu />}
             <UserMenu session={session} />
           </div>

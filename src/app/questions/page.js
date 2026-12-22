@@ -1277,6 +1277,13 @@ export default function IITJamPhysicsHub() {
                     <span>Choose by Year</span>
                     {!isPro && <ProLockBadge />}
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => navigateWithTransition('/formulas')}
+                    className="px-4 sm:px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 whitespace-nowrap text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                  >
+                    Formula Sheet
+                  </button>
                 </div>
               </div>
 
