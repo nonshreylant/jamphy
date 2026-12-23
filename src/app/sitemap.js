@@ -1,11 +1,13 @@
 import { getSiteUrl } from "../lib/seo";
+import { getAllPyqSlugs } from "../lib/pyqPages";
 
 export default function sitemap() {
   const siteUrl = getSiteUrl();
   const now = new Date();
 
-  const routes = [
+  const coreRoutes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/pyq", priority: 0.95, changeFrequency: "weekly" },
     { path: "/questions", priority: 0.95, changeFrequency: "daily" },
     { path: "/formulas", priority: 0.9, changeFrequency: "weekly" },
     { path: "/analytics", priority: 0.85, changeFrequency: "weekly" },
@@ -18,7 +20,13 @@ export default function sitemap() {
     { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
   ];
 
-  return routes.map((r) => ({
+  const pyqRoutes = getAllPyqSlugs().map((slug) => ({
+    path: `/pyq/${slug}`,
+    priority: slug === "2026" || slug === "2025" || slug === "tifr-jest" ? 0.92 : 0.85,
+    changeFrequency: "monthly",
+  }));
+
+  return [...coreRoutes, ...pyqRoutes].map((r) => ({
     url: `${siteUrl}${r.path}`,
     lastModified: now,
     changeFrequency: r.changeFrequency,

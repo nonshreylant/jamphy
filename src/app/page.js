@@ -11,6 +11,7 @@ import GoalSettingsModal from "@/components/GoalSettingsModal";
 import InlineLofiPlayer from "../components/InlineLofiPlayer";
 import { useTransitionContext } from "../components/TransitionProvider";
 import { motion, AnimatePresence } from "framer-motion";
+import { PYQ_YEARS, SUBJECT_SLUGS } from "../lib/pyqPages";
 
 let hasLoadedSplash = false;
 
@@ -132,7 +133,7 @@ export default function IITJamPrepPlatform() {
         >
           <Image
             src="/jamphybetter.png"
-            alt="Jamphy Logo"
+            alt="Jamphy — IIT JAM Physics PYQs, Mock Tests and TIFR JEST Preparation"
             width={700}
             height={200}
             className="w-full max-w-[300px] sm:max-w-[520px] md:max-w-[700px] h-auto object-contain drop-shadow-2xl opacity-90"
@@ -164,6 +165,121 @@ export default function IITJamPrepPlatform() {
           </Link>
         </motion.div>
       </div>
+
+      {/* Quiet Below-the-Fold Archive & Index Footer (Preserves 100dvh Hero Above the Fold) */}
+      <footer className="relative z-10 w-full bg-zinc-950 border-t border-white/[0.07] text-zinc-400 font-sans">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 py-14 sm:py-20 space-y-12">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">
+              IIT JAM Physics · TIFR GS · JEST
+            </p>
+            <h1 className="text-xl sm:text-2xl font-light tracking-tight text-white/95">
+              Jamphy — IIT JAM Physics PYQs (2015–2026), CBT Mock Tests &amp; Formula Sheet
+            </h1>
+            <p className="text-sm font-light leading-relaxed text-zinc-400">
+              Practice 720 solved IIT JAM Physics previous year questions across all 7 syllabus
+              subjects with official MCQ, MSQ &amp; NAT marking, 106 curated TIFR GS &amp; JEST
+              advanced physics problems, 3-hour timed mock papers, a built-in scientific
+              calculator, and a complete revision formula sheet.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 pt-4 border-t border-white/[0.06] text-sm font-light">
+            <div className="space-y-3">
+              <h2 className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
+                Year-wise PYQ Papers
+              </h2>
+              <div className="flex flex-wrap gap-x-3.5 gap-y-2">
+                <Link href="/pyq" className="text-zinc-200 hover:text-white transition-colors">
+                  All Papers
+                </Link>
+                {PYQ_YEARS.map((year) => (
+                  <Link
+                    key={year}
+                    href={`/pyq/${year}`}
+                    className="text-zinc-400 hover:text-white transition-colors"
+                  >
+                    JAM {year}
+                  </Link>
+                ))}
+                <Link
+                  href="/pyq/tifr-jest"
+                  className="text-zinc-300 hover:text-white transition-colors"
+                >
+                  TIFR &amp; JEST
+                </Link>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <h2 className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
+                Subject-wise PYQ Bank
+              </h2>
+              <ul className="space-y-1.5">
+                {SUBJECT_SLUGS.map((sub) => (
+                  <li key={sub.slug}>
+                    <Link
+                      href={`/pyq/${sub.slug}`}
+                      className="text-zinc-400 hover:text-white transition-colors"
+                    >
+                      {sub.shortName}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <h2 className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
+                Study Tools &amp; Info
+              </h2>
+              <ul className="space-y-1.5">
+                <li>
+                  <Link href="/formulas" className="text-zinc-400 hover:text-white transition-colors">
+                    IIT JAM Physics Formula Sheet
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/analytics" className="text-zinc-400 hover:text-white transition-colors">
+                    Exam Weightage &amp; Analytics
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/sprint" className="text-zinc-400 hover:text-white transition-colors">
+                    Sprint Mode
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/tests" className="text-zinc-400 hover:text-white transition-colors">
+                    Mock Test History
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="text-zinc-400 hover:text-white transition-colors">
+                    About Jamphy
+                  </Link>
+                </li>
+                <li className="pt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
+                  <Link href="/contact" className="hover:text-zinc-300 transition-colors">
+                    Contact
+                  </Link>
+                  <Link href="/privacy" className="hover:text-zinc-300 transition-colors">
+                    Privacy
+                  </Link>
+                  <Link href="/terms" className="hover:text-zinc-300 transition-colors">
+                    Terms
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-600">
+            <span>© {new Date().getFullYear()} Jamphy. Built for IIT JAM, TIFR GS &amp; JEST Physics aspirants.</span>
+            <span>jamphy.com</span>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
