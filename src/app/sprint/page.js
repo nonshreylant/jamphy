@@ -425,7 +425,7 @@ export default function SprintMode() {
                   {!isPro && <ProLockBadge />}
                 </div>
                 <p className="text-xs text-zinc-500 mt-0.5">
-                  Raise difficulty by blending curated TIFR 2026/2025 & JEST 2024 problems into the sprint pool.
+                  Raise difficulty by blending curated TIFR 2027/2026/2025 & JEST 2024 problems into the sprint pool.
                 </p>
               </div>
               <button

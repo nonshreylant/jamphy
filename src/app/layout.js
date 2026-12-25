@@ -16,7 +16,7 @@ export const metadata = {
     template: "%s | Jamphy — IIT JAM Physics",
   },
   description:
-    "Practice 720+ solved IIT JAM Physics previous year questions (2015–2026) and 106 curated TIFR GS & JEST Physics questions with step-by-step LaTeX solutions, official 3-hour CBT mock tests, virtual scientific calculator, analytics, and complete formula sheets.",
+    "Practice 720+ solved IIT JAM Physics previous year questions (2015–2026) and 146 curated TIFR GS & JEST Physics questions with step-by-step LaTeX solutions, official 3-hour CBT mock tests, virtual scientific calculator, analytics, and complete formula sheets.",
   keywords: [
     "IIT JAM Physics",
     "IIT JAM Physics PYQ",
@@ -32,6 +32,7 @@ export const metadata = {
     "JEST Physics previous year questions",
     "JEST 2024 Physics solutions",
     "TIFR GS Physics previous year questions",
+    "TIFR 2027 Physics I-PhD solved paper",
     "TIFR 2026 Physics solved paper",
     "TIFR 2025 Physics solved paper",
     "IIT JAM Physics scientific calculator",
@@ -80,7 +81,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Jamphy — IIT JAM Physics PYQs (2015–2026) & TIFR/JEST Practice",
     description:
-      "720 IIT JAM Physics PYQs (2015–2026), 106 TIFR & JEST questions, 3-hour CBT mocks, formula sheets, and exam analytics.",
+      "720 IIT JAM Physics PYQs (2015–2026), 146 TIFR & JEST questions, 3-hour CBT mocks, formula sheets, and exam analytics.",
     images: ["/jamphybetter.png"],
   },
   icons: {
@@ -159,7 +160,7 @@ const structuredData = {
           name: "Does Jamphy include TIFR GS and JEST Physics previous year questions?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Jamphy includes a dedicated Advanced Questions section with 106 curated, IIT JAM-syllabus-aligned questions from TIFR GS 2026, TIFR GS 2025, and JEST 2024 with official keys and detailed derivations.",
+            text: "Yes. Jamphy includes a dedicated Advanced Questions section with 146 curated, IIT JAM-syllabus-aligned questions from TIFR GS 2027 I-PhD, TIFR GS 2026 I-PhD, TIFR GS 2025, and JEST 2024 with official keys and detailed derivations.",
           },
         },
         {

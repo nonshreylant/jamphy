@@ -7,7 +7,7 @@ import { PYQ_YEARS, SUBJECT_SLUGS } from "@/lib/pyqPages";
 export const metadata = {
   title: "IIT JAM Physics Previous Year Question Papers (2015–2026) & TIFR/JEST",
   description:
-    "Browse all 12 official IIT JAM Physics previous year question papers (2015–2026), chapter-wise PYQs across all 7 subjects, and 106 curated TIFR GS & JEST Physics questions.",
+    "Browse all 12 official IIT JAM Physics previous year question papers (2015–2026), chapter-wise PYQs across all 7 subjects, and 146 curated TIFR GS & JEST Physics questions.",
   alternates: { canonical: "/pyq" },
 };
 
@@ -119,7 +119,7 @@ export default function PyqArchiveHub() {
               TIFR GS (2026, 2025) &amp; JEST 2024 Physics Questions
             </div>
             <p className="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed">
-              {advancedQuestions.length} curated, IIT JAM-syllabus-aligned advanced physics problems from TIFR GS 2026 Integrated PhD, TIFR GS 2025 Section A, and JEST 2024 with official keys and step-by-step solutions.
+              {advancedQuestions.length} curated, IIT JAM-syllabus-aligned advanced physics problems from TIFR GS 2027 &amp; 2026 Integrated PhD, TIFR GS 2025 Section A, and JEST 2024 with official keys and step-by-step solutions.
             </p>
           </Link>
         </section>

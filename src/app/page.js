@@ -178,7 +178,7 @@ export default function IITJamPrepPlatform() {
             </h1>
             <p className="text-sm font-light leading-relaxed text-zinc-400">
               Practice 720 solved IIT JAM Physics previous year questions across all 7 syllabus
-              subjects with official MCQ, MSQ &amp; NAT marking, 106 curated TIFR GS &amp; JEST
+              subjects with official MCQ, MSQ &amp; NAT marking, 146 curated TIFR GS &amp; JEST
               advanced physics problems, 3-hour timed mock papers, a built-in scientific
               calculator, and a complete revision formula sheet.
             </p>

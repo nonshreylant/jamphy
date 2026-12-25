@@ -1468,7 +1468,7 @@ export default function IITJamPhysicsHub() {
                   </h2>
                   {selectedAdvanced && (
                     <span className="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-xs font-semibold tracking-wide text-indigo-200">
-                      TIFR 2026 · TIFR 2025 · JEST 2024
+                      TIFR 2027 · TIFR 2026 · TIFR 2025 · JEST 2024
                     </span>
                   )}
                 </div>

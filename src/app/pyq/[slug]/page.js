@@ -40,7 +40,7 @@ function getPageData(slug) {
       slug,
       title: "TIFR GS (2026, 2025) & JEST 2024 Physics Solved Questions",
       h1: "TIFR GS & JEST Physics Question Bank",
-      description: `Solve ${advancedQuestions.length} curated IIT JAM-syllabus-aligned advanced physics questions from TIFR GS 2026 Int-PhD, TIFR GS 2025 Section A, and JEST 2024 with official answer keys and solutions.`,
+      description: `Solve ${advancedQuestions.length} curated IIT JAM-syllabus-aligned advanced physics questions from TIFR GS 2027 & 2026 Int-PhD, TIFR GS 2025 Section A, and JEST 2024 with official answer keys and solutions.`,
       items: advancedQuestions,
     };
   }
