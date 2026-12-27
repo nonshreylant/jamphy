@@ -959,7 +959,13 @@ export default function IITJamPhysicsHub() {
 
   return (
     <div className="min-h-screen text-white overflow-x-hidden relative z-0">
-      <div className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/bgpicdarker.png')" }} />
+      <div
+        className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none transform-gpu"
+        style={{
+          backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/bgpicdarker.png')",
+          willChange: "transform",
+        }}
+      />
 
       <nav className="border-b border-white/10 bg-zinc-950/85 backdrop-blur-xl sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
@@ -1306,7 +1312,7 @@ export default function IITJamPhysicsHub() {
                         setSelectedType("All");
                         setSelectedDifficulty("All");
                       }}
-                      className="rounded-[20px] border border-white/10 bg-white/5 backdrop-blur-2xl p-4 text-left hover:bg-white/10 hover:border-white/20 sm:hover:-translate-y-1 active:scale-[0.99] hover:shadow-2xl transition-all duration-300 flex flex-col items-start group"
+                      className="rounded-[20px] border border-white/10 bg-white/[0.05] backdrop-blur-md transform-gpu isolate p-4 text-left hover:bg-white/10 hover:border-white/20 sm:hover:-translate-y-1 active:scale-[0.99] hover:shadow-2xl transition-[transform,background-color,border-color,box-shadow] duration-300 flex flex-col items-start group"
                     >
                       <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg mb-2 group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
                         {icons[subject.id]}
@@ -1338,7 +1344,7 @@ export default function IITJamPhysicsHub() {
                       setSelectedType("All");
                       setSelectedDifficulty("All");
                     }}
-                    className="rounded-[20px] border border-indigo-400/25 bg-indigo-500/[0.08] backdrop-blur-2xl p-4 text-left hover:bg-indigo-500/[0.14] hover:border-indigo-400/45 sm:hover:-translate-y-1 active:scale-[0.99] hover:shadow-2xl transition-all duration-300 flex flex-col items-start group"
+                    className="rounded-[20px] border border-indigo-400/25 bg-indigo-500/[0.08] backdrop-blur-md transform-gpu isolate p-4 text-left hover:bg-indigo-500/[0.14] hover:border-indigo-400/45 sm:hover:-translate-y-1 active:scale-[0.99] hover:shadow-2xl transition-[transform,background-color,border-color,box-shadow] duration-300 flex flex-col items-start group"
                   >
                     <div className="w-full flex items-center justify-between mb-2">
                       <div className="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-lg group-hover:scale-110 group-hover:bg-indigo-500/30 transition-all duration-300 text-indigo-200 shadow-lg">
@@ -1390,7 +1396,7 @@ export default function IITJamPhysicsHub() {
                           setSelectedType("All");
                         }
                       }}
-                      className="rounded-[20px] border border-white/10 bg-white/5 backdrop-blur-2xl p-4 text-left hover:bg-white/10 hover:border-white/20 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 flex flex-col items-start group cursor-pointer"
+                      className="rounded-[20px] border border-white/10 bg-white/[0.05] backdrop-blur-md transform-gpu isolate p-4 text-left hover:bg-white/10 hover:border-white/20 hover:-translate-y-1 hover:shadow-2xl transition-[transform,background-color,border-color,box-shadow] duration-300 flex flex-col items-start group cursor-pointer"
                     >
                       <div className="w-full flex items-center justify-between mb-2">
                         <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-base group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
