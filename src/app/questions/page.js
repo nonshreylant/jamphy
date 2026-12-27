@@ -1312,7 +1312,7 @@ export default function IITJamPhysicsHub() {
                         setSelectedType("All");
                         setSelectedDifficulty("All");
                       }}
-                      className="rounded-[20px] border border-white/10 bg-white/[0.05] backdrop-blur-md transform-gpu isolate p-4 text-left hover:bg-white/10 hover:border-white/20 sm:hover:-translate-y-1 active:scale-[0.99] hover:shadow-2xl transition-[transform,background-color,border-color,box-shadow] duration-300 flex flex-col items-start group"
+                      className="rounded-[20px] border border-white/10 bg-[#121218]/80 p-4 text-left hover:bg-[#1a1a24]/90 hover:border-white/20 sm:hover:-translate-y-1 active:scale-[0.99] transition-[transform,background-color,border-color] duration-200 flex flex-col items-start group"
                     >
                       <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg mb-2 group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
                         {icons[subject.id]}
@@ -1344,7 +1344,7 @@ export default function IITJamPhysicsHub() {
                       setSelectedType("All");
                       setSelectedDifficulty("All");
                     }}
-                    className="rounded-[20px] border border-indigo-400/25 bg-indigo-500/[0.08] backdrop-blur-md transform-gpu isolate p-4 text-left hover:bg-indigo-500/[0.14] hover:border-indigo-400/45 sm:hover:-translate-y-1 active:scale-[0.99] hover:shadow-2xl transition-[transform,background-color,border-color,box-shadow] duration-300 flex flex-col items-start group"
+                    className="rounded-[20px] border border-indigo-400/25 bg-[#16172d]/85 p-4 text-left hover:bg-[#1d1f3d]/95 hover:border-indigo-400/45 sm:hover:-translate-y-1 active:scale-[0.99] transition-[transform,background-color,border-color] duration-200 flex flex-col items-start group"
                   >
                     <div className="w-full flex items-center justify-between mb-2">
                       <div className="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-lg group-hover:scale-110 group-hover:bg-indigo-500/30 transition-all duration-300 text-indigo-200 shadow-lg">
@@ -1396,7 +1396,7 @@ export default function IITJamPhysicsHub() {
                           setSelectedType("All");
                         }
                       }}
-                      className="rounded-[20px] border border-white/10 bg-white/[0.05] backdrop-blur-md transform-gpu isolate p-4 text-left hover:bg-white/10 hover:border-white/20 hover:-translate-y-1 hover:shadow-2xl transition-[transform,background-color,border-color,box-shadow] duration-300 flex flex-col items-start group cursor-pointer"
+                      className="rounded-[20px] border border-white/10 bg-[#121218]/80 p-4 text-left hover:bg-[#1a1a24]/90 hover:border-white/20 hover:-translate-y-1 transition-[transform,background-color,border-color] duration-200 flex flex-col items-start group cursor-pointer"
                     >
                       <div className="w-full flex items-center justify-between mb-2">
                         <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-base group-hover:scale-110 group-hover:bg-white/20 transition-all duration-300 text-white shadow-lg">
