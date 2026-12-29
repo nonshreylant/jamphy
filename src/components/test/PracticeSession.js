@@ -371,7 +371,13 @@ export default function PracticeSession({
       );
 
     return (
-      <div className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-2xl flex flex-col items-center justify-start sm:justify-center p-4 sm:p-8 text-white font-sans overflow-y-auto">
+      <div
+        className="fixed inset-0 z-[100] bg-cover bg-center bg-no-repeat flex flex-col items-center justify-start sm:justify-center p-4 sm:p-8 text-white font-sans overflow-y-auto"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.66)), url('/bgpicdarker.png')",
+        }}
+      >
         <div className="w-full max-w-3xl flex flex-col my-6 sm:my-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-white/10">
             <div>
@@ -533,7 +539,13 @@ export default function PracticeSession({
 
   // ACTIVE PRACTICE SCREEN — 1-to-1 Twin of TestInterface Minimalist Glass UI over live bg image
   return (
-    <div className="fixed inset-0 z-[100] bg-black/95 sm:bg-black/30 backdrop-blur-xl flex flex-col h-[100dvh] text-white overflow-hidden font-sans">
+    <div
+      className="fixed inset-0 z-[100] bg-cover bg-center bg-no-repeat flex flex-col h-[100dvh] text-white overflow-hidden font-sans"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.64)), url('/bgpicdarker.png')",
+      }}
+    >
       {/* Top Bar */}
       <div className="h-14 sm:h-16 border-b border-zinc-800 bg-transparent flex items-center justify-between px-3 sm:px-6 md:px-10 shrink-0 gap-2">
         <div className="flex gap-4 md:gap-6 items-center min-w-0">

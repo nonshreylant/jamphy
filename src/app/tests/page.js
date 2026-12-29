@@ -220,21 +220,23 @@ export default function MyTestsPage() {
               priority
             />
           </Link>
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium tracking-wider uppercase text-zinc-300">
+          <span className="h-4 w-px bg-white/15 hidden sm:block" />
+          <span className="font-light tracking-[0.2em] text-xs uppercase text-zinc-400 hidden sm:block">
             My Tests
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           <Link
             href="/questions"
             onClick={(e) => {
               e.preventDefault();
               navigateWithTransition("/questions");
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium text-zinc-300 hover:text-white transition"
+            className="text-xs font-light tracking-wider uppercase text-zinc-400 hover:text-white transition hidden md:inline-flex items-center gap-1.5"
           >
-            ← Practice Hub
+            <span>Questions</span>
+            <span className="text-zinc-600">→</span>
           </Link>
           <InlineLofiPlayer />
           {session && <UserMenu session={session} />}
@@ -336,19 +338,22 @@ export default function MyTestsPage() {
 
   if (status === "unauthenticated") {
     return (
-      <div className="min-h-screen text-white relative z-0 flex flex-col">
+      <div className="min-h-screen text-white relative z-0 flex flex-col font-sans">
         {backdrop}
         {navbar}
         <div className="flex-1 flex items-center justify-center px-4 py-12">
-          <div className="w-full max-w-md rounded-[28px] border border-white/10 bg-zinc-950/85 backdrop-blur-2xl p-8 text-center shadow-2xl">
-            <h1 className="text-2xl font-bold text-white mb-2">Sign in to view My Tests</h1>
-            <p className="text-sm text-zinc-400 mb-6">
-              All your custom mocks, 3-hour full papers, and Live Room results are saved here automatically.
-            </p>
+          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-black/50 backdrop-blur-xl p-10 text-center space-y-6">
+            <div className="space-y-2">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">Test Archive</p>
+              <h1 className="text-2xl font-light tracking-wide text-white">Sign in to view My Tests</h1>
+              <p className="text-sm font-light text-zinc-400">
+                All your Practice Mode sets, custom mocks, 3-hour full papers, and Live Room results are saved here automatically.
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => signIn("google")}
-              className="w-full py-3.5 px-6 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition cursor-pointer"
+              className="w-full py-3 px-6 rounded-xl bg-white text-black font-medium text-xs uppercase tracking-[0.15em] hover:bg-zinc-200 transition cursor-pointer"
             >
               Sign in with Google
             </button>
@@ -359,22 +364,22 @@ export default function MyTestsPage() {
   }
 
   return (
-    <div className="min-h-screen text-white relative z-0 flex flex-col font-sans pb-20">
+    <div className="min-h-screen text-white relative z-0 flex flex-col font-sans pb-24">
       {backdrop}
       {navbar}
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-10 sm:pt-14 space-y-10">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500 mb-1.5">
-              Test Archive & Progress
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-8">
+          <div className="space-y-2">
+            <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-500">
+              Test Archive &amp; Progress
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-light tracking-wide text-white">
               My Tests
             </h1>
-            <p className="text-sm text-zinc-400 mt-1.5">
-              Revisit any completed mock test, inspect detailed solutions, track score progression, or retake to beat your best.
+            <p className="text-sm font-light text-zinc-400 max-w-xl">
+              Revisit any completed practice set or mock test, inspect detailed solutions, track score progression, or retake anytime.
             </p>
           </div>
           <Link
@@ -383,61 +388,63 @@ export default function MyTestsPage() {
               e.preventDefault();
               navigateWithTransition("/questions");
             }}
-            className="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-white text-black text-xs font-semibold uppercase tracking-[0.14em] hover:bg-zinc-200 transition shadow-lg"
+            className="self-start sm:self-auto px-6 py-2.5 rounded-xl bg-white text-black text-xs font-medium uppercase tracking-[0.16em] hover:bg-zinc-200 transition"
           >
             + New Test
           </Link>
-        </div>
+        </header>
 
-        {/* Summary KPI Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
-          <div className="rounded-2xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-4 sm:p-5">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
-              Tests Taken
+        {/* Minimalist Hairline KPI Strip */}
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 tabular-nums">
+          <div className="border-b border-white/10 pb-5">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 mb-2">
+              Sessions Saved
             </div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+            <div className="text-3xl sm:text-4xl font-light text-white">
               {stats.totalTests}
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-4 sm:p-5">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+          <div className="border-b border-white/10 pb-5">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 mb-2">
               Avg Accuracy
             </div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+            <div className="text-3xl sm:text-4xl font-light text-white">
               {stats.avgAccuracy}%
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-4 sm:p-5">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+          <div className="border-b border-white/10 pb-5">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 mb-2">
               Best Score
             </div>
-            <div className="text-2xl sm:text-3xl font-bold text-emerald-400 tabular-nums">
+            <div className="text-3xl sm:text-4xl font-light text-emerald-400">
               {stats.bestScorePct}%
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-4 sm:p-5">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1.5">
+          <div className="border-b border-white/10 pb-5">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 mb-2">
               Questions Attempted
             </div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+            <div className="text-3xl sm:text-4xl font-light text-white">
               {stats.totalAttempted}
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Score Progression Chart (visible when 2+ tests taken) */}
         {recentTrend.length >= 2 && (
-          <div className="rounded-[24px] border border-white/10 bg-zinc-950/75 backdrop-blur-xl p-5 sm:p-6 mb-8">
+          <section className="rounded-2xl border border-white/[0.08] bg-black/40 backdrop-blur-xl p-6">
             <div className="flex items-center justify-between gap-2 mb-5">
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">
-                  Score Progression (Last {recentTrend.length} Tests)
+                <h2 className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400">
+                  Score Progression (Last {recentTrend.length} Sessions)
                 </h2>
-                <p className="text-xs text-zinc-500 mt-0.5">
-                  Normalized percentage score across your recent tests
+                <p className="text-xs font-light text-zinc-500 mt-1">
+                  Normalized percentage score across your recent tests &amp; practice sets
                 </p>
               </div>
-              <span className="text-xs text-zinc-500 tabular-nums">Oldest → Latest</span>
+              <span className="text-[11px] font-light text-zinc-500 uppercase tracking-wider">
+                Oldest → Latest
+              </span>
             </div>
 
             <div className="flex items-end gap-2 sm:gap-3 h-32 pt-4">
@@ -447,33 +454,33 @@ export default function MyTestsPage() {
                   className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group min-w-0"
                   title={`${pt.title}: ${pt.rawMarks}/${pt.maxMarks} (${pt.scorePct}%)`}
                 >
-                  <span className="text-[10px] font-semibold text-zinc-400 group-hover:text-white tabular-nums transition">
+                  <span className="text-[10px] font-light text-zinc-400 group-hover:text-white tabular-nums transition">
                     {pt.scorePct}%
                   </span>
-                  <div className="w-full max-w-[36px] flex-1 bg-white/[0.05] rounded-t-lg flex items-end overflow-hidden border border-white/[0.06]">
+                  <div className="w-full max-w-[34px] flex-1 bg-white/[0.04] rounded-t-md flex items-end overflow-hidden border border-white/[0.06]">
                     <div
-                      className={`w-full rounded-t-md transition-all duration-500 ${
+                      className={`w-full rounded-t-sm transition-all duration-500 ${
                         pt.scorePct >= 60
-                          ? "bg-emerald-400/85 group-hover:bg-emerald-300"
+                          ? "bg-emerald-400/80 group-hover:bg-emerald-300"
                           : pt.scorePct >= 35
-                            ? "bg-white/80 group-hover:bg-white"
-                            : "bg-zinc-500/80 group-hover:bg-zinc-400"
+                            ? "bg-white/75 group-hover:bg-white"
+                            : "bg-zinc-500/75 group-hover:bg-zinc-400"
                       }`}
                       style={{ height: `${Math.max(8, pt.scorePct)}%` }}
                     />
                   </div>
-                  <span className="text-[10px] text-zinc-500 truncate max-w-full">
+                  <span className="text-[10px] font-light text-zinc-500 truncate max-w-full">
                     {pt.dateLabel}
                   </span>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        {/* Mode Filter Pills */}
+        {/* Mode Filter Tabs — clean minimalist underline tabs */}
         {tests.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-6">
+          <div className="flex flex-wrap gap-6 border-b border-white/10 pb-3">
             {[
               { id: "ALL", label: `All (${tests.length})` },
               {
@@ -497,10 +504,10 @@ export default function MyTestsPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setModeFilter(tab.id)}
-                className={`px-4 py-2 rounded-full text-xs font-medium border transition cursor-pointer ${
+                className={`text-xs sm:text-sm font-light tracking-wide transition pb-1.5 cursor-pointer ${
                   modeFilter === tab.id
-                    ? "bg-white text-black border-white font-semibold"
-                    : "bg-white/[0.04] border-white/10 text-zinc-400 hover:bg-white/[0.08] hover:text-white"
+                    ? "text-white border-b border-white"
+                    : "text-zinc-500 hover:text-zinc-300"
                 }`}
               >
                 {tab.label}
@@ -511,31 +518,27 @@ export default function MyTestsPage() {
 
         {/* Empty State */}
         {tests.length === 0 ? (
-          <div className="rounded-[28px] border border-white/10 bg-zinc-950/80 backdrop-blur-2xl p-10 sm:p-14 text-center">
-            <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-zinc-400">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 11l3 3L22 4" />
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-              </svg>
-            </div>
-            <h2 className="text-xl font-bold text-white mb-2">No saved tests yet</h2>
-            <p className="text-sm text-zinc-400 max-w-md mx-auto mb-7">
-              Once you submit any Custom Test, 3-Hour Official JAM Paper, or Live Room session, your complete scorecard and solutions will appear here automatically.
+          <div className="rounded-2xl border border-white/[0.08] bg-black/40 backdrop-blur-xl p-10 sm:p-14 text-center space-y-4">
+            <h2 className="text-xl font-light tracking-wide text-white">No saved sessions yet</h2>
+            <p className="text-sm font-light text-zinc-400 max-w-md mx-auto">
+              Once you finish any Practice Mode set, Custom Test, 3-Hour Official JAM Paper, or Live Room session, your complete scorecard and solutions will appear here automatically.
             </p>
-            <button
-              type="button"
-              onClick={() => navigateWithTransition("/questions")}
-              className="px-7 py-3 rounded-xl bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition cursor-pointer"
-            >
-              Create Your First Test →
-            </button>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => navigateWithTransition("/questions")}
+                className="px-7 py-3 rounded-xl bg-white text-black text-xs font-medium uppercase tracking-[0.16em] hover:bg-zinc-200 transition cursor-pointer"
+              >
+                Start Practicing →
+              </button>
+            </div>
           </div>
         ) : filteredTests.length === 0 ? (
-          <div className="rounded-2xl border border-white/10 bg-zinc-950/70 p-8 text-center text-sm text-zinc-400">
-            No tests found in this category yet.
+          <div className="py-12 text-center text-sm font-light text-zinc-500">
+            No sessions found in this category yet.
           </div>
         ) : (
-          <div className="space-y-3.5">
+          <div className="divide-y divide-white/[0.08]">
             {filteredTests.map((test) => {
               const modeInfo = MODE_LABELS[test.mode] || MODE_LABELS.CUSTOM;
               const scorePct =
@@ -545,38 +548,41 @@ export default function MyTestsPage() {
               return (
                 <div
                   key={test.id}
-                  className="rounded-2xl sm:rounded-3xl border border-white/10 bg-zinc-950/80 backdrop-blur-xl p-5 sm:p-6 hover:border-white/20 transition flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+                  className="py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 group"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <div className="flex flex-wrap items-center gap-2.5 mb-2">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full border text-[10px] font-semibold uppercase tracking-wider ${modeInfo.badge}`}
+                        className={`px-2.5 py-0.5 rounded-full border text-[10px] font-medium uppercase tracking-wider ${modeInfo.badge}`}
                       >
                         {modeInfo.label}
                       </span>
-                      <span className="text-xs text-zinc-500">
+                      <span className="text-xs font-light text-zinc-500">
                         {formatDateTime(test.createdAt)}
                       </span>
-                      <span className="text-xs text-zinc-600">·</span>
-                      <span className="text-xs text-zinc-400 tabular-nums">
+                      <span className="text-xs text-zinc-700">·</span>
+                      <span className="text-xs font-light text-zinc-400 tabular-nums">
                         {test.totalQs} Qs · {test.mode === "PRACTICE" || !test.durationMins ? "Untimed" : `${test.durationMins} min`}
                       </span>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-semibold text-white truncate mb-3">
+                    <h3 className="text-base sm:text-lg font-light tracking-wide text-white truncate mb-2.5 group-hover:text-zinc-100 transition">
                       {test.title}
                     </h3>
 
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-                      <div className="font-semibold text-white tabular-nums">
-                        Score:{" "}
-                        <span className="text-zinc-200">
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-light">
+                      <div className="text-zinc-400 tabular-nums">
+                        Score{" "}
+                        <span className="text-white font-normal ml-1">
                           {Number(test.rawMarks).toFixed(2).replace(/\.00$/, "")} / {test.maxMarks}
                         </span>
                         <span className="text-zinc-500 ml-1.5">({scorePct}%)</span>
                       </div>
                       <div className="text-zinc-400 tabular-nums">
-                        Accuracy: <span className="text-zinc-200 font-medium">{Math.round(test.accuracy || 0)}%</span>
+                        Accuracy{" "}
+                        <span className="text-zinc-200 font-normal ml-1">
+                          {Math.round(test.accuracy || 0)}%
+                        </span>
                       </div>
                       <div className="flex items-center gap-3 tabular-nums">
                         <span className="text-emerald-400">✓ {test.correct}</span>
@@ -591,14 +597,14 @@ export default function MyTestsPage() {
                     <button
                       type="button"
                       onClick={() => handleOpenReview(test)}
-                      className="px-4 py-2.5 rounded-xl bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-white text-black text-xs font-medium uppercase tracking-[0.12em] hover:bg-zinc-200 transition cursor-pointer"
                     >
-                      Review Result →
+                      Review →
                     </button>
                     <button
                       type="button"
                       onClick={() => handleStartRetake(test)}
-                      className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-200 text-xs font-medium transition cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-light uppercase tracking-[0.12em] transition cursor-pointer"
                     >
                       Retake
                     </button>
@@ -610,7 +616,7 @@ export default function MyTestsPage() {
                       title="Delete from history"
                       className="w-9 h-9 rounded-xl bg-white/[0.03] hover:bg-rose-500/15 border border-white/10 hover:border-rose-500/30 text-zinc-500 hover:text-rose-300 flex items-center justify-center transition disabled:opacity-40 cursor-pointer"
                     >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="3 6 5 6 21 6" />
                         <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
                         <path d="M10 11v6" />

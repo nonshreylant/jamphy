@@ -373,77 +373,77 @@ export default function RoomPage({ params }) {
   // Active Test & Results
   if (hasStarted && hasConfirmed) {
     if (submittedAnswers) {
-      return (
-        <div className="min-h-screen text-white relative z-0">
-          {backdrop}
-          {/* Live Room Standings Strip */}
-          <div className="border-b border-white/10 bg-zinc-950/85 backdrop-blur-xl px-4 sm:px-6 py-4">
-            <div className="max-w-6xl mx-auto">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">
-                    Live Room Standings
-                  </span>
-                </div>
-                <span className="text-xs text-zinc-500">Updates automatically</span>
+      const standingsBanner = (
+        <div className="border-b border-white/10 bg-black/40 backdrop-blur-xl px-4 sm:px-6 py-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400">
+                  Live Room Standings
+                </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                {sortedParticipants.map((p, idx) => (
-                  <div
-                    key={p.id}
-                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl border ${
-                      p.id === session?.user?.id
-                        ? "bg-white/[0.08] border-white/25"
-                        : "bg-white/[0.03] border-white/10"
+              <span className="text-xs font-light text-zinc-500">Updates automatically</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {sortedParticipants.map((p, idx) => (
+                <div
+                  key={p.id}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl border ${
+                    p.id === session?.user?.id
+                      ? "bg-white/[0.08] border-white/25"
+                      : "bg-white/[0.03] border-white/10"
+                  }`}
+                >
+                  <span className="text-xs font-light text-zinc-500 w-5 tabular-nums">#{idx + 1}</span>
+                  <div className="w-7 h-7 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-xs font-light text-white overflow-hidden shrink-0">
+                    {p.image ? (
+                      <img src={p.image} alt={p.name || "Player"} className="w-full h-full object-cover" />
+                    ) : (
+                      (p.name?.[0] || p.username?.[0] || "?").toUpperCase()
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-normal text-white truncate">
+                      {p.username || p.name}
+                    </div>
+                    <div className="text-[11px] font-light text-zinc-400 tabular-nums">
+                      {p.isFinished
+                        ? `${p.score || 0}/${testQuestions.length} correct`
+                        : `${p.progress || 0}/${testQuestions.length} answered`}
+                    </div>
+                  </div>
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${
+                      p.isFinished
+                        ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                        : "bg-white/[0.06] text-zinc-400 border border-white/10"
                     }`}
                   >
-                    <span className="text-xs font-bold text-zinc-500 w-5 tabular-nums">#{idx + 1}</span>
-                    <div className="w-7 h-7 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-xs font-semibold text-white overflow-hidden shrink-0">
-                      {p.image ? (
-                        <img src={p.image} alt={p.name || "Player"} className="w-full h-full object-cover" />
-                      ) : (
-                        (p.name?.[0] || p.username?.[0] || "?").toUpperCase()
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-semibold text-white truncate">
-                        {p.username || p.name}
-                      </div>
-                      <div className="text-[11px] text-zinc-400 tabular-nums">
-                        {p.isFinished
-                          ? `${p.score || 0}/${testQuestions.length} correct`
-                          : `${p.progress || 0}/${testQuestions.length} answered`}
-                      </div>
-                    </div>
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                        p.isFinished
-                          ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                          : "bg-white/[0.06] text-zinc-400 border border-white/10"
-                      }`}
-                    >
-                      {p.isFinished ? "Done" : "Live"}
-                    </span>
-                  </div>
-                ))}
-              </div>
+                    {p.isFinished ? "Done" : "Live"}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
-
-          <TestResult
-            questions={testQuestions}
-            answers={submittedAnswers}
-            config={room.config}
-            testMode="LIVE_ROOM"
-            onClose={() => router.push("/questions")}
-          />
         </div>
+      );
+
+      return (
+        <TestResult
+          questions={testQuestions}
+          answers={submittedAnswers}
+          config={room.config}
+          testMode="LIVE_ROOM"
+          topBanner={standingsBanner}
+          onClose={() => router.push("/questions")}
+        />
       );
     }
 
     return (
-      <div className="min-h-screen bg-black flex flex-col md:flex-row relative">
+      <div className="min-h-screen bg-transparent flex flex-col md:flex-row relative z-0">
+        {backdrop}
         {/* Mobile Live Progress Strip */}
         <div className="md:hidden sticky top-0 z-40 border-b border-white/10 bg-zinc-950/95 backdrop-blur-xl px-4 py-2 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs text-zinc-300 font-medium">
@@ -592,194 +592,192 @@ export default function RoomPage({ params }) {
         />
       )}
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="rounded-[28px] sm:rounded-[32px] border border-white/10 bg-zinc-950/80 backdrop-blur-2xl p-6 sm:p-9 md:p-11 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
-          {/* Lobby Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-start gap-4 pb-6 mb-7 border-b border-white/10">
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500 mb-1.5">
-                Multiplayer Mock Session
-              </div>
-              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2">
-                Live Study Room
-              </h1>
-              <p className="text-sm text-zinc-400">
-                {isHost
-                  ? "Invite friends below and start whenever everyone is ready."
-                  : "Waiting for the host to launch the session."}
-              </p>
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-20 space-y-10">
+        {/* Lobby Header — Open hairline aesthetic over live starry backdrop */}
+        <header className="flex flex-col sm:flex-row justify-between items-start gap-4 pb-8 border-b border-white/10">
+          <div className="space-y-2">
+            <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-500">
+              Multiplayer Mock Session
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-light tracking-wide text-white">
+              Live Study Room
+            </h1>
+            <p className="text-sm font-light text-zinc-400">
+              {isHost
+                ? "Invite friends below and start whenever everyone is ready."
+                : "Waiting for the host to launch the session."}
+            </p>
+          </div>
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 shrink-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-200">
+              Lobby Ready
+            </span>
+          </div>
+        </header>
+
+        {/* Session Configuration Summary */}
+        <section className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 tabular-nums">
+          <div className="border-b border-white/10 pb-4">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 mb-1.5">
+              Questions
             </div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] border border-white/10 shrink-0">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-200">
-                Lobby Ready
+            <div className="text-2xl font-light text-white">{questionCount} Qs</div>
+          </div>
+          <div className="border-b border-white/10 pb-4">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 mb-1.5">
+              Duration
+            </div>
+            <div className="text-2xl font-light text-white">
+              {roomConfig.duration || 30} min
+            </div>
+          </div>
+          <div className="border-b border-white/10 pb-4">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 mb-1.5">
+              Format
+            </div>
+            <div className="text-sm font-light text-zinc-200 truncate pt-1.5">
+              {Array.isArray(roomConfig.types) ? roomConfig.types.join(" · ") : "MCQ · MSQ · NAT"}
+            </div>
+          </div>
+          <div className="border-b border-white/10 pb-4">
+            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-500 mb-1.5">
+              Syllabus
+            </div>
+            <div className="text-sm font-light text-zinc-200 truncate pt-1.5" title={selectedSubjectNames.join(", ") || "Full Syllabus"}>
+              {roomConfig.syllabusMode === "specific"
+                ? selectedSubjectNames.length > 0
+                  ? `${selectedSubjectNames.length} ${selectedSubjectNames.length === 1 ? "Subject" : "Subjects"}`
+                  : "Custom Topics"
+                : "Full Syllabus"}
+            </div>
+          </div>
+        </section>
+
+        {/* Participants & Invite Grid */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Participants */}
+          <div className="rounded-2xl bg-black/40 backdrop-blur-xl border border-white/[0.08] p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-[11px] font-medium text-zinc-400 uppercase tracking-[0.2em]">
+                Participants
+              </h3>
+              <span className="text-xs font-light text-zinc-400 tabular-nums">
+                {participants.length} joined
               </span>
             </div>
-          </div>
-
-          {/* Session Configuration Summary */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-            <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5">
-              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1">
-                Questions
-              </div>
-              <div className="text-lg font-bold text-white tabular-nums">{questionCount} Qs</div>
-            </div>
-            <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5">
-              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1">
-                Duration
-              </div>
-              <div className="text-lg font-bold text-white tabular-nums">
-                {roomConfig.duration || 30} min
-              </div>
-            </div>
-            <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5">
-              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1">
-                Format
-              </div>
-              <div className="text-sm font-semibold text-zinc-200 truncate pt-1">
-                {Array.isArray(roomConfig.types) ? roomConfig.types.join(" · ") : "MCQ · MSQ · NAT"}
-              </div>
-            </div>
-            <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5">
-              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1">
-                Syllabus
-              </div>
-              <div className="text-sm font-semibold text-zinc-200 truncate pt-1" title={selectedSubjectNames.join(", ") || "Full Syllabus"}>
-                {roomConfig.syllabusMode === "specific"
-                  ? selectedSubjectNames.length > 0
-                    ? `${selectedSubjectNames.length} ${selectedSubjectNames.length === 1 ? "Subject" : "Subjects"}`
-                    : "Custom Topics"
-                  : "Full Syllabus"}
-              </div>
-            </div>
-          </div>
-
-          {/* Participants & Invite Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-9">
-            {/* Participants */}
-            <div className="rounded-2xl bg-white/[0.02] border border-white/[0.08] p-5">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-[0.14em]">
-                  Participants
-                </h3>
-                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold text-zinc-300 tabular-nums">
-                  {participants.length} joined
-                </span>
-              </div>
-              <div className="space-y-2.5">
-                {participants.map((p) => (
-                  <div
-                    key={p.id}
-                    className="flex items-center gap-3 bg-white/[0.03] p-3 rounded-xl border border-white/[0.07]"
-                  >
-                    <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center font-semibold text-sm text-white overflow-hidden border border-white/15 shrink-0">
-                      {p.image ? (
-                        <img src={p.image} alt={p.name || "Player"} className="w-full h-full object-cover" />
-                      ) : (
-                        (p.name?.[0] || p.username?.[0] || "?").toUpperCase()
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-sm text-white truncate">
-                        {p.name || p.username}
-                      </div>
-                      <div className="text-xs text-zinc-500 truncate">
-                        @{p.username || "member"}
-                      </div>
-                    </div>
-                    {p.id === room.hostId && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-semibold uppercase tracking-wider text-zinc-200">
-                        Host
-                      </span>
+            <div className="divide-y divide-white/[0.06]">
+              {participants.map((p) => (
+                <div
+                  key={p.id}
+                  className="flex items-center gap-3 py-3"
+                >
+                  <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center font-light text-sm text-white overflow-hidden border border-white/15 shrink-0">
+                    {p.image ? (
+                      <img src={p.image} alt={p.name || "Player"} className="w-full h-full object-cover" />
+                    ) : (
+                      (p.name?.[0] || p.username?.[0] || "?").toUpperCase()
                     )}
                   </div>
-                ))}
+                  <div className="min-w-0 flex-1">
+                    <div className="font-normal text-sm text-white truncate">
+                      {p.name || p.username}
+                    </div>
+                    <div className="text-xs font-light text-zinc-500 truncate">
+                      @{p.username || "member"}
+                    </div>
+                  </div>
+                  {p.id === room.hostId && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-medium uppercase tracking-wider text-zinc-300">
+                      Host
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Invite Controls */}
+          <div className="space-y-4">
+            <div className="rounded-2xl bg-black/40 backdrop-blur-xl border border-white/[0.08] p-6">
+              <h3 className="text-[11px] font-medium text-zinc-400 uppercase tracking-[0.2em] mb-3">
+                Invite by Link
+              </h3>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  readOnly
+                  value={inviteLink}
+                  className="flex-1 min-w-0 bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-light text-zinc-300 focus:outline-none truncate"
+                />
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className={`px-4 py-2.5 text-xs font-medium rounded-xl border transition shrink-0 cursor-pointer ${
+                    copiedLink
+                      ? "bg-emerald-500/15 border-emerald-500/35 text-emerald-300"
+                      : "bg-white/[0.07] hover:bg-white hover:text-black border-white/10 text-zinc-200"
+                  }`}
+                >
+                  {copiedLink ? "Copied ✓" : "Copy"}
+                </button>
               </div>
             </div>
 
-            {/* Invite Controls */}
-            <div className="space-y-4">
-              <div className="rounded-2xl bg-white/[0.02] border border-white/[0.08] p-5">
-                <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-[0.14em] mb-3">
-                  Invite by Link
-                </h3>
+            <div className="rounded-2xl bg-black/40 backdrop-blur-xl border border-white/[0.08] p-6">
+              <h3 className="text-[11px] font-medium text-zinc-400 uppercase tracking-[0.2em] mb-3">
+                Invite by Username
+              </h3>
+              <form onSubmit={handleInvite} className="flex flex-col gap-2.5">
                 <div className="flex gap-2">
                   <input
                     type="text"
-                    readOnly
-                    value={inviteLink}
-                    className="flex-1 min-w-0 bg-zinc-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-zinc-300 focus:outline-none truncate"
+                    value={inviteUsername}
+                    onChange={(e) => setInviteUsername(e.target.value)}
+                    placeholder="Enter Jamphy username"
+                    className="flex-1 min-w-0 bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-light text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 transition"
                   />
                   <button
-                    type="button"
-                    onClick={handleCopyLink}
-                    className={`px-4 py-2.5 text-xs font-semibold rounded-xl border transition shrink-0 cursor-pointer ${
-                      copiedLink
-                        ? "bg-emerald-500/15 border-emerald-500/35 text-emerald-300"
-                        : "bg-white/[0.07] hover:bg-white hover:text-black border-white/10 text-zinc-200"
-                    }`}
+                    type="submit"
+                    disabled={isInviting || !inviteUsername.trim()}
+                    className="px-4 py-2.5 bg-white text-black text-xs font-medium uppercase tracking-wider rounded-xl hover:bg-zinc-200 transition disabled:opacity-40 shrink-0 cursor-pointer"
                   >
-                    {copiedLink ? "Copied ✓" : "Copy"}
+                    {isInviting ? "..." : "Invite"}
                   </button>
                 </div>
-              </div>
-
-              <div className="rounded-2xl bg-white/[0.02] border border-white/[0.08] p-5">
-                <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-[0.14em] mb-3">
-                  Invite by Username
-                </h3>
-                <form onSubmit={handleInvite} className="flex flex-col gap-2.5">
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={inviteUsername}
-                      onChange={(e) => setInviteUsername(e.target.value)}
-                      placeholder="Enter Jamphy username"
-                      className="flex-1 min-w-0 bg-zinc-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 transition"
-                    />
-                    <button
-                      type="submit"
-                      disabled={isInviting || !inviteUsername.trim()}
-                      className="px-4 py-2.5 bg-white text-black text-xs font-semibold rounded-xl hover:bg-zinc-200 transition disabled:opacity-40 shrink-0 cursor-pointer"
-                    >
-                      {isInviting ? "..." : "Invite"}
-                    </button>
+                {inviteStatus.text && (
+                  <div
+                    className={`text-xs font-light px-3 py-1.5 rounded-lg border ${
+                      inviteStatus.type === "success"
+                        ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-300"
+                        : "bg-rose-500/10 border-rose-500/25 text-rose-300"
+                    }`}
+                  >
+                    {inviteStatus.text}
                   </div>
-                  {inviteStatus.text && (
-                    <div
-                      className={`text-xs font-medium px-3 py-1.5 rounded-lg border ${
-                        inviteStatus.type === "success"
-                          ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-300"
-                          : "bg-rose-500/10 border-rose-500/25 text-rose-300"
-                      }`}
-                    >
-                      {inviteStatus.text}
-                    </div>
-                  )}
-                </form>
-              </div>
+                )}
+              </form>
             </div>
           </div>
+        </section>
 
-          {/* Host Launch Controls */}
-          <div className="border-t border-white/10 pt-7 flex flex-col items-center">
-            {isHost ? (
-              <button
-                type="button"
-                onClick={handleStart}
-                disabled={isStarting}
-                className="w-full sm:w-auto px-10 py-3.5 bg-white text-black font-semibold text-sm sm:text-base tracking-wide rounded-xl hover:bg-zinc-200 transition shadow-xl disabled:opacity-50 cursor-pointer"
-              >
-                {isStarting ? "Starting Session..." : "Start Live Session →"}
-              </button>
-            ) : (
-              <div className="text-zinc-400 text-sm font-medium flex items-center justify-center gap-2.5 py-2">
-                <div className="w-4 h-4 border border-white/20 border-t-white rounded-full animate-spin" />
-                <span>Waiting for host to start the session...</span>
-              </div>
-            )}
-          </div>
+        {/* Host Launch Controls */}
+        <div className="border-t border-white/10 pt-8 flex flex-col items-center">
+          {isHost ? (
+            <button
+              type="button"
+              onClick={handleStart}
+              disabled={isStarting}
+              className="w-full sm:w-auto px-10 py-3.5 bg-white text-black font-medium text-xs uppercase tracking-[0.2em] rounded-xl hover:bg-zinc-200 transition disabled:opacity-50 cursor-pointer"
+            >
+              {isStarting ? "Starting Session..." : "Start Live Session →"}
+            </button>
+          ) : (
+            <div className="text-zinc-400 text-sm font-light flex items-center justify-center gap-2.5 py-2">
+              <div className="w-4 h-4 border border-white/20 border-t-white rounded-full animate-spin" />
+              <span>Waiting for host to start the session...</span>
+            </div>
+          )}
         </div>
       </main>
     </div>

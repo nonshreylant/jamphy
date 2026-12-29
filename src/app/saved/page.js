@@ -884,8 +884,12 @@ export default function IITJamPhysicsHub() {
 
   if (status === "loading" || !mounted) {
     return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="w-10 h-10 border border-white/20 border-t-white rounded-full animate-spin"></div>
+      <div className="min-h-screen bg-transparent text-white flex items-center justify-center relative z-0">
+        <div
+          className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none"
+          style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.66)), url('/bgpicdarker.png')" }}
+        />
+        <div className="w-8 h-8 border border-white/20 border-t-white rounded-full animate-spin"></div>
       </div>
     );
   }

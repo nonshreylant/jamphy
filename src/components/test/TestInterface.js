@@ -167,16 +167,28 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
 
   if (!questions || questions.length === 0) {
     return (
-      <div className="fixed inset-0 z-[100] bg-black/40 backdrop-blur-3xl flex flex-col items-center justify-center h-[100dvh] text-white">
+      <div
+        className="fixed inset-0 z-[100] bg-cover bg-center bg-no-repeat flex flex-col items-center justify-center h-[100dvh] text-white"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.66)), url('/bgpicdarker.png')",
+        }}
+      >
         <p className="text-zinc-400 font-light">No questions available to display.</p>
-        <button onClick={() => window.location.reload()} className="mt-4 px-4 py-2 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition">Go Back</button>
+        <button onClick={() => window.location.reload()} className="mt-4 px-4 py-2 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition cursor-pointer">Go Back</button>
       </div>
     );
   }
 
   if (!activeQuestion) {
     return (
-      <div className="fixed inset-0 z-[100] bg-black/40 backdrop-blur-3xl flex flex-col items-center justify-center h-[100dvh] text-white">
+      <div
+        className="fixed inset-0 z-[100] bg-cover bg-center bg-no-repeat flex flex-col items-center justify-center h-[100dvh] text-white"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.66)), url('/bgpicdarker.png')",
+        }}
+      >
         <div className="w-8 h-8 border border-white/20 border-t-white rounded-full animate-spin mb-4"></div>
         <p className="text-zinc-400 font-light tracking-wide">Loading question...</p>
       </div>
@@ -184,7 +196,13 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
   }
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/95 sm:bg-black/30 backdrop-blur-xl flex flex-col h-[100dvh] text-white overflow-hidden font-sans">
+    <div
+      className="fixed inset-0 z-[100] bg-cover bg-center bg-no-repeat flex flex-col h-[100dvh] text-white overflow-hidden font-sans"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.64)), url('/bgpicdarker.png')",
+      }}
+    >
       
       {/* Top Bar */}
       <div className="h-14 sm:h-16 border-b border-zinc-800 bg-transparent flex items-center justify-between px-3 sm:px-6 md:px-10 shrink-0 gap-2">
@@ -295,10 +313,10 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
             <MathText>{activeQuestion.question}</MathText>
           </div>
 
-          {(activeQuestion.questionImage || activeQuestion.image) && (
+          {(activeQuestion.questionImage || activeQuestion.imageUrl || activeQuestion.image) && (
             <div className="mb-8 sm:mb-12">
               <img 
-                src={activeQuestion.questionImage || activeQuestion.image} 
+                src={activeQuestion.questionImage || activeQuestion.imageUrl || activeQuestion.image} 
                 alt="Question" 
                 className="max-h-[320px] sm:max-h-[400px] max-w-full w-auto rounded-xl border border-zinc-800"
               />

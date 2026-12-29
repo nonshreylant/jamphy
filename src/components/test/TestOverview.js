@@ -43,7 +43,13 @@ export default function TestOverview({
 
   if (countdown !== null) {
     return (
-      <div className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-3xl flex items-center justify-center">
+      <div
+        className="fixed inset-0 z-[200] bg-cover bg-center bg-no-repeat flex items-center justify-center"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.66)), url('/bgpicdarker.png')",
+        }}
+      >
         <div className="text-[120px] md:text-[220px] font-light text-white animate-pulse">
           {countdown > 0 ? countdown : "GO!"}
         </div>
@@ -99,7 +105,13 @@ export default function TestOverview({
   ].filter(Boolean);
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-2xl flex flex-col items-center justify-center p-4 sm:p-6 text-white font-sans overflow-y-auto">
+    <div
+      className="fixed inset-0 z-[100] bg-cover bg-center bg-no-repeat flex flex-col items-center justify-center p-4 sm:p-6 text-white font-sans overflow-y-auto"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.68)), url('/bgpicdarker.png')",
+      }}
+    >
       <div className="w-full max-w-2xl flex flex-col items-center text-center my-6">
         <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-400 mb-2">
           {isFullPaper ? "Official IIT JAM CBT Simulation" : "Custom Mock Exam"}

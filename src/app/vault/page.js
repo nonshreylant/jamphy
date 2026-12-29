@@ -185,26 +185,24 @@ export default function VaultPage() {
 
   if (testState === "active") {
     return (
-      <div className="bg-black min-h-screen">
-        <TestInterface
-          questions={dueQuestions}
-          durationMins={dueQuestions.length * 3}
-          onSubmit={handleSubmit}
-        />
-      </div>
+      <TestInterface
+        questions={dueQuestions}
+        durationMins={dueQuestions.length * 3}
+        testTitle="Mistakes Vault Review"
+        onSubmit={handleSubmit}
+      />
     );
   }
 
   if (testState === "result") {
     return (
-      <div className="bg-black min-h-screen">
-        <TestResult
-          questions={dueQuestions}
-          answers={answers}
-          saveToHistory={false}
-          onClose={handleClose}
-        />
-      </div>
+      <TestResult
+        questions={dueQuestions}
+        answers={answers}
+        saveToHistory={false}
+        closeLabel="← Back to Vault"
+        onClose={handleClose}
+      />
     );
   }
 

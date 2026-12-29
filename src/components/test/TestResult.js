@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import MathText from "../MathText";
 import { syllabus } from "../../data/syllabus";
 
@@ -99,6 +100,7 @@ export default function TestResult({
   saveToHistory = true,
   closeLabel = "← Return to Practice",
   onRetake = null,
+  topBanner = null,
   onClose,
 }) {
   const [filter, setFilter] = useState("all");
@@ -323,24 +325,91 @@ export default function TestResult({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const isPracticeMode = testMode === "PRACTICE";
+  const headingText = isHistoryView
+    ? isPracticeMode
+      ? "Practice Set Review"
+      : "Test Review"
+    : "Test Submitted";
+
   return (
-    <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-2xl flex flex-col items-center p-4 sm:p-6 overflow-y-auto font-sans text-white">
+    <div className="fixed inset-0 z-[100] overflow-y-auto font-sans text-white">
+      {/* Consistent Jamphy Starry Backdrop */}
+      <div
+        className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.66)), url('/bgpicdarker.png')",
+        }}
+      />
+
+      {/* Minimalist Top Bar matching Jamphy pages */}
+      <nav className="sticky top-0 z-20 border-b border-white/10 bg-zinc-950/75 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <button
+              type="button"
+              onClick={onClose}
+              className="shrink-0 cursor-pointer focus:outline-none"
+              aria-label="Close Review"
+            >
+              <Image
+                src="/jamphy2sized.png"
+                alt="Jamphy"
+                width={148}
+                height={40}
+                className="h-auto w-24 sm:w-32 object-contain shrink-0"
+                priority
+              />
+            </button>
+            <span className="h-4 w-px bg-white/15 hidden sm:block" />
+            <span className="font-light tracking-[0.2em] text-xs uppercase text-zinc-400 hidden sm:block truncate">
+              {headingText}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            {isHistoryView && onRetake && (
+              <button
+                type="button"
+                onClick={onRetake}
+                className="text-xs font-light tracking-wider uppercase text-zinc-300 hover:text-white transition cursor-pointer"
+              >
+                {isPracticeMode ? "Retake Untimed" : "Retake"}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="text-xs font-light tracking-wider uppercase text-zinc-400 hover:text-white transition cursor-pointer"
+            >
+              {closeLabel}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {topBanner}
+
+      <div className="w-full flex flex-col items-center px-4 sm:px-6 pb-20">
       <div className="w-full max-w-4xl my-8 sm:my-12 flex flex-col items-center">
         <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
-          <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-500">
+          <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-400">
             {deriveTestTitle(config, testMode, questions.length)}
           </p>
           {savedToHistory && !isHistoryView && (
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold tracking-wide">
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-medium tracking-wide">
               Saved to My Tests ✓
             </span>
           )}
         </div>
-        <h1 className="text-4xl sm:text-5xl font-light tracking-wide mb-3 text-center">
-          Test Submitted
+        <h1 className="text-3xl sm:text-5xl font-light tracking-wide mb-3 text-center text-white">
+          {headingText}
         </h1>
         <p className="text-zinc-400 mb-10 font-light text-xs sm:text-sm text-center max-w-2xl leading-relaxed">
-          Section-A (MCQ): +1/−⅓ &amp; +2/−⅔ · Section-B (MSQ): +2 (no negative, no partial credit) · Section-C (NAT): +1/+2 (no negative) · Unattempted: 0
+          {isPracticeMode
+            ? "Untimed Randomized Practice · Expand any question below to inspect your response and the step-by-step solution."
+            : "Section-A (MCQ): +1/−⅓ & +2/−⅔ · Section-B (MSQ): +2 (no negative, no partial credit) · Section-C (NAT): +1/+2 (no negative) · Unattempted: 0"}
         </p>
 
         {/* Official JAM Score + Question Counts */}
@@ -531,12 +600,12 @@ export default function TestResult({
                         <MathText>{q.question}</MathText>
                       </div>
 
-                      {(q.questionImage || q.image) && (
+                      {(q.questionImage || q.imageUrl || q.image) && (
                         <div>
                           <img
-                            src={q.questionImage || q.image}
+                            src={q.questionImage || q.imageUrl || q.image}
                             alt="Question diagram"
-                            className="max-h-[300px] max-w-full w-auto rounded-xl border border-white/10"
+                            className="max-h-[320px] max-w-full w-auto rounded-xl border border-white/10"
                           />
                         </div>
                       )}
@@ -614,7 +683,7 @@ export default function TestResult({
                                     <img
                                       src={optImg}
                                       alt={`Option ${String.fromCharCode(65 + optIndex)}`}
-                                      className="max-h-32 w-auto rounded-lg border border-white/10 bg-white p-1"
+                                      className="max-h-36 w-auto rounded-lg border border-white/10"
                                     />
                                   )}
                                 </div>
@@ -669,6 +738,7 @@ export default function TestResult({
             </Link>
           )}
         </div>
+      </div>
       </div>
     </div>
   );
