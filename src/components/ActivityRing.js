@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { motion, useSpring, useTransform } from "framer-motion";
 
-export default function ActivityRing({ percentage = 0, size = 120, strokeWidth = 10, color = "#0a84ff", onClick }) {
+export default function ActivityRing({ percentage = 0, size = 120, strokeWidth = 6, onClick }) {
   const [isClient, setIsClient] = useState(false);
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
@@ -28,17 +28,15 @@ export default function ActivityRing({ percentage = 0, size = 120, strokeWidth =
   );
 
   const isComplete = percentage >= 100;
+  const strokeColor = isComplete ? "#34d399" : "#ffffff";
 
   return (
     <div
       onClick={onClick}
-      className={`relative flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${
-        isComplete ? "animate-pulse-slow" : ""
-      }`}
+      className="relative flex items-center justify-center cursor-pointer transition-transform hover:scale-[1.03]"
       style={{
         width: size,
         height: size,
-        filter: `drop-shadow(0 0 8px ${color}66)`,
       }}
     >
       <svg width={size} height={size} className="transform -rotate-90">
@@ -48,7 +46,7 @@ export default function ActivityRing({ percentage = 0, size = 120, strokeWidth =
           cy={size / 2}
           r={radius}
           fill="transparent"
-          stroke="#3f3f46" // zinc-700
+          stroke="rgba(255, 255, 255, 0.1)"
           strokeWidth={strokeWidth}
         />
         {/* Foreground Circle */}
@@ -58,7 +56,7 @@ export default function ActivityRing({ percentage = 0, size = 120, strokeWidth =
             cy={size / 2}
             r={radius}
             fill="transparent"
-            stroke="#0a84ff"
+            stroke={strokeColor}
             strokeWidth={strokeWidth}
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
@@ -67,10 +65,10 @@ export default function ActivityRing({ percentage = 0, size = 120, strokeWidth =
         )}
       </svg>
       <div className="absolute flex flex-col items-center justify-center text-center">
-        <span className="text-2xl font-bold text-white leading-none">
+        <span className="text-2xl font-light text-white leading-none tabular-nums">
           {Math.round(percentage)}%
         </span>
-        <span className="text-[12px] text-zinc-400 font-light tracking-wide">
+        <span className="text-[10px] text-zinc-500 font-medium uppercase tracking-[0.2em] mt-1">
           Goal
         </span>
       </div>
