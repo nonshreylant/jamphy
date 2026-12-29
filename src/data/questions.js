@@ -8560,11 +8560,11 @@ For a pseudovector $\mathbf{L}$:
 
 Let's apply this to the two cases:
 * **Case (i): Angular momentum parallel to the mirror.** Since parallel components reverse, the mirror image of the angular momentum vector will point in the exact opposite direction (anti-parallel) to the physical vector.
-* **Case (ii): Angular momentum perpendicular to the mirror.** Since the perpendicular component is unchanged ($L_z \to L_z$), the mirror image of the angular momentum vector will point in the *same* spatial direction as the physical vector. For example, if the object's vector points toward the mirror ($+z$), the image's vector also points toward the $+z$ direction (which visually means it points away from the mirror surface towards the viewer).
+* **Case (ii): Angular momentum perpendicular to the mirror.** Since the perpendicular component is unchanged ($L_z \to L_z$), the mirror image of the angular momentum vector points in the *same* spatial direction as the physical vector (both pointing left: solid $\leftarrow$, dashed $\leftarrow$).
 
-Option A correctly illustrates these pseudovector reflection rules.`,
+Option B correctly illustrates these pseudovector reflection rules.`,
 
-    correctAnswer: 0,
+    correctAnswer: 1,
   },
 
   {
