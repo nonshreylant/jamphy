@@ -13354,7 +13354,7 @@ Rounding to two decimal places, we get $n \approx 1.01$.`,
       String.raw`Momentum, Energy`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/6_21.png",
+    questionImage: "/images/6_21.png",
 
     detailedSolution: String.raw`The given figure shows a conventional flat band energy diagram for a semiconductor.
 In such diagrams, the vertical axis ($Y$) represents the electron energy ($E$), showing energy levels such as the conduction band edge ($E_C$), valence band edge ($E_V$), and sometimes the Fermi level ($E_F$).
@@ -13384,9 +13384,9 @@ Therefore, $Y$ is Energy and $X$ is Distance.`,
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/7a_21.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/7b_21.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/7c_21.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/7d_21.png"],
+    optionImages: ["/images/7a_21.png","/images/7b_21.png","/images/7c_21.png","/images/7d_21.png"],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/7_21.png",
+    questionImage: "/images/7_21.png",
 
     detailedSolution: String.raw`The given circuit is a precision half-wave rectifier (also known as a super diode circuit).
 Let's analyze the operation based on the input voltage $V_i$:
@@ -13660,7 +13660,7 @@ Therefore, the solution represents an ellipse. This corresponds to option (A)[ci
       String.raw`$l_1 = l_3 > l_2$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/14_21.png",
+    questionImage: "/images/14_21.png",
 
     detailedSolution: String.raw`According to Fermat's principle of extremum path, the optical path length between an object point and its corresponding image point must be stationary. For a perfect imaging system (like an ideal lens forming a point image from a point object), all rays originating from the object point that converge to the image point traverse the exact same optical path length. 
 The physical distance for ray 2 is the shortest, but it travels through the thickest part of the glass lens (which has a higher refractive index than air), slowing it down. Ray 1 and Ray 3 travel a longer physical distance in air but pass through a thinner section of the lens. These effects exactly compensate for each other to ensure the optical path length (physical distance $\times$ refractive index) is equal for all paths.
@@ -13729,7 +13729,7 @@ Therefore, the velocity in the $S'$ frame is $\left(-\frac{V\pi}{2}, -V\right)$.
       String.raw`$\bar{A}$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/16_21.png",
+    questionImage: "/images/16_21.png",
 
     detailedSolution: String.raw`The circuit consists of three XNOR (exclusive-NOR) gates connected in cascade. An XNOR gate produces a HIGH (1) output if both inputs are the same, and a LOW (0) output if they are different. It is logically equivalent to an XOR gate followed by a NOT gate. Let $\odot$ denote the XNOR operation.
 The Boolean expression for an XNOR gate is $A \odot B = AB + \bar{A}\bar{B}$. Alternatively, $A \odot B = \overline{A \oplus B}$.
@@ -13766,7 +13766,7 @@ The final output Y is $\bar{A}$. This matches option (D)[cite: 1].`,
       String.raw`Zero`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/17_21.png",
+    questionImage: "/images/17_21.png",
 
     detailedSolution: String.raw`We can find the enclosed charge using the differential form of Gauss's Law:
 $$\nabla \cdot \vec{E} = \frac{\rho}{\epsilon_0}$$
@@ -13807,7 +13807,7 @@ This matches option (A)[cite: 1].`,
       String.raw`$\frac{1}{4\pi\epsilon_0} \frac{qa}{r^2} (1 - \sqrt{3})$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/18_21.png",
+    questionImage: "/images/18_21.png",
 
     detailedSolution: String.raw`The given charge configuration has zero net monopole moment ($Q_{total} = q + q - q - q = 0$). Therefore, the leading non-vanishing term in the multipole expansion is the dipole moment.
 The potential of a dipole $\vec{p}$ at a position vector $\vec{r}$ is given by:
@@ -14046,9 +14046,9 @@ This matches option (A)[cite: 1].`,
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/24a_21.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/24b_21.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/24c_21.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/24d_21.png"],
+    optionImages: ["/images/24a_21.png","/images/24b_21.png","/images/24c_21.png","/images/24d_21.png"],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/24_21.png",
+    questionImage: "/images/24_21.png",
 
     detailedSolution: String.raw`The given figure shows the space charge density $\rho(x)$ for a linearly graded $pn$ junction. In the depletion region (from $-\frac{W}{2}$ to $\frac{W}{2}$), the charge density varies linearly with position.
 We can express the charge density as $\rho(x) = ax$ for $-\frac{W}{2} \le x \le \frac{W}{2}$, where $a$ is a positive constant (the charge gradient).
@@ -14087,7 +14087,7 @@ Comparing this parabolic shape with the given options, graph (A) shows exactly t
       String.raw`$\sqrt{\frac{E}{7k}}$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/25_21.png",
+    questionImage: "/images/25_21.png",
 
     detailedSolution: String.raw`**1. Analyze the initial state:**
 The mass $2m$ has kinetic energy $E$. Let its initial velocity be $v$.
@@ -14399,7 +14399,7 @@ Therefore, the correct statements are (A) and (B)[cite: 1].`,
       String.raw`$I_0 = 10\text{ W/m}^2; I_p = 20\text{ W/m}^2$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/33_21.png",
+    questionImage: "/images/33_21.png",
 
     detailedSolution: String.raw`When the mixed beam passes through a polarizer, the transmitted intensity consists of two parts:
 1.  **Unpolarized component:** A polarizer transmits exactly half of the unpolarized intensity, regardless of its orientation. Transmitted part = $\frac{I_0}{2}$.
@@ -14486,7 +14486,7 @@ Thus, statement (A) is correct[cite: 1].`,
       String.raw`If $R_L$ is doubled, $V_o$ will change to $6\text{ V}$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/35_21.png",
+    questionImage: "/images/35_21.png",
 
     detailedSolution: String.raw`The circuit shown is a type of voltage-to-current converter, commonly known as a Howland Current Pump. Let's analyze it assuming an ideal operational amplifier.
 Let $V_+$ and $V_-$ be the voltages at the non-inverting and inverting terminals, respectively. For an ideal op-amp in the linear region, $V_+ = V_-$.
@@ -14636,7 +14636,7 @@ Therefore, both (A) and (C) are allowed forms[cite: 1].`,
       String.raw`The critical angle for the water-gas interface is $56.77^\circ$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/38_21.png",
+    questionImage: "/images/38_21.png",
 
     detailedSolution: String.raw`Let the radius of the tank be $R = \frac{2.2\text{ m}}{2} = 1.1\text{ m}$. The refractive index of water is $n_w = 1.33$.
 The laser is aimed toward the center, so the light travels radially. At the flat water-gas interface, the normal is vertical. The angle of incidence $\theta_i$ equals the central angle subtended by the arc length $S$.
@@ -14796,7 +14796,7 @@ The value of the product of the other five roots is $-8$[cite: 1].`,
 
     question: String.raw`The following Zener diode voltage regulator circuit is used to obtain $20\text{ V}$ regulated output at load resistance $R_L$ from a $35\text{ V}$ dc power supply. Zener diodes are rated at $5\text{W}$ and $10\text{V}$. The value of the resistance $R$ is _______ $\Omega$.`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/42_21.png",
+    questionImage: "/images/42_21.png",
 
     detailedSolution: String.raw`The two Zener diodes are connected in series. Each has a Zener voltage of $10\text{ V}$.
 The total regulated output voltage is:
@@ -14993,7 +14993,7 @@ Rounding off to two decimal places, the fractional change is $0.02$[cite: 1].`,
 
     question: String.raw`A laser beam shines along a block of transparent material of length $2.5\text{ m}$. Part of the beam goes to the detector $\text{D}_1$ while the other part travels through the block and then hits the detector $\text{D}_2$. The time delay between the arrivals of the two light beams is inferred to be $6.25\text{ ns}$. The speed of light $c = 3 \times 10^8\text{ m/s}$. The refractive index of the block is _______ (Round off to two decimal places).`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/48_21.png",
+    questionImage: "/images/48_21.png",
 
     detailedSolution: String.raw`The light beam travelling outside the block goes through air (or vacuum), where its speed is $c = 3 \times 10^8\text{ m/s}$. The light beam travelling through the block of refractive index $n$ travels at a reduced speed $v = \frac{c}{n}$.
 Let the length of the block be $L = 2.5\text{ m}$.
@@ -15094,7 +15094,7 @@ Rounding off to three decimal places, the range is $2.513\text{ m}$[cite: 1].`,
 
     question: String.raw`Consider a hemispherical glass lens (refractive index is $1.5$) having radius of curvature $R = 12\text{ cm}$ for the curved surface. An incoming ray, parallel to the optical axis, is incident on the curved surface at a height $h = 1\text{ cm}$ above the optical axis, as shown in the figure. The distance $d$ (from the flat surface of the lens) at which the ray crosses the optical axis is _______ cm (Round off to two decimal places).`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/51_21.png",
+    questionImage: "/images/51_21.png",
 
     detailedSolution: String.raw`Let's solve this using exact ray tracing. 
 **1. Refraction at the first (curved) surface:**
@@ -15237,7 +15237,7 @@ There are a total of $2^3 = 8$ possible input combinations. The output $Y$ is $1
 
     question: String.raw`An $RC$ circuit is connected to two dc power supplies, as shown in the figure. With switch $S$ open, the capacitor is fully charged. $S$ is then closed at time $t = 0$. The voltage across the capacitor at $t = 2.4\text{ milliseconds}$ is _______ V (Round off to one decimal place).`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/55_21.png",
+    questionImage: "/images/55_21.png",
 
     detailedSolution: String.raw`**1. Initial State (Switch S open):**
 When $S$ is open, the $6\text{ k}\Omega$ resistor and the $10\text{V}$ battery are disconnected from the middle node. The capacitor is in a steady-state DC circuit comprising only the $20\text{V}$ battery and the $4\text{ k}\Omega$ resistor.
@@ -15385,7 +15385,7 @@ Since $n$ must be an integer, the highest order present is $n = 2$[cite: 1].`,
 
     question: String.raw`A parallel plate capacitor having plate area of $50\text{ cm}^2$ and separation of $0.1\text{ mm}$ is completely filled with a dielectric (dielectric constant $K = 10$). The capacitor is connected to a $10\text{ k}\Omega$ resistance and an alternating voltage $v = 10 \sin(100\pi t)$, as shown in the figure. The switch S is initially open and then closed at $t = 0$. The ratio of the displacement current in the capacitor, to the current in the resistance, at time $t = \frac{2}{\pi}$ seconds is _______ (Round off to three decimal places).`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2021/59_21.png",
+    questionImage: "/images/59_21.png",
 
     detailedSolution: String.raw`**1. Calculate Capacitance ($C$):**
 $$C = \frac{K \epsilon_0 A}{d}$$
