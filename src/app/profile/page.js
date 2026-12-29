@@ -10,6 +10,7 @@ import UserMenu from "@/components/UserMenu";
 import InlineLofiPlayer from "@/components/InlineLofiPlayer";
 
 import EditProfileModal from "@/components/EditProfileModal";
+import ActivityCalendar from "@/components/ActivityCalendar";
 import { useTransitionContext } from "@/components/TransitionProvider";
 import { usePro } from "@/components/ProProvider";
 
@@ -177,40 +178,7 @@ export default function ProfilePage() {
               <div className="lg:col-span-2 space-y-12">
                 {/* CALENDAR HEATMAP */}
                 <div className="border-b border-zinc-800 pb-10 sm:pb-12">
-                  <h3 className="text-xl font-light tracking-wide mb-6 sm:mb-8">Activity Calendar</h3>
-                  <div className="overflow-x-auto max-w-full pb-2">
-                    <div className="grid grid-rows-7 grid-flow-col gap-1.5 w-fit">
-                    {/* Render a simple grid of squares for the last 91 days (13 weeks) */}
-                    {Array.from({ length: 91 }).map((_, i) => {
-                      const d = new Date();
-                      d.setDate(d.getDate() - (90 - i));
-                      const dStr = d.toISOString().split('T')[0];
-                      const entry = profileData.heatmap.find(h => h.date === dStr);
-                      const count = entry ? entry.count : 0;
-                      
-                      let bgClass = "bg-zinc-900 border border-zinc-800";
-                      if (count > 0 && count <= 5) bgClass = "bg-white/20 border border-white/20";
-                      else if (count > 5 && count <= 15) bgClass = "bg-white/50 border border-white/50";
-                      else if (count > 15) bgClass = "bg-white border border-white shadow-[0_0_8px_rgba(255,255,255,0.3)]";
-
-                      return (
-                        <div 
-                          key={i} 
-                          title={`${dStr}: ${count} questions`}
-                          className={`w-[11px] h-[11px] rounded-[2px] ${bgClass}`}
-                        />
-                      );
-                    })}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 mt-6 text-xs text-zinc-500 font-light tracking-widest uppercase justify-end">
-                    <span>Less</span>
-                    <div className="w-[11px] h-[11px] rounded-[2px] bg-zinc-900 border border-zinc-800" />
-                    <div className="w-[11px] h-[11px] rounded-[2px] bg-white/20 border border-white/20" />
-                    <div className="w-[11px] h-[11px] rounded-[2px] bg-white/50 border border-white/50" />
-                    <div className="w-[11px] h-[11px] rounded-[2px] bg-white border border-white" />
-                    <span>More</span>
-                  </div>
+                  <ActivityCalendar heatmap={profileData.heatmap} />
                 </div>
 
                 {/* SUBJECT BREAKDOWN */}

@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import UserMenu from "@/components/UserMenu";
 import InlineLofiPlayer from "@/components/InlineLofiPlayer";
+import ActivityCalendar from "@/components/ActivityCalendar";
 
 import { LEAGUE_COLORS } from "@/lib/constants";
 import { useTransitionContext } from "@/components/TransitionProvider";
@@ -238,46 +239,15 @@ export default function PublicProfilePage() {
           <div className="lg:col-span-2 space-y-12">
             {/* HEATMAP */}
             <div className="border-b border-white/10 pb-10">
-              <h3 className="text-xl font-light tracking-wide mb-6 text-white">
-                Activity Calendar
-              </h3>
               {user.showHeatmapPublicly ? (
-                <>
-                  <div className="overflow-x-auto max-w-full pb-2">
-                    <div className="grid grid-rows-7 grid-flow-col gap-1.5 w-fit">
-                      {Array.from({ length: 91 }).map((_, i) => {
-                        const d = new Date();
-                        d.setDate(d.getDate() - (90 - i));
-                        const dStr = d.toISOString().split("T")[0];
-                        const entry = heatmap?.find((h) => h.date === dStr);
-                        const count = entry ? entry.count : 0;
-
-                        let bgClass = "bg-white/[0.04] border border-white/[0.06]";
-                        if (count > 0 && count <= 5) bgClass = "bg-white/25 border border-white/25";
-                        else if (count > 5 && count <= 15) bgClass = "bg-white/55 border border-white/55";
-                        else if (count > 15) bgClass = "bg-white border border-white shadow-[0_0_8px_rgba(255,255,255,0.3)]";
-
-                        return (
-                          <div
-                            key={i}
-                            title={`${dStr}: ${count} questions`}
-                            className={`w-[11px] h-[11px] rounded-[2px] ${bgClass}`}
-                          />
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 mt-5 text-xs text-zinc-500 font-light tracking-widest uppercase justify-end">
-                    <span>Less</span>
-                    <div className="w-[11px] h-[11px] rounded-[2px] bg-white/[0.04] border border-white/[0.06]" />
-                    <div className="w-[11px] h-[11px] rounded-[2px] bg-white/25 border border-white/25" />
-                    <div className="w-[11px] h-[11px] rounded-[2px] bg-white/55 border border-white/55" />
-                    <div className="w-[11px] h-[11px] rounded-[2px] bg-white border border-white" />
-                    <span>More</span>
-                  </div>
-                </>
+                <ActivityCalendar heatmap={heatmap} />
               ) : (
-                <p className="text-zinc-500 text-sm font-light">Activity calendar is private.</p>
+                <>
+                  <h3 className="text-xl font-light tracking-wide mb-4 text-white">
+                    Activity Calendar
+                  </h3>
+                  <p className="text-zinc-500 text-sm font-light">Activity calendar is private.</p>
+                </>
               )}
             </div>
 
