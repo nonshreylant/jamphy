@@ -11,27 +11,11 @@ export default function UserMenu() {
   const { isPro, isPaywallEnabled, openUpgradeModal } = usePro();
   const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [dueCount, setDueCount] = useState(0);
   const menuRef = useRef(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  useEffect(() => {
-    if (session?.user) {
-      fetch('/api/vault')
-        .then(res => res.json())
-        .then(data => {
-          if (data.vaultItems) {
-            const now = new Date();
-            const count = data.vaultItems.filter(item => new Date(item.nextReviewDate) <= now).length;
-            setDueCount(count);
-          }
-        })
-        .catch(console.error);
-    }
-  }, [session]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -88,13 +72,6 @@ export default function UserMenu() {
           </div>
         )}
       </button>
-      
-      {dueCount > 0 && (
-        <span className="absolute -top-1 -right-1 flex h-3 w-3">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white/60 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-white shadow-sm"></span>
-        </span>
-      )}
 
       {isOpen && (
         <div className="absolute right-0 mt-3 w-56 bg-zinc-950/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.65)] overflow-hidden z-50 transform origin-top-right transition-all">
@@ -131,30 +108,9 @@ export default function UserMenu() {
             <Link
               href="/profile"
               onClick={() => setIsOpen(false)}
-              className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors"
+              className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
             >
               Profile
-            </Link>
-            <Link
-              href="/saved"
-              onClick={() => setIsOpen(false)}
-              className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
-            >
-              Saved Questions
-            </Link>
-            <Link
-              href="/tests"
-              onClick={() => setIsOpen(false)}
-              className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
-            >
-              My Tests
-            </Link>
-            <Link
-              href="/formulas"
-              onClick={() => setIsOpen(false)}
-              className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
-            >
-              Formula Sheet
             </Link>
             <Link
               href="/analytics"
@@ -165,12 +121,14 @@ export default function UserMenu() {
               {!isPro && <ProLockBadge />}
             </Link>
 
+            <div className="my-1 border-t border-white/10" />
+
             <button
               onClick={() => {
                 setIsOpen(false);
                 signOut({ callbackUrl: "/" });
               }}
-              className="block w-full text-left px-4 py-2.5 text-sm text-red-400 hover:bg-zinc-800 hover:text-red-300 transition-colors"
+              className="block w-full text-left px-4 py-2.5 text-sm text-red-400 hover:bg-white/[0.06] hover:text-red-300 transition-colors cursor-pointer"
             >
               Sign Out
             </button>

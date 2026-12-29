@@ -55,7 +55,22 @@ export default function IITJamPhysicsHub() {
   const [editingQuestion, setEditingQuestion] = useState(null);
   const [isOptionsMenuOpen, setIsOptionsMenuOpen] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [vaultDueCount, setVaultDueCount] = useState(0);
   const optionsMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!session?.user) return;
+    fetch("/api/vault")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.vaultItems) {
+          const now = new Date();
+          const count = data.vaultItems.filter((item) => new Date(item.nextReviewDate) <= now).length;
+          setVaultDueCount(count);
+        }
+      })
+      .catch(() => {});
+  }, [session?.user]);
 
   useEffect(() => {
     if (!isOptionsMenuOpen) return;
@@ -1181,6 +1196,29 @@ export default function IITJamPhysicsHub() {
                         >
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                           <span>My Tests</span>
+                        </Link>
+                        <Link
+                          href="/vault"
+                          onClick={() => setIsOptionsMenuOpen(false)}
+                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm font-light tracking-wide text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+                            <span>Mistakes Vault</span>
+                          </span>
+                          {vaultDueCount > 0 && (
+                            <span className="px-1.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[10px] font-mono tabular-nums">
+                              {vaultDueCount} due
+                            </span>
+                          )}
+                        </Link>
+                        <Link
+                          href="/saved"
+                          onClick={() => setIsOptionsMenuOpen(false)}
+                          className="flex items-center gap-2.5 w-full text-left px-4 py-2.5 text-sm font-light tracking-wide text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                        >
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                          <span>Saved Questions</span>
                         </Link>
                         <Link
                           href="/formulas"
