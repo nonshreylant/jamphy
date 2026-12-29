@@ -19680,7 +19680,7 @@ This matches option (A)[cite: 5, 6].`,
       String.raw`$f_{A}<f_{B}<f_{s}$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/5_18.png",
+    questionImage: "/images/5_18.png",
 
     detailedSolution: String.raw`According to the Doppler effect, when a source of sound approaches a stationary observer, the observed frequency $f$ is higher than the source frequency $f_s$:
 $$f = f_s \left( \frac{v}{v - v_{source}} \right)$$
@@ -19854,9 +19854,9 @@ Because the outcomes (constant intensity vs. varying intensity) are definitively
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/10a_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/10b_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/10c_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/10d_18.png"],
+    optionImages: ["/images/10a_18.png","/images/10b_18.png","/images/10c_18.png","/images/10d_18.png"],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/10_18.png",
+    questionImage: "/images/10_18.png",
 
     detailedSolution: String.raw`The provided schematic illustrates a classic precision half-wave rectifier (also known as a super-diode). The diode is placed inside the negative feedback loop of the operational amplifier.
 Let's analyze the circuit's operation based on the input voltage $v_i$ applied to the non-inverting (+) terminal:
@@ -19887,7 +19887,7 @@ The transfer characteristic is $V_o = 0$ for $v_i < 0$, and a linear line $V_o =
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/11a_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/11b_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/11c_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/11d_18.png"],
+    optionImages: ["/images/11a_18.png","/images/11b_18.png","/images/11c_18.png","/images/11d_18.png"],
 
     detailedSolution: String.raw`A Carnot cycle represents the most efficient possible thermodynamic cycle and is composed of four strictly reversible processes:
 1.  **Reversible Isothermal Expansion:** The gas expands while absorbing heat from a hot reservoir. The temperature $T$ remains perfectly constant at $T_H$. Because heat is added ($dQ > 0$), the entropy $S$ increases ($dS = dQ/T > 0$). On a T-S diagram, this is a horizontal line moving right.
@@ -19950,9 +19950,9 @@ Therefore, the component must be a $\lambda/2$ plate, and the angle is $\alpha =
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/13a_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/13b_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/13c_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/13d_18.png"],
+    optionImages: ["/images/13a_18.png","/images/13b_18.png","/images/13c_18.png","/images/13d_18.png"],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/13_18.png",
+    questionImage: "/images/13_18.png",
 
     detailedSolution: String.raw`According to Faraday's law of induction, the induced electromotive force (emf) $\varepsilon$ in a closed loop is equal to the negative rate of change of magnetic flux $\Phi$ through the loop: $\varepsilon = -\frac{d\Phi}{dt}$.
 Let the length of the leading vertical edge be $l$, and the horizontal width be $w$. The loop moves at a constant velocity $v$, meaning position $x = vt$, and $\frac{dx}{dt} = v$.
@@ -20317,7 +20317,7 @@ Thus, $a_0 \neq 0$ and $b_n = 0$. This matches option (A)[cite: 5, 6].`,
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/24a_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/24b_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/24c_18.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/24d_18.png"],
+    optionImages: ["/images/24a_18.png","/images/24b_18.png","/images/24c_18.png","/images/24d_18.png"],
 
     detailedSolution: String.raw`We solve the first-order linear ordinary differential equation: $\frac{df}{dx} + 2f = 3$.
 The integrating factor (IF) is $e^{\int 2 dx} = e^{2x}$.
@@ -20550,7 +20550,7 @@ Statement (C) correctly describes this asymptotic approach to a constant value[c
       String.raw`Linear momentum of the particle is conserved.`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/30_18.png",
+    questionImage: "/images/30_18.png",
 
     detailedSolution: String.raw`The particle is constrained to the surface of a cylinder, described by $\rho = R$ in cylindrical coordinates $(\rho, \phi, z)$.
 The applied force is a central spring-like force $\vec{F} = -k\vec{r}$.
@@ -20656,7 +20656,7 @@ Therefore, the correct statements are (A), (B), and (D)[cite: 5, 6].`,
       String.raw`The combined object moves in a parabolic path.`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/33_18.png",
+    questionImage: "/images/33_18.png",
 
     detailedSolution: String.raw`To collide at the highest point of their symmetric trajectories, the two projectiles must have been launched from opposite ends of a shared range, moving towards each other.
 At the absolute highest point of a projectile's trajectory, its vertical velocity component is exactly zero ($v_y = 0$). Its velocity consists entirely of the horizontal component.
@@ -20771,7 +20771,7 @@ Thus, statements (A), (B), and (D) are true[cite: 5, 6].`,
       String.raw`$\infty$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/36_18.png",
+    questionImage: "/images/36_18.png",
 
     detailedSolution: String.raw`This optical setup acts as two independent lenses formed by separating the halves.
 **Lens 1 (Top Half):** Located precisely at the origin $x=0$.
@@ -21095,7 +21095,7 @@ Rounding off accurately to two decimal places, the constant is $0.58$[cite: 5, 6
 
     question: String.raw`Consider a monoatomic ideal gas operating in a closed cycle as shown in the P-V diagram given below. The ratio $\frac{P_1}{P_2}$ is _______ (Specify your answer upto two digits after the decimal point.)`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/46_18.png",
+    questionImage: "/images/46_18.png",
 
     detailedSolution: String.raw`The provided P-V diagram describes a specific sequence of three distinct thermodynamic processes forming a closed loop:
 1.  **Isobaric Expansion:** From $(P_1, V_1)$ horizontally right to $(P_1, 3V_1)$. The pressure remains rigidly constant at $P_1$.
@@ -21201,7 +21201,7 @@ The energy expressed in requested units is the integer $18$[cite: 5, 6].`,
 
     question: String.raw`For the given circuit, value of the base current ($I_b$) of the npn transistor will be _______ mA. ($\beta$ is the current gain and assume Op-Amp as ideal.) (Specify your answer in mA upto two digits after the decimal point.)`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/49_18.png",
+    questionImage: "/images/49_18.png",
 
     detailedSolution: String.raw`We evaluate the schematic featuring an Op-Amp driving an NPN transistor.
 1.  **Op-Amp Configuration:** The Op-Amp possesses a negative feedback loop connected rigidly from the transistor's emitter node back to the inverting (-) terminal. Due to the "virtual short" characteristic of an ideal operational amplifier operating in its linear region, the voltages at its two input terminals are forced to be identical: $V_+ = V_-$.
@@ -21260,7 +21260,7 @@ $$\theta = \arcsin(0.21689) \approx 12.525^\circ$$
 
     question: String.raw`For the following circuit, the collector voltage with respect to ground will be _______ V. (Emitter diode voltage is $0.7\text{ V}$ and $\beta_{DC}$ of the transistor is large.) (Specify your answer in volts upto one digit after the decimal point.)`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/51_18.png",
+    questionImage: "/images/51_18.png",
 
     detailedSolution: String.raw`We evaluate the DC operating point of the transistor circuit.
 1.  **Base Bias Voltage ($V_B$):** The base is explicitly driven by an independent DC voltage source marked "3V". Therefore, ignoring microscopic input currents due to "large" $\beta$, the base voltage is firmly clamped at $V_B = 3\text{ V}$.
@@ -21530,7 +21530,7 @@ Rounding the result consistently to two decimal places yields $-0.44$[cite: 5, 6
 
     question: String.raw`In the following circuit, the time constant $RC$ is much greater than the period of the input signal. Assume diode as ideal and resistance $R$ to be large. The dc output voltage across resistance $R$ will be _______ V. (Specify your answer in volts upto one digit after the decimal point.)`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2018/59_18.png",
+    questionImage: "/images/59_18.png",
 
     detailedSolution: String.raw`The schematic provided physically illustrates a Delon voltage doubler circuit, which is a specific type of full-wave bridge voltage multiplier.
 This classic topology consists fundamentally of two cascading half-wave peak rectifiers.
