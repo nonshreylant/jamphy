@@ -13,6 +13,7 @@ import { advancedQuestions as staticAdvancedQuestions } from "../../data/advance
 import { syllabus } from "../../data/syllabus";
 import TestManager from "../../components/test/TestManager";
 import TestModal from "../../components/test/TestModal";
+import PracticeManager from "../../components/test/PracticeManager";
 import MathText from "../../components/MathText";
 import { useTransitionContext } from "../../components/TransitionProvider";
 import GoalSettingsModal from "../../components/GoalSettingsModal";
@@ -280,8 +281,10 @@ export default function IITJamPhysicsHub() {
   };
 
   const [testActive, setTestActive] = useState(false);
+  const [practiceActive, setPracticeActive] = useState(false);
   const [mockPaperYear, setMockPaperYear] = useState(null);
   const [liveRoomActive, setLiveRoomActive] = useState(false);
+  const [attemptedIds, setAttemptedIds] = useState(() => new Set());
   const [isCalcOpen, setIsCalcOpen] = useState(false);
   const [isConstantsOpen, setIsConstantsOpen] = useState(false);
 
@@ -427,13 +430,23 @@ export default function IITJamPhysicsHub() {
           }
         })
         .catch(console.error);
+
+      fetch("/api/attempts")
+        .then(res => res.json())
+        .then(data => {
+          if (Array.isArray(data.attemptedIds)) {
+            setAttemptedIds(new Set(data.attemptedIds));
+          }
+        })
+        .catch(console.error);
     }
   }, [status]);
 
-  const toggleVault = async () => {
+  const toggleVaultForQuestion = async (targetQuestion) => {
+    if (!targetQuestion) return;
     if (status !== "authenticated") return alert("Please sign in to save questions.");
-    const qid = `${activeQuestion.year}-${activeQuestion.id}`;
-    const legacyQid = String(activeQuestion.id);
+    const qid = `${targetQuestion.year}-${targetQuestion.id}`;
+    const legacyQid = String(targetQuestion.id);
     const currentlySaved = vaultItems.has(qid) || vaultItems.has(legacyQid);
 
     if (currentlySaved) {
@@ -465,6 +478,8 @@ export default function IITJamPhysicsHub() {
     }
     setTimeout(() => setToastMessage(""), 3000);
   };
+
+  const toggleVault = async () => toggleVaultForQuestion(activeQuestion);
 
   const questionLoadTime = useRef(0);
 
@@ -1099,57 +1114,92 @@ export default function IITJamPhysicsHub() {
                 </button>
 
                 {isOptionsMenuOpen && (
-                  <div className="absolute right-0 top-full mt-2.5 w-56 z-50">
-                    <div className="bg-zinc-950/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.65)] overflow-hidden">
-                      <div className="py-2">
-                        <Link
-                          href="/analytics"
-                          onClick={() => setIsOptionsMenuOpen(false)}
-                          className="flex sm:hidden items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                  <div className="absolute right-0 top-full mt-2.5 w-60 z-50">
+                    <div className="bg-zinc-950/95 backdrop-blur-2xl border border-zinc-800/80 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.7)] overflow-hidden">
+                      <div className="py-1.5">
+                        <div className="px-4 pt-2 pb-1 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500">
+                          Study Modes
+                        </div>
+                        <button
+                          onClick={() => {
+                            setIsOptionsMenuOpen(false);
+                            setPracticeActive(true);
+                          }}
+                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm font-light tracking-wide text-zinc-200 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
                         >
-                          <span>JAM Analytics</span>
-                          {!isPro && <ProLockBadge />}
-                        </Link>
+                          <span className="flex items-center gap-2.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                            <span>Practice Mode</span>
+                          </span>
+                          <span className="text-[10px] font-mono text-zinc-500">Untimed</span>
+                        </button>
                         <button
                           onClick={() => {
                             setIsOptionsMenuOpen(false);
                             requirePro("Create Custom Tests", () => setTestActive(true));
                           }}
-                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm font-light tracking-wide text-zinc-200 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
                         >
-                          <span>Create Test</span>
+                          <span className="flex items-center gap-2.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            <span>Create Test</span>
+                          </span>
                           {!isPro && <ProLockBadge />}
                         </button>
                         <Link
-                          href="/tests"
+                          href="/sprint"
                           onClick={() => setIsOptionsMenuOpen(false)}
-                          className="block w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm font-light tracking-wide text-zinc-200 hover:bg-white/[0.06] hover:text-white transition-colors"
                         >
-                          My Tests
+                          <span className="flex items-center gap-2.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            <span>Sprint Mode</span>
+                          </span>
                         </Link>
                         <button
                           onClick={() => {
                             setIsOptionsMenuOpen(false);
                             requirePro("Live Study Rooms", () => setLiveRoomActive(true));
                           }}
-                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                          className="flex items-center justify-between w-full text-left px-4 py-2.5 text-sm font-light tracking-wide text-zinc-200 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
                         >
-                          <span>Live Room</span>
+                          <span className="flex items-center gap-2.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <span>Live Room</span>
+                          </span>
                           {!isPro && <ProLockBadge />}
                         </button>
+
+                        <div className="my-1.5 border-t border-zinc-800/70" />
+                        <div className="px-4 pt-1 pb-1 text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500">
+                          Library &amp; Progress
+                        </div>
                         <Link
-                          href="/sprint"
+                          href="/tests"
                           onClick={() => setIsOptionsMenuOpen(false)}
-                          className="block w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                          className="flex items-center gap-2.5 w-full text-left px-4 py-2.5 text-sm font-light tracking-wide text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
                         >
-                          Sprint Mode
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                          <span>My Tests</span>
                         </Link>
                         <Link
                           href="/formulas"
                           onClick={() => setIsOptionsMenuOpen(false)}
-                          className="block w-full text-left px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                          className="flex items-center gap-2.5 w-full text-left px-4 py-2.5 text-sm font-light tracking-wide text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
                         >
-                          Formula Sheet
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                          <span>Formula Sheet</span>
+                        </Link>
+                        <Link
+                          href="/analytics"
+                          onClick={() => setIsOptionsMenuOpen(false)}
+                          className="flex sm:hidden items-center justify-between w-full text-left px-4 py-2.5 text-sm font-light tracking-wide text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-400"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            <span>JAM Analytics</span>
+                          </span>
+                          {!isPro && <ProLockBadge />}
                         </Link>
                       </div>
                     </div>
@@ -2559,6 +2609,23 @@ export default function IITJamPhysicsHub() {
 
             </motion.section>
 
+          )}
+
+          {practiceActive && (
+            <PracticeManager
+              allQuestions={questionsList}
+              advancedQuestions={advancedQuestionsList}
+              isPro={isPro}
+              onOpenUpgrade={openUpgradeModal}
+              attemptedIds={attemptedIds}
+              vaultItems={vaultItems}
+              onToggleBookmark={toggleVaultForQuestion}
+              onAttemptSaved={(qid) => {
+                setAttemptedIds((prev) => new Set(prev).add(qid));
+                fetchGoalData();
+              }}
+              onClose={() => setPracticeActive(false)}
+            />
           )}
 
           {testActive && isPro && (

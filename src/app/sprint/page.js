@@ -313,33 +313,30 @@ export default function SprintMode() {
 
       {/* PHASE 1: SETUP */}
       {phase === "setup" && (
-        <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16 flex items-center">
-          <div className="w-full rounded-[28px] sm:rounded-[32px] border border-white/10 bg-zinc-950/80 backdrop-blur-2xl p-6 sm:p-10 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-7 border-b border-white/10">
-              <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500 mb-1.5">
-                  High-Intensity Timed Practice
-                </div>
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
+        <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-14 flex items-center">
+          <div className="w-full rounded-3xl sm:rounded-[32px] border border-zinc-800/80 bg-zinc-950/95 p-6 sm:p-10 shadow-2xl">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-zinc-800/60">
+              <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
+                <h1 className="text-2xl sm:text-3xl font-light tracking-wide text-white">
                   Sprint Mode
                 </h1>
-                <p className="text-sm text-zinc-400 max-w-xl">
-                  Race the clock on rapid-fire IIT JAM MCQs with instant feedback, combo streaks, and automatic Vault tracking for mistakes.
+                <p className="text-xs font-light uppercase tracking-wider text-zinc-400">
+                  Rapid-fire timed MCQ drill
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => navigateWithTransition("/questions")}
-                className="sm:hidden self-start text-xs text-zinc-400 hover:text-white"
+                className="self-start sm:self-auto text-xs font-light text-zinc-500 hover:text-white transition cursor-pointer"
               >
-                ← Back to Practice Hub
+                ← Back to Questions
               </button>
             </div>
 
             {/* Duration / Intensity Presets */}
-            <div className="mb-7">
-              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-3">
-                1. Choose Sprint Pace
+            <div className="mb-8">
+              <div className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-400 mb-3.5">
+                Sprint Pace
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {SPRINT_MODES.map((mode) => {
@@ -349,26 +346,26 @@ export default function SprintMode() {
                       key={mode.id}
                       type="button"
                       onClick={() => setSelectedMode(mode)}
-                      className={`rounded-2xl p-4 text-left border transition-all cursor-pointer ${
+                      className={`rounded-2xl p-4 text-left border transition cursor-pointer ${
                         active
-                          ? "bg-white text-black border-white shadow-lg"
-                          : "bg-white/[0.03] border-white/10 text-white hover:bg-white/[0.07] hover:border-white/20"
+                          ? "bg-white text-black border-white"
+                          : "bg-zinc-900/40 border-zinc-800 text-white hover:bg-zinc-900 hover:border-zinc-700"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-sm font-bold">{mode.label}</span>
+                        <span className={`text-sm tracking-wide ${active ? "font-medium" : "font-light"}`}>{mode.label}</span>
                         <span
-                          className={`text-[11px] font-semibold px-2 py-0.5 rounded-full tabular-nums ${
+                          className={`text-[11px] font-mono px-2 py-0.5 rounded-full tabular-nums ${
                             active
                               ? "bg-black/10 text-black"
-                              : "bg-white/10 text-zinc-300"
+                              : "bg-zinc-800 text-zinc-300"
                           }`}
                         >
                           {mode.questions} Qs
                         </span>
                       </div>
                       <p
-                        className={`text-xs leading-relaxed ${
+                        className={`text-xs font-light leading-relaxed ${
                           active ? "text-zinc-700" : "text-zinc-400"
                         }`}
                       >
@@ -381,18 +378,18 @@ export default function SprintMode() {
             </div>
 
             {/* Subject Filter */}
-            <div className="mb-7">
-              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-3">
-                2. Subject Focus
+            <div className="mb-8">
+              <div className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-400 mb-3.5">
+                Subject Focus
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={() => setSelectedSubjectId("all")}
-                  className={`px-3.5 py-2 rounded-full text-xs font-medium border transition cursor-pointer ${
+                  className={`px-4 py-1.5 rounded-xl text-sm font-light tracking-wide border transition cursor-pointer ${
                     selectedSubjectId === "all"
-                      ? "bg-white text-black border-white font-semibold"
-                      : "bg-white/[0.04] border-white/10 text-zinc-300 hover:bg-white/[0.08] hover:text-white"
+                      ? "bg-white text-black border-white font-normal"
+                      : "bg-transparent border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-white"
                   }`}
                 >
                   All Subjects (Mixed)
@@ -404,10 +401,10 @@ export default function SprintMode() {
                       key={s.id}
                       type="button"
                       onClick={() => setSelectedSubjectId(s.id)}
-                      className={`px-3.5 py-2 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      className={`px-4 py-1.5 rounded-xl text-sm font-light tracking-wide border transition cursor-pointer ${
                         active
-                          ? "bg-white text-black border-white font-semibold"
-                          : "bg-white/[0.04] border-white/10 text-zinc-300 hover:bg-white/[0.08] hover:text-white"
+                          ? "bg-white text-black border-white font-normal"
+                          : "bg-transparent border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-white"
                       }`}
                     >
                       {s.name}
@@ -418,13 +415,13 @@ export default function SprintMode() {
             </div>
 
             {/* Optional Advanced Mix Toggle */}
-            <div className="mb-8 flex items-center justify-between gap-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5">
+            <div className="mb-8 flex items-center justify-between gap-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 px-4 py-3.5">
               <div>
-                <div className="flex items-center gap-2 text-sm font-medium text-white">
+                <div className="flex items-center gap-2 text-sm font-light text-white">
                   <span>Mix in Advanced (TIFR & JEST) MCQs</span>
                   {!isPro && <ProLockBadge />}
                 </div>
-                <p className="text-xs text-zinc-500 mt-0.5">
+                <p className="text-xs font-light text-zinc-500 mt-0.5">
                   Raise difficulty by blending curated TIFR 2027/2026/2025 & JEST 2024 problems into the sprint pool.
                 </p>
               </div>
@@ -459,8 +456,8 @@ export default function SprintMode() {
               </div>
             )}
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-              <div className="text-xs text-zinc-500">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-zinc-800/60">
+              <div className="text-xs font-light text-zinc-500">
                 {session
                   ? "Attempts sync automatically with your Daily Goal, Streak & Vault."
                   : "Sign in to save Sprint results to your Daily Goal & Vault."}
@@ -469,7 +466,7 @@ export default function SprintMode() {
                 type="button"
                 onClick={startSprint}
                 disabled={isLoading}
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-black font-semibold text-sm tracking-wide hover:bg-zinc-200 transition shadow-xl disabled:opacity-50 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-white text-black font-medium text-sm tracking-wide uppercase hover:bg-zinc-200 transition disabled:opacity-50 cursor-pointer"
               >
                 {isLoading ? "Preparing Sprint..." : `Start ${selectedMode.label} →`}
               </button>

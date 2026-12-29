@@ -1,10 +1,33 @@
 import { useState, useMemo, useEffect } from "react";
 import { syllabus } from "../../data/syllabus";
 import { questions as staticQuestions } from "../../data/questions";
+import { ProLockBadge } from "../ProProvider";
 
-export default function TestModal({ onClose, onGenerate, title = "Create Test", allQuestions = null }) {
-  const questionPool = allQuestions && allQuestions.length > 0 ? allQuestions : staticQuestions;
+export default function TestModal({
+  onClose,
+  onGenerate,
+  title = "Create Test",
+  subtitle = null,
+  allQuestions = null,
+  hideDuration = false,
+  defaultNumQuestions = 30,
+  advancedQuestions = [],
+  isPro = false,
+  onOpenUpgrade = null,
+  attemptedIds = null,
+  submitLabel = "Start",
+}) {
+  const basePool = allQuestions && allQuestions.length > 0 ? allQuestions : staticQuestions;
   const [syllabusMode, setSyllabusMode] = useState("full");
+  const [includeAdvanced, setIncludeAdvanced] = useState(false);
+  const [unattemptedOnly, setUnattemptedOnly] = useState(false);
+
+  const questionPool = useMemo(() => {
+    if (hideDuration && includeAdvanced && isPro && advancedQuestions.length > 0) {
+      return [...basePool, ...advancedQuestions];
+    }
+    return basePool;
+  }, [basePool, hideDuration, includeAdvanced, isPro, advancedQuestions]);
   
   // Flatten all sub-subtopics into a master map for fast lookup
   const { allSubSubtopicList, subjectMap, subtopicMap } = useMemo(() => {
@@ -34,17 +57,20 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test", 
   const [expandedSubtopics, setExpandedSubtopics] = useState(() => new Set());
   const [searchQuery, setSearchQuery] = useState("");
 
-  const [numQuestionsInput, setNumQuestionsInput] = useState("30");
+  const [numQuestionsInput, setNumQuestionsInput] = useState(String(defaultNumQuestions));
   const [types, setTypes] = useState(["MCQ", "MSQ", "NAT"]);
   const [durationInput, setDurationInput] = useState("30");
   const [yearMode, setYearMode] = useState("All");
   const [customYearStart, setCustomYearStart] = useState(2015);
   const [customYearEnd, setCustomYearEnd] = useState(2026);
 
-  // Live count of questions matching current Types + Years filters, grouped by subSubtopic
+  // Live count of questions matching current Types + Years + Options filters, grouped by subSubtopic
   const { subSubCountMap, availableCount } = useMemo(() => {
     const baseFiltered = questionPool.filter((q) => {
       if (!types.includes(q.type)) return false;
+      if (hideDuration && unattemptedOnly && attemptedIds && attemptedIds.has(`${q.year}-${q.id}`)) {
+        return false;
+      }
       if (yearMode === "Last 3" && q.year < 2024) return false;
       if (yearMode === "Last 5" && q.year < 2022) return false;
       if (yearMode === "Custom" && (q.year < customYearStart || q.year > customYearEnd)) {
@@ -68,7 +94,7 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test", 
         : baseFiltered.filter((q) => q.subSubtopic && selectedSubSubtopics.has(q.subSubtopic)).length;
 
     return { subSubCountMap: counts, availableCount: totalMatching };
-  }, [questionPool, types, yearMode, customYearStart, customYearEnd, syllabusMode, selectedSubSubtopics]);
+  }, [questionPool, types, yearMode, customYearStart, customYearEnd, syllabusMode, selectedSubSubtopics, hideDuration, unattemptedOnly, attemptedIds]);
 
   const parsedNumQuestions = numQuestionsInput === "" ? 0 : Number(numQuestionsInput);
   const parsedDuration = durationInput === "" ? 0 : Number(durationInput);
@@ -77,14 +103,14 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test", 
   useEffect(() => {
     if (availableCount > 0) {
       setNumQuestionsInput((prev) => {
-        if (prev === "") return String(Math.min(30, availableCount));
+        if (prev === "") return String(Math.min(defaultNumQuestions, availableCount));
         const n = Number(prev);
         if (!Number.isFinite(n) || n < 1) return "1";
         if (n > availableCount) return String(availableCount);
         return prev;
       });
     }
-  }, [availableCount]);
+  }, [availableCount, defaultNumQuestions]);
 
   // Toggle helpers
   const toggleSubject = (subjectId) => {
@@ -205,10 +231,12 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test", 
       selectedSubSubtopics: Array.from(selectedSubSubtopics),
       numQuestions: finalNumQuestions,
       types,
-      duration: finalDuration,
+      duration: hideDuration ? null : finalDuration,
       yearMode,
       customYearStart,
       customYearEnd,
+      includeAdvanced: hideDuration ? (includeAdvanced && isPro) : false,
+      unattemptedOnly: hideDuration ? unattemptedOnly : false,
     });
   };
 
@@ -223,7 +251,7 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test", 
           <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
             <h2 className="text-2xl sm:text-3xl font-light tracking-wide text-white">{title}</h2>
             <p className="text-zinc-400 font-light tracking-wider text-xs uppercase">
-              {title === "Create Test" ? "Generate a customized practice exam" : "Compete with others in real-time"}
+              {subtitle || (title === "Create Test" ? "Generate a customized practice exam" : "Compete with others in real-time")}
             </p>
           </div>
           <button onClick={onClose} className="text-zinc-500 hover:text-white transition p-1 rounded-full hover:bg-white/5">
@@ -577,53 +605,115 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test", 
               )}
             </div>
             
-            <div className="space-y-3">
-              <label className="text-xs font-medium text-zinc-400 tracking-[0.2em] uppercase">Duration (Mins)</label>
-              <div className="flex items-center gap-4">
-                <button
-                  type="button"
-                  disabled={parsedDuration <= 1}
-                  onClick={() =>
-                    setDurationInput(String(Math.max(1, (parsedDuration || 5) - 5)))
-                  }
-                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  -
-                </button>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  value={durationInput}
-                  onChange={(e) => {
-                    const raw = e.target.value;
-                    if (!/^\d*$/.test(raw)) return;
-                    if (raw === "") {
-                      setDurationInput("");
-                      return;
+            {!hideDuration ? (
+              <div className="space-y-3">
+                <label className="text-xs font-medium text-zinc-400 tracking-[0.2em] uppercase">Duration (Mins)</label>
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    disabled={parsedDuration <= 1}
+                    onClick={() =>
+                      setDurationInput(String(Math.max(1, (parsedDuration || 5) - 5)))
                     }
-                    const n = Number(raw);
-                    setDurationInput(String(Math.min(360, n)));
-                  }}
-                  onBlur={() => {
-                    if (durationInput === "" || Number(durationInput) < 1) {
-                      setDurationInput("5");
+                    className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    -
+                  </button>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={durationInput}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      if (!/^\d*$/.test(raw)) return;
+                      if (raw === "") {
+                        setDurationInput("");
+                        return;
+                      }
+                      const n = Number(raw);
+                      setDurationInput(String(Math.min(360, n)));
+                    }}
+                    onBlur={() => {
+                      if (durationInput === "" || Number(durationInput) < 1) {
+                        setDurationInput("5");
+                      }
+                    }}
+                    placeholder="30"
+                    className="w-20 bg-transparent border-b border-zinc-800 pb-2 text-center text-white text-xl font-light outline-none focus:border-white transition placeholder-zinc-700"
+                  />
+                  <button
+                    type="button"
+                    disabled={parsedDuration >= 360}
+                    onClick={() =>
+                      setDurationInput(String(Math.min(360, (parsedDuration || 0) + 5)))
                     }
-                  }}
-                  placeholder="30"
-                  className="w-20 bg-transparent border-b border-zinc-800 pb-2 text-center text-white text-xl font-light outline-none focus:border-white transition placeholder-zinc-700"
-                />
-                <button
-                  type="button"
-                  disabled={parsedDuration >= 360}
-                  onClick={() =>
-                    setDurationInput(String(Math.min(360, (parsedDuration || 0) + 5)))
-                  }
-                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  +
-                </button>
+                    className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    +
+                  </button>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="space-y-3">
+                <label className="text-xs font-medium text-zinc-400 tracking-[0.2em] uppercase">Session Options</label>
+                <div className="space-y-2.5 pt-0.5">
+                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 px-3.5 py-2.5">
+                    <div>
+                      <div className="text-xs font-normal text-zinc-200">Unattempted only</div>
+                      <div className="text-[11px] font-light text-zinc-500">Skip questions you already solved</div>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={unattemptedOnly}
+                      onClick={() => setUnattemptedOnly((prev) => !prev)}
+                      className={`w-10 h-5 rounded-full p-0.5 transition-colors shrink-0 cursor-pointer ${
+                        unattemptedOnly ? "bg-white" : "bg-zinc-800 border border-white/15"
+                      }`}
+                    >
+                      <div
+                        className={`w-4 h-4 rounded-full transition-transform ${
+                          unattemptedOnly ? "translate-x-5 bg-black" : "translate-x-0 bg-zinc-400"
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {advancedQuestions.length > 0 && (
+                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 px-3.5 py-2.5">
+                      <div>
+                        <div className="flex items-center gap-1.5 text-xs font-normal text-zinc-200">
+                          <span>Mix in TIFR &amp; JEST</span>
+                          {!isPro && <ProLockBadge />}
+                        </div>
+                        <div className="text-[11px] font-light text-zinc-500">Blend advanced problems into the shuffle</div>
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={includeAdvanced && isPro}
+                        onClick={() => {
+                          if (!isPro) {
+                            onOpenUpgrade?.("Advanced Questions (TIFR & JEST)");
+                            return;
+                          }
+                          setIncludeAdvanced((prev) => !prev);
+                        }}
+                        className={`w-10 h-5 rounded-full p-0.5 transition-colors shrink-0 cursor-pointer ${
+                          includeAdvanced && isPro ? "bg-white" : "bg-zinc-800 border border-white/15"
+                        }`}
+                      >
+                        <div
+                          className={`w-4 h-4 rounded-full transition-transform ${
+                            includeAdvanced && isPro ? "translate-x-5 bg-black" : "translate-x-0 bg-zinc-400"
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Question Types */}
@@ -700,10 +790,10 @@ export default function TestModal({ onClose, onGenerate, title = "Create Test", 
 
           <button 
             onClick={handleGenerate}
-            disabled={types.length === 0 || (syllabusMode === "specific" && selectedSubSubtopics.size === 0) || availableCount === 0 || parsedNumQuestions < 1 || parsedDuration < 1}
+            disabled={types.length === 0 || (syllabusMode === "specific" && selectedSubSubtopics.size === 0) || availableCount === 0 || parsedNumQuestions < 1 || (!hideDuration && parsedDuration < 1)}
             className="px-6 py-2.5 rounded-2xl bg-white text-black text-sm font-medium tracking-wide uppercase hover:bg-zinc-200 transition disabled:opacity-20 disabled:cursor-not-allowed group flex items-center gap-2 cursor-pointer"
           >
-            Start
+            {submitLabel}
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform">
               <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
             </svg>

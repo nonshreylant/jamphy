@@ -4,6 +4,28 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { prisma } from '@/lib/prisma';
 import { updateUserScore } from '@/lib/score';
 
+export async function GET() {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ attemptedIds: [] });
+    }
+
+    const rows = await prisma.attempt.findMany({
+      where: { userId: session.user.id },
+      select: { questionId: true },
+      distinct: ['questionId'],
+    });
+
+    return NextResponse.json({
+      attemptedIds: rows.map((r) => r.questionId),
+    });
+  } catch (error) {
+    console.error("Error fetching attempted question IDs:", error);
+    return NextResponse.json({ attemptedIds: [] }, { status: 500 });
+  }
+}
+
 export async function POST(req) {
   try {
     const session = await getServerSession(authOptions);
