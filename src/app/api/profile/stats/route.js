@@ -14,67 +14,60 @@ export async function GET(req) {
 
     const userId = session.user.id;
 
-    // 1. Stats row
-    const userScore = await prisma.userScore.findUnique({
-      where: { userId }
-    });
+    const ninetyDaysAgo = new Date();
+    ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
+
+    // Run all profile queries in parallel (1 roundtrip instead of 7 serial roundtrips)
+    const [
+      userScore,
+      followersCount,
+      followingCount,
+      recentActivity,
+      subjectCorrectGroups,
+      attemptsLast90Days,
+    ] = await Promise.all([
+      prisma.userScore.findUnique({ where: { userId } }),
+      prisma.follow.count({ where: { followingId: userId } }),
+      prisma.follow.count({ where: { followerId: userId } }),
+      prisma.attempt.findMany({
+        where: { userId },
+        orderBy: { createdAt: 'desc' },
+        take: 10,
+        select: { id: true, subject: true, isCorrect: true, timeTaken: true, createdAt: true },
+      }),
+      prisma.attempt.groupBy({
+        by: ['subject', 'isCorrect'],
+        where: { userId },
+        _count: { _all: true },
+      }),
+      prisma.attempt.findMany({
+        where: {
+          userId,
+          createdAt: { gte: ninetyDaysAgo },
+        },
+        select: { createdAt: true },
+      }),
+    ]);
 
     const totalQuestions = userScore?.questionsAttempted || 0;
     const totalCorrect = userScore?.correctAnswers || 0;
     const accuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
 
-    const followersCount = await prisma.follow.count({ where: { followingId: userId } });
-    const followingCount = await prisma.follow.count({ where: { followerId: userId } });
+    // Aggregate subject breakdown from single grouped query
+    const subjectMap = new Map();
+    for (const row of subjectCorrectGroups) {
+      const key = row.subject || "Unknown";
+      const cur = subjectMap.get(key) || { subject: key, total: 0, correct: 0 };
+      const cnt = row._count._all || 0;
+      cur.total += cnt;
+      if (row.isCorrect) cur.correct += cnt;
+      subjectMap.set(key, cur);
+    }
 
-    // 2. Recent activity
-    const recentActivity = await prisma.attempt.findMany({
-      where: { userId },
-      orderBy: { createdAt: 'desc' },
-      take: 10
-    });
-
-    // 3. Subject breakdown
-    // We can aggregate attempts by subject
-    const subjectStats = await prisma.attempt.groupBy({
-      by: ['subject'],
-      where: { userId },
-      _count: { isCorrect: true },
-      _sum: {
-        timeTaken: true
-      }
-    });
-    
-    // We also need correct count per subject
-    // prisma groupBy doesn't easily let us filter inside the aggregate, so we fetch all subjects and correct ones
-    const correctSubjectStats = await prisma.attempt.groupBy({
-      by: ['subject'],
-      where: { userId, isCorrect: true },
-      _count: { isCorrect: true }
-    });
-
-    const breakdown = subjectStats.map(stat => {
-      const correctStat = correctSubjectStats.find(s => s.subject === stat.subject);
-      const total = stat._count.isCorrect;
-      const correct = correctStat ? correctStat._count.isCorrect : 0;
-      return {
-        subject: stat.subject || "Unknown",
-        total,
-        correct,
-        accuracy: total > 0 ? Math.round((correct / total) * 100) : 0
-      };
-    });
-
-    // 4. Streak calendar (last 90 days)
-    const ninetyDaysAgo = new Date();
-    ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
-
-    const attemptsLast90Days = await prisma.attempt.findMany({
-      where: {
-        userId,
-        createdAt: { gte: ninetyDaysAgo }
-      },
-      select: { createdAt: true }
-    });
+    const breakdown = Array.from(subjectMap.values()).map((s) => ({
+      ...s,
+      accuracy: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0,
+    }));
 
     const getISTDateStr = (d) => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 

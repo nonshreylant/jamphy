@@ -84,7 +84,12 @@ export const authOptions = {
         return token;
       }
 
-      // Access token has expired, try to update it
+      // Do not keep retrying Google token refresh on every API call if it already failed
+      if (token.error === "RefreshAccessTokenError") {
+        return token;
+      }
+
+      // Access token has expired, try to update it (with a strict 3s timeout so requests never hang)
       try {
         if (!token.refresh_token) {
           throw new Error("No refresh token available");
@@ -99,6 +104,7 @@ export const authOptions = {
             refresh_token: token.refresh_token,
           }),
           method: "POST",
+          signal: AbortSignal.timeout(3000),
         });
 
         const tokens = await response.json();
@@ -163,7 +169,7 @@ export const authOptions = {
       return session;
     },
   },
-  debug: true,
+  debug: false,
 };
 
 const handler = NextAuth(authOptions);

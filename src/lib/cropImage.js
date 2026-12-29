@@ -66,8 +66,19 @@ export default async function getCroppedImg(
 
   ctx.putImageData(data, 0, 0);
 
+  // Downscale avatar to max 256x256 so DB storage & session payloads stay ~10-20 KB instead of >1 MB
+  const MAX_DIM = 256;
+  const outWidth = Math.min(MAX_DIM, pixelCrop.width);
+  const outHeight = Math.min(MAX_DIM, pixelCrop.height);
+  const outCanvas = document.createElement('canvas');
+  outCanvas.width = outWidth;
+  outCanvas.height = outHeight;
+  const outCtx = outCanvas.getContext('2d');
+  outCtx.imageSmoothingEnabled = true;
+  outCtx.imageSmoothingQuality = 'high';
+  outCtx.drawImage(canvas, 0, 0, outWidth, outHeight);
+
   return new Promise((resolve) => {
-    // Convert canvas to a Base64 string at high quality
-    resolve(canvas.toDataURL('image/jpeg', 0.9));
+    resolve(outCanvas.toDataURL('image/jpeg', 0.82));
   });
 }

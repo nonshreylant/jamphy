@@ -19,11 +19,15 @@ export default function ProfilePage() {
   const router = useRouter();
   const { navigateWithTransition } = useTransitionContext();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const fetcher = (url) => fetch(url).then((res) => res.json());
+  const fetcher = async (url) => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Failed to load profile stats");
+    return res.json();
+  };
   const { data: profileData, error, isLoading } = useSWR(
     status === "authenticated" ? "/api/profile/stats" : null,
     fetcher,
-    { revalidateOnFocus: true }
+    { revalidateOnFocus: false, dedupingInterval: 30000 }
   );
 
   useEffect(() => {
@@ -32,7 +36,7 @@ export default function ProfilePage() {
     }
   }, [status, router]);
 
-  if (status === "loading" || (status === "authenticated" && isLoading)) {
+  if (status === "loading") {
     return (
       <div className="min-h-screen bg-transparent text-white flex items-center justify-center relative z-0">
         <div className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/bgpicdarker.png')" }} />
@@ -125,7 +129,27 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {profileData && (
+        {isLoading && !profileData && (
+          <div className="space-y-12 animate-pulse">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="border-b border-white/10 pb-4 space-y-2.5">
+                  <div className="h-3 w-24 rounded bg-white/10" />
+                  <div className="h-8 w-16 rounded bg-white/10" />
+                </div>
+              ))}
+            </div>
+            <div className="h-36 rounded-2xl bg-white/[0.04] border border-white/[0.07]" />
+          </div>
+        )}
+
+        {error && !profileData && (
+          <div className="py-10 text-center text-sm font-light text-zinc-400">
+            Could not load stats right now. Please refresh in a moment.
+          </div>
+        )}
+
+        {profileData?.stats && (
           <>
             {/* STATS ROW */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
