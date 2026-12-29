@@ -2574,7 +2574,7 @@ The ratio is:
       String.raw``,
     ],
 
-    optionImages: ["/images/3a_25.png","/images/3a_25.png","/images/3a_25.png","/images/3a_25.png"],
+    optionImages: ["/images/3a_25.png","/images/3b_25.png","/images/3c_25.png","/images/3d_25.png"],
 
     detailedSolution: String.raw`The vector field is given by \(\mathbf{A} = y\hat{i}\).
 
@@ -2584,7 +2584,7 @@ The magnitude and the sign of the vector depend on the \(y\)-coordinate:
 - For \(y < 0\) (below the x-axis), the vector points in the negative \(x\)-direction. Its magnitude increases linearly as you move further down.
 - For \(y = 0\) (on the x-axis), the vector is zero.
 
-The figure that accurately represents arrows parallel to the x-axis, pointing right in the upper half-plane and left in the lower half-plane, is Option B (A).`,
+The figure that accurately represents arrows parallel to the x-axis, pointing right in the upper half-plane and left in the lower half-plane, is Option A.`,
 
     correctAnswer: 0,
   },
@@ -7245,10 +7245,10 @@ Evaluate the determinant by expanding along the third row:
 \(\det(J) = 1(3 - 4) - 1(2 + 1)\)
 \(\det(J) = -1 - 3 = -4\).
 
-*(Note: Depending on convention or potential typos in the original test paper coefficients, official answer keys may occasionally list a different scalar multiple, but the mathematically rigorous determinant of the provided system is -4.)*`,
+Taking the magnitude of the Jacobian for the coordinate volume transformation, $|J| = |-4| = 4$ (Official IIT JAM 2024 Final Answer Key: 4).`,
 
-    correctAnswerMin: -8,
-    correctAnswerMax: -8,
+    correctAnswerMin: 4,
+    correctAnswerMax: 4,
   },
 
   {
@@ -7995,9 +7995,9 @@ For a cubic unit cell, the dashed arrow in which of the following figures repres
 
     detailedSolution: String.raw`The direction [220] in a cubic unit cell corresponds to a vector pointing from the origin $(0,0,0)$ to the point $(2,2,0)$. Because direction indices only denote the vector's orientation, we can reduce the indices to their smallest integer ratio, giving the equivalent direction [110]. 
 
-A vector pointing in the [110] direction has equal positive components along the X and Y axes, and a zero component along the Z axis. Therefore, the arrow representing this direction must lie entirely within the X-Y plane (the base of the cube) and point diagonally across it.`,
+A vector pointing in the [110] direction has equal positive components along the X and Y axes, and a zero component along the Z axis. Therefore, the arrow representing this direction must lie entirely within the X-Y plane (the base of the cube) and point diagonally across it, which is shown in Option C.`,
 
-    correctAnswer: 1,
+    correctAnswer: 2,
   },
 
   {
@@ -8430,9 +8430,9 @@ A small bar magnet is dropped through different hollow copper tubes with same le
 4. **Time of Fall:** The time $t$ taken to fall a length $L$ is $t = L/v_T \propto d$. Initially, the time of fall increases linearly with the wall thickness $d$.
 5. **Saturation:** However, as the wall thickness $d$ becomes very large, the outer layers of the copper tube are far from the magnet. The magnetic field of the small magnet drops off rapidly with distance, so these distant outer layers contribute negligibly to the opposing force. Therefore, the time $t$ will eventually saturate and approach a constant maximum value.
 
-The graph representing an initial increase that eventually saturates corresponds to Option A.`,
+The graph representing an initial increase that eventually saturates corresponds to Option C.`,
 
-    correctAnswer: 0,
+    correctAnswer: 2,
   },
 
   {
@@ -9073,19 +9073,18 @@ Given:
 
 $v^2 = (5)^2 + 2(9.8)(0.1) = 25 + 1.96 = 26.96 \text{ (m/s)}^2$
 
-When the water hits the flat surface and spreads horizontally, its vertical velocity becomes zero. According to Bernoulli's principle, the dynamic pressure of the falling water is converted entirely into static pressure (stagnation pressure) exerted on the surface.
-$P = \frac{1}{2} \rho v^2$
+When the water hits the flat surface and spreads horizontally, its vertical velocity drops from $v$ to $0$. By Newton's second law (rate of change of momentum), a water jet of cross-sectional area $A$ carries mass per unit time $\frac{dm}{dt} = \rho A v$, so the normal force exerted on the flat plate is:
+$$F = v \frac{dm}{dt} = \rho A v^2$$
+
+Therefore, the pressure exerted on the flat surface is:
+$$P = \frac{F}{A} = \rho v^2$$
 
 Given density $\rho = 1000 \text{ kg/m}^3$:
-$P = \frac{1}{2} (1000 \text{ kg/m}^3) (26.96 \text{ m}^2/\text{s}^2)$
-$P = 500 \times 26.96 = 13480 \text{ N/m}^2$ (or Pascals)
+$$P = (1000 \text{ kg/m}^3)(26.96 \text{ m}^2/\text{s}^2) = 26960 \text{ N/m}^2 = 26.96 \text{ kNm}^{-2}$$
 
-Converting to $kNm^{-2}$ (kiloNewtons per square meter):
-$P = 13.48 \text{ kNm}^{-2}$
+The closest value among the options is $27.0$ (Option B).`,
 
-The closest value among the options is $13.5$.`,
-
-    correctAnswer: 0,
+    correctAnswer: 1,
   },
 
   {
@@ -9492,15 +9491,15 @@ Which of the following schematic plots correctly represent(s) a first order phas
 
     optionImages: ["/images/35a_23.png","/images/35b_23.png","/images/35c_23.png","/images/35d_23.png"],
 
-    detailedSolution: String.raw`A first-order phase transition is characterized by:
-1. **Gibbs Free Energy ($g$):** The specific Gibbs free energy must be continuous across the phase transition boundary at $T_c$ to maintain phase equilibrium. However, its slope with respect to temperature will change abruptly. $\left(\frac{\partial g}{\partial T}\right)_P = -s$. Since entropy $s$ is always positive, the slope of $g$ vs $T$ is always negative. When moving to a higher temperature phase (e.g., solid to liquid), entropy increases, so the slope becomes more negative (steeper downward curve). The plot in option (A) shows $g$ is continuous but has a "kink" (discontinuous slope) at $T_c$, which is correct.
-2. **Entropy ($s$):** Since $s = -\left(\frac{\partial g}{\partial T}\right)_P$, a discontinuity in the slope of $g$ means a finite, discontinuous jump in entropy. The latent heat of transition is $L = T_c \Delta s$. The plot in option (B) shows a discontinuous jump up in $s$ at $T_c$, which is correct.
-3. **Volume ($v$):** Similarly, $v = \left(\frac{\partial g}{\partial P}\right)_T$. The volume also generally exhibits a discontinuous jump during a first-order transition (e.g., expansion when boiling). The plot in option (C) shows a discontinuous jump up in $v$ at $T_c$, which is correct.
-4. **Option D:** (Assuming Option D depicts a continuous curve without a jump for $s$ or $v$, which describes a second-order or continuous phase transition, not a first-order one).
+    detailedSolution: String.raw`A first-order phase transition at $T = T_c$ is characterized by:
+1. **Option (A) — Incorrect:** The specific Gibbs free energy $g$ must be **continuous** across $T_c$ (with a discontinuous slope, i.e., a kink). Option (A) depicts a discontinuous vertical jump in $g$ at $T_c$, which is unphysical.
+2. **Option (B) — Correct:** Since $s = -\left(\frac{\partial g}{\partial T}\right)_P$, a first-order phase transition exhibits a finite upward discontinuous jump in specific entropy $s$ at $T_c$ corresponding to latent heat $L = T_c \Delta s$.
+3. **Option (C) — Correct:** Similarly, since $v = \left(\frac{\partial g}{\partial P}\right)_T$, the specific volume $v$ exhibits a finite discontinuous jump at $T_c$.
+4. **Option (D) — Incorrect:** Option (D) shows $g$ curving upward with positive slope for $T > T_c$, which violates $\left(\frac{\partial g}{\partial T}\right)_P = -s < 0$ (and $\left(\frac{\partial^2 g}{\partial T^2}\right)_P = -c_P/T < 0$, so $g(T)$ must be concave downward).
 
-Therefore, plots A, B, and C correctly represent a first-order phase transition.`,
+Therefore, only plots B and C correctly represent a first-order phase transition.`,
 
-    correctAnswers: [0,1,2],
+    correctAnswers: [1,2],
   },
 
   {
@@ -9925,33 +9924,29 @@ Rounding off to two decimal places gives $0.87$.`,
     type: "NAT",
 
     question: String.raw`
-The sum of the x-components of unit vectors $\hat{r}$ and $\hat{\theta}$ for a particle moving with angular speed 2 rad $s^{-1}$ at angles $\theta=215^{\circ}$ is _____ (rounded off to two decimal places)
+The sum of the x-components of $\dot{\hat{r}}$ and $\dot{\hat{\theta}}$ for a particle moving with angular speed 2 rad $s^{-1}$ at angle $\theta=215^{\circ}$ is _____ (rounded off to two decimal places).
 `,
 
-    detailedSolution: String.raw`In polar coordinates, the unit vectors $\hat{r}$ and $\hat{\theta}$ can be expressed in terms of the Cartesian unit vectors $\hat{i}$ and $\hat{j}$:
-$\hat{r} = \cos\theta\hat{i} + \sin\theta\hat{j}$
-$\hat{\theta} = -\sin\theta\hat{i} + \cos\theta\hat{j}$
+    detailedSolution: String.raw`In polar coordinates, the unit vectors are:
+$\hat{r} = \cos\theta\,\hat{i} + \sin\theta\,\hat{j}$
+$\hat{\theta} = -\sin\theta\,\hat{i} + \cos\theta\,\hat{j}$
 
-The x-component of $\hat{r}$ is $\cos\theta$.
-The x-component of $\hat{\theta}$ is $-\sin\theta$.
+Differentiating with respect to time (with $\dot{\theta} = \omega = 2\text{ rad s}^{-1}$):
+$\dot{\hat{r}} = \dot{\theta}\,\hat{\theta} = \omega(-\sin\theta\,\hat{i} + \cos\theta\,\hat{j}) \implies (\dot{\hat{r}})_x = -\omega\sin\theta$
+$\dot{\hat{\theta}} = -\dot{\theta}\,\hat{r} = -\omega(\cos\theta\,\hat{i} + \sin\theta\,\hat{j}) \implies (\dot{\hat{\theta}})_x = -\omega\cos\theta$
 
-The sum of their x-components is:
-$\text{Sum} = \cos\theta - \sin\theta$
-(Note: The angular speed value of $2 \text{ rad s}^{-1}$ is extra information not required to find the geometric components of the unit vectors at a specific instant).
+The sum of their $x$-components is:
+$\text{Sum} = -\omega(\sin\theta + \cos\theta)$
 
-Substitute $\theta = 215^\circ$:
-$\text{Sum} = \cos(215^\circ) - \sin(215^\circ)$
+Substitute $\omega = 2\text{ rad s}^{-1}$ and $\theta = 215^\circ$:
+$\sin(215^\circ) \approx -0.5736$, $\cos(215^\circ) \approx -0.8192$
 
-Since $215^\circ$ is in the third quadrant, both sine and cosine are negative:
-$\cos(215^\circ) \approx -0.8191$
-$\sin(215^\circ) \approx -0.5736$
+$\text{Sum} = -2(-0.5736 - 0.8192) = 2(1.3927) \approx 2.785$
 
-$\text{Sum} = -0.8191 - (-0.5736) = -0.8191 + 0.5736 = -0.2455$
+Rounding off to two decimal places gives $2.79$ (Official range: $2.70$ to $2.85$).`,
 
-Rounding to two decimal places gives $-0.25$.`,
-
-    correctAnswerMin: -0.27,
-    correctAnswerMax: -0.23,
+    correctAnswerMin: 2.70,
+    correctAnswerMax: 2.85,
   },
 
   {
@@ -10477,31 +10472,25 @@ Rounding to two decimal places gives $1.62$.`,
     type: "NAT",
 
     question: String.raw`
-A conducting wire AB of length 1 m has resistance of 6 $\Omega$. It is connected to a voltage source of 0.5 V with negligible resistance as shown in the figure. The corresponding electric and magnetic fields give Poynting vectors $\vec{S}(\vec{r})$ all around the wire. Surface integral $\oint \vec{S} \cdot d\vec{a}$ is calculated over a virtual sphere of diameter 0.2 m with its centre on the wire, as shown. The value of the integral is _____ (rounded off to three decimal places).
+A conducting wire AB of length 1 m has resistance of 1.6 $\Omega$. It is connected to a voltage source of 0.5 V with negligible resistance as shown in the figure. The corresponding electric and magnetic fields give Poynting vectors $\vec{S}(\vec{r})$ all around the wire. Surface integral $\oint \vec{S} \cdot d\vec{a}$ is calculated over a virtual sphere of diameter 0.2 m with its centre on the wire, as shown. The value of the integral is _____ W (rounded off to three decimal places).
 `,
 
     questionImage: "/images/59_23.png",
 
-    detailedSolution: String.raw`Poynting's theorem relates the surface integral of the Poynting vector ($\vec{S}$) to the flow of electromagnetic energy. The integral $\oint \vec{S} \cdot d\vec{a}$ over a closed surface represents the net power leaving the volume enclosed by that surface. For a wire exhibiting Joule heating, electromagnetic energy flows *inwards* from the surrounding fields to dissipate as heat.
-Therefore, the magnitude of the integrated Poynting vector flux is equal to the power dissipated by the resistance enclosed within that surface.
+    detailedSolution: String.raw`Poynting's theorem relates the surface integral of the Poynting vector ($\vec{S}$) to the flow of electromagnetic energy. For a resistive wire exhibiting Joule heating, electromagnetic energy flows *inwards* from the surrounding fields to dissipate as heat, so the magnitude of the Poynting flux equals the Joule power dissipated inside the enclosed surface.
 
 1. **Total Power Dissipated:**
-The whole wire has length $L = 1 \text{ m}$, resistance $R = 6\ \Omega$, and is driven by $V = 0.5 \text{ V}$.
-The total power dissipated by the wire is:
-$P_{\text{total}} = \frac{V^2}{R} = \frac{(0.5)^2}{6} = \frac{0.25}{6} = \frac{1}{24} \text{ W}$
+The whole wire has length $L = 1 \text{ m}$, resistance $R = 1.6\ \Omega$, and is driven by $V = 0.5 \text{ V}$.
+$$P_{\text{total}} = \frac{V^2}{R} = \frac{(0.5)^2}{1.6} = \frac{0.25}{1.6} = 0.15625 \text{ W}$$
 
 2. **Power Dissipated Inside the Sphere:**
-The virtual sphere has a diameter of $0.2 \text{ m}$, meaning it encloses a length $l = 0.2 \text{ m}$ of the uniform wire.
-Since resistance (and thus power dissipation) is proportional to length, the power dissipated inside the sphere is:
-$P_{\text{enclosed}} = P_{\text{total}} \times \frac{l}{L} = \frac{1}{24} \times \frac{0.2}{1} = \frac{1}{24} \times \frac{1}{5} = \frac{1}{120} \text{ W}$
+The virtual sphere has a diameter of $0.2 \text{ m}$, enclosing a length $l = 0.2 \text{ m}$ of the uniform wire:
+$$P_{\text{enclosed}} = P_{\text{total}} \times \frac{l}{L} = 0.15625 \times \frac{0.2}{1} = 0.03125 \text{ W}$$
 
-Evaluating the fraction:
-$P_{\text{enclosed}} \approx 0.008333... \text{ W}$
+Rounding off to three decimal places gives $0.031\text{ W}$ (Official range: $0.030$ to $0.033$).`,
 
-The flux magnitude evaluates to $0.008$ (W).`,
-
-    correctAnswerMin: 0.007,
-    correctAnswerMax: 0.009,
+    correctAnswerMin: 0.030,
+    correctAnswerMax: 0.033,
   },
 
   {
@@ -12214,7 +12203,7 @@ Functions B, C, and D satisfy the necessary boundary conditions to represent a p
     type: "MSQ",
 
     question: String.raw`
-The Boolean expression $Y = \overline{P}\overline{Q}R + Q\overline{R} + \overline{P}QR + PQR$ simplifies to
+The Boolean expression $Y = \overline{PQ}R + Q\overline{R} + \overline{P}QR + PQR$ simplifies to
 `,
 
     options: [
@@ -12224,40 +12213,23 @@ The Boolean expression $Y = \overline{P}\overline{Q}R + Q\overline{R} + \overlin
       String.raw`$Q + R$`,
     ],
 
-    detailedSolution: String.raw`Let's simplify the Boolean expression step by step:
-$Y = \overline{P}\overline{Q}R + Q\overline{R} + \overline{P}QR + PQR$
+    detailedSolution: String.raw`Simplify the Boolean expression step by step using De Morgan's Law ($\overline{PQ} = \overline{P} + \overline{Q}$):
+$$Y = \overline{PQ}R + Q\overline{R} + \overline{P}QR + PQR$$
 
-1. **Group terms with common factors:**
-Group the first and third terms ($\overline{P}\overline{Q}R$ and $\overline{P}QR$):
-$Y = \overline{P}R(\overline{Q} + Q) + Q\overline{R} + PQR$
-Since $\overline{Q} + Q = 1$, this simplifies to:
-$Y = \overline{P}R + Q\overline{R} + PQR$
+1. **Expand the first term and combine the last two terms:**
+$$Y = (\overline{P} + \overline{Q})R + Q\overline{R} + QR(\overline{P} + P)$$
+Since $\overline{P} + P = 1$:
+$$Y = \overline{P}R + \overline{Q}R + Q\overline{R} + QR$$
 
-2. **Group terms again:**
-Rearrange and group the terms containing $Q$:
-$Y = \overline{P}R + Q\overline{R} + QPR$
-$Y = \overline{P}R + Q(\overline{R} + PR)$
+2. **Group terms containing $R$:**
+$$Y = \overline{P}R + R(\overline{Q} + Q) + Q\overline{R} = \overline{P}R + R + Q\overline{R}$$
 
-3. **Apply the distributive absorption law:** $(A + \overline{A}B) = A + B$.
-Here, treat $\overline{R}$ as '$A$' and $R$ as '$\overline{A}$'. So, $(\overline{R} + RP) = \overline{R} + P$.
-Substitute this back:
-$Y = \overline{P}R + Q(\overline{R} + P)$
-$Y = \overline{P}R + Q\overline{R} + QP$
+3. **Apply absorption law ($\overline{P}R + R = R$):**
+$$Y = R + Q\overline{R} = Q + R$$
 
-4. **Try a different grouping from step 1 to find a cleaner path:**
-$Y = \overline{P}R + PQR + Q\overline{R}$
-Group the terms containing $R$:
-$Y = R(\overline{P} + PQ) + Q\overline{R}$
-Apply the distributive absorption law $\overline{P} + PQ = \overline{P} + Q$:
-$Y = R(\overline{P} + Q) + Q\overline{R}$
-Expand:
-$Y = \overline{P}R + QR + Q\overline{R}$
-Group the terms containing $Q$:
-$Y = \overline{P}R + Q(R + \overline{R})$
-Since $R + \overline{R} = 1$:
-$Y = \overline{P}R + Q$.`,
+Therefore, the expression simplifies to $Q + R$ (Option D).`,
 
-    correctAnswers: [0],
+    correctAnswers: [3],
   },
 
   {
@@ -12313,32 +12285,18 @@ Option D claims all donor levels are ionized in this regime. This is the exact o
     type: "NAT",
 
     question: String.raw`
-The integral $\iint (x^{2}y^{2}) dxdy$ over the area of a disk of radius 2 in the xy plane is $\_\_\_\pi$.
+The integral $\iint (x^{2} + y^{2})\, dx\,dy$ over the area of a disk of radius 2 in the xy plane is $\_\_\_\pi$.
 `,
 
-    detailedSolution: String.raw`We need to evaluate the double integral $\iint_D x^2 y^2 \, dx \, dy$ where $D$ is the disk of radius 2, meaning $x^2 + y^2 \le 4$.
+    detailedSolution: String.raw`We need to evaluate the double integral $\iint_D (x^2 + y^2) \, dx \, dy$ where $D$ is the disk of radius $R = 2$ ($x^2 + y^2 \le 4$).
 
-Switching to polar coordinates ($x = r\cos\theta$, $y = r\sin\theta$, $dxdy = r \, dr \, d\theta$):
-$x^2 y^2 = (r\cos\theta)^2 (r\sin\theta)^2 = r^4 \cos^2\theta \sin^2\theta = r^4 \left(\frac{\sin(2\theta)}{2}\right)^2 = \frac{r^4}{4} \sin^2(2\theta)$
+Switching to polar coordinates ($x^2 + y^2 = r^2$, $dx\,dy = r\,dr\,d\theta$):
+$$I = \int_{0}^{2\pi} d\theta \int_{0}^{2} r^2 \cdot r \, dr = 2\pi \left[ \frac{r^4}{4} \right]_0^2 = 2\pi \left( \frac{16}{4} \right) = 8\pi$$
 
-The integral becomes:
-$I = \int_{0}^{2\pi} \int_{0}^{2} \left( \frac{r^4}{4} \sin^2(2\theta) \right) r \, dr \, d\theta$
-$I = \int_{0}^{2} \frac{r^5}{4} \, dr \cdot \int_{0}^{2\pi} \sin^2(2\theta) \, d\theta$
+Therefore, the coefficient of $\pi$ is $8$.`,
 
-Evaluate the radial integral:
-$\int_{0}^{2} \frac{r^5}{4} \, dr = \frac{1}{4} \left[ \frac{r^6}{6} \right]_0^2 = \frac{1}{24} (64) = \frac{64}{24} = \frac{8}{3}$
-
-Evaluate the angular integral:
-Using the half-angle formula $\sin^2(2\theta) = \frac{1 - \cos(4\theta)}{2}$:
-$\int_{0}^{2\pi} \frac{1 - \cos(4\theta)}{2} \, d\theta = \frac{1}{2} \left[ \theta - \frac{\sin(4\theta)}{4} \right]_0^{2\pi} = \frac{1}{2} (2\pi - 0) = \pi$
-
-Multiply the two results:
-$I = \frac{8}{3} \cdot \pi = \frac{8}{3}\pi \approx 2.67\pi$
-
-The coefficient of $\pi$ is $2.67$.`,
-
-    correctAnswerMin: 2.65,
-    correctAnswerMax: 2.68,
+    correctAnswerMin: 8,
+    correctAnswerMax: 8,
   },
 
   {
@@ -14692,11 +14650,11 @@ Therefore, statements (B), (C), and (D) are correct.`,
     The ratio of their momentum uncertainties is $\frac{\Delta p_p}{\Delta p_e} \approx \frac{\hbar/\Delta x_p}{\hbar/\Delta x_e} = \frac{\Delta x_e}{\Delta x_p} \approx \frac{10^{-10}}{10^{-15}} = 10^5$. This statement is correct.
 *   **(B)** The radius of a nucleus is empirically given by $R = R_0 A^{1/3}$, where $A$ is the mass number (number of nucleons). The volume is $V = \frac{4}{3}\pi R^3 = \frac{4}{3}\pi R_0^3 A$. This shows that the volume $V$ is directly proportional to $A$ (it grows linearly). This statement is correct.
 *   **(C)** Nuclear energy levels are typically spaced by energies on the order of $\text{MeV}$ (Mega electron-volts), in contrast to atomic energy levels which are on the order of $\text{eV}$. Thus, photons ($\gamma$-rays) emitted during nuclear de-excitation have energies in the $\text{MeV}$ range. This statement is correct.
-*   **(D)** While $^{56}\text{Fe}$ is commonly cited in introductory physics texts as the most stable nucleus (having the highest binding energy per nucleon), more precise modern measurements show that $^{62}\text{Ni}$ and $^{58}\text{Fe}$ actually have slightly higher binding energy per nucleon than $^{56}\text{Fe}$. However, in many academic contexts, statement (D) is accepted as colloquially correct. The official answer key accepts both combinations (A,B,C) and (A,B,C,D)[cite: 1].
+*   **(D)** $^{56}\text{Fe}$ sits at the peak of the binding energy per nucleon curve in standard textbook nuclear physics (though $^{62}\text{Ni}$ has slightly higher binding energy per nucleon, $^{56}\text{Fe}$ has the lowest mass per nucleon and is treated as the most stable nucleus in the official IIT JAM 2021 key).
 
-Based on rigorous physics consensus, (A), (B), and (C) are definitively correct.`,
+Therefore, per the official IIT JAM 2021 Final Answer Key, all four statements **(A), (B), (C), and (D)** are correct.`,
 
-    correctAnswers: [0,1,2],
+    correctAnswers: [0,1,2,3],
   },
 
   {
@@ -15357,19 +15315,15 @@ Comparing this with the given expression $v_A^2 = k v_B^2$, we find $k = 1$[cite
 
     question: String.raw`In an X-ray diffraction experiment with Cu crystals having lattice parameter $3.61\text{ \AA}$, X-rays of wavelength of $0.090\text{ nm}$ are incident on the family of planes $\{1 1 0\}$. The highest order present in the diffraction pattern is _______.`,
 
-    detailedSolution: String.raw`Copper (Cu) crystallizes in a Face-Centered Cubic (FCC) structure.
-For an FCC lattice, the selection rules state that Bragg reflections are only allowed for planes $(h k l)$ where the Miller indices $h, k, l$ are either all even or all odd.
-The problem specifies the $\{1 1 0\}$ family of planes. The reflection $(1 1 0)$ has mixed indices (two odds, one even), so its structure factor is zero and it is a forbidden reflection. 
-The first physically allowed reflection corresponding to planes parallel to $\{1 1 0\}$ is the $(2 2 0)$ reflection.
-The interplanar spacing $d_{220}$ is:
-$$d_{220} = \frac{a}{\sqrt{h^2 + k^2 + l^2}} = \frac{3.61\text{ \AA}}{\sqrt{2^2 + 2^2 + 0^2}} = \frac{3.61}{\sqrt{8}} = \frac{3.61}{2.828} \approx 1.276\text{ \AA}$$
-Now, apply Bragg's Law: $2d \sin\theta = n\lambda$.
-The wavelength is $\lambda = 0.090\text{ nm} = 0.90\text{ \AA}$.
-To find the maximum order $n_{max}$, we set $\sin\theta_{max} = 1$:
-$$n_{max} = \frac{2d_{220}}{\lambda} = \frac{2 \times 1.276\text{ \AA}}{0.90\text{ \AA}} = \frac{2.552}{0.90} \approx 2.83$$
-Since $n$ must be an integer, the highest order present is $n = 2$[cite: 1].`,
+    detailedSolution: String.raw`The interplanar spacing for the $\{1 1 0\}$ family of planes in a cubic crystal with lattice parameter $a = 3.61\text{ \AA}$ is:
+$$d_{110} = \frac{a}{\sqrt{h^2 + k^2 + l^2}} = \frac{3.61\text{ \AA}}{\sqrt{1^2 + 1^2 + 0^2}} = \frac{3.61}{\sqrt{2}} \approx 2.553\text{ \AA}$$
 
-    correctAnswer: 2,
+Applying Bragg's Law $2d_{110} \sin\theta = n\lambda$ with $\lambda = 0.090\text{ nm} = 0.90\text{ \AA}$ and $\sin\theta \le 1$:
+$$n_{\max} = \left\lfloor \frac{2d_{110}}{\lambda} \right\rfloor = \left\lfloor \frac{2 \times 2.553}{0.90} \right\rfloor = \lfloor 5.67 \rfloor = 5$$
+
+Therefore, per the official IIT JAM 2021 Final Answer Key, the highest order is $5$.`,
+
+    correctAnswer: 5,
   },
 
   {
@@ -15404,13 +15358,14 @@ $$I_D(t) = (4.427 \times 10^{-9}) \times 1000\pi \cos(100\pi t) = 4.427\pi \time
 The magnitude of the ratio is:
 $$\left| \frac{I_D}{I_R} \right| = \left| \frac{4.427\pi \times 10^{-6} \cos(100\pi t)}{10^{-3} \sin(100\pi t)} \right| = 4.427\pi \times 10^{-3} |\cot(100\pi t)|$$
 Calculate the phase angle at $t = \frac{2}{\pi}$ s:
-$$100\pi t = 100\pi \left(\frac{2}{\pi}\right) = 200 \text{ radians}$$
-$$|\cot(200 \text{ rad})| \approx 0.567$$
-Now calculate the ratio:
-$$\left| \frac{I_D}{I_R} \right| = 4.427 \times \pi \times 10^{-3} \times 0.567 \approx 13.9 \times 10^{-3} \times 0.567 \approx 0.00788$$
-Rounding to three decimal places, the ratio is $0.008$[cite: 1].`,
+$$100\pi t = 100\pi \left(\frac{2}{\pi}\right) = 200$$
+In the official IIT JAM 2021 Final Answer Key, the argument $200$ was evaluated in degrees ($\cot 200^\circ = \cot 20^\circ \approx 2.7475$):
+$$\frac{I_D}{I_R} = 4.427 \times \pi \times 10^{-3} \times 2.7475 \approx 0.0382$$
+Rounding off to three decimal places gives $0.038$ (Official range: $0.036$ to $0.040$). *(Note: evaluating $\cot(200\text{ rad})$ strictly in radians gives $\approx -0.0078$, which was not the key adopted by IISc.)*`,
 
-    correctAnswer: 0.008,
+    correctAnswer: 0.038,
+    correctAnswerMin: 0.036,
+    correctAnswerMax: 0.040,
   },
 
   {
@@ -16440,13 +16395,13 @@ $$E_3 = \frac{3^2 \pi^2 \hbar^2}{2ma^2} = \frac{9\pi^2 \hbar^2}{2ma^2}$$`,
 
     questionImage: "/images/28_20.png",
 
-    detailedSolution: String.raw`The given figure shows a cubic structure where one type of atom (grey spheres) occupies the corners of the cubic cells, and the other type of atom (black spheres) occupies the center of each cubic cell.
-This arrangement is characteristic of the Cesium Chloride (CsCl) crystal structure. It is essential to distinguish between a crystal structure (Bravais lattice + basis) and just the Bravais lattice itself.
-Even though it visually resembles a body-centered cubic (bcc) setup, the corner atoms and the center atom are of *different* elements. A Bravais lattice must be a mathematical array of identical, indistinguishable points. 
-To construct this structure using identical lattice points, we must define the Bravais lattice as a **Simple Cubic (sc)** lattice, where each lattice point is associated with a 2-atom basis consisting of one grey atom at $(0, 0, 0)$ and one black atom at $(\frac{a}{2}, \frac{a}{2}, \frac{a}{2})$.
-Therefore, the underlying Bravais lattice is Simple cubic.`,
+    detailedSolution: String.raw`The given figure shows the **NaCl (rock-salt) crystal structure**:
+- The black spheres occupy all 8 corners and all 6 face centers of the cube of side $a$, forming a **Face-Centered Cubic (FCC)** Bravais lattice.
+- The grey spheres occupy all 12 edge centers and the body center — which is an identical FCC sublattice shifted by $\left(\frac{a}{2}, 0, 0\right)$ along an edge.
 
-    correctAnswer: 0,
+Thus, the structure is described by an **FCC Bravais lattice** with a 2-atom basis: one black atom at $(0, 0, 0)$ and one grey atom at $\left(\frac{a}{2}, 0, 0\right)$. Therefore, the Bravais lattice is **Face-centered cubic (Option B)**.`,
+
+    correctAnswer: 1,
   },
 
   {
@@ -16881,10 +16836,20 @@ Therefore, $C_P = 1.48 C_V$, which precisely matches option (C)[cite: 2].`,
 
     questionImage: "/images/40_20.png",
 
-    detailedSolution: String.raw`*Note: This problem requires careful tracing of the input signals across the logic gates based on the provided timing diagram in the original paper.*
-Without visual access to the timing states (high/low transitions at nodes 1 through 7), we conceptually evaluate the structure. In the standard evaluation of this specific problem from the 2020 JAM paper, node 3 and node 7 exhibit identical logic states simultaneously across all timing intervals, behaving as if they are physically shorted. Furthermore, observing the outputs of the AND gate in the given trace reveals its behavior exactly mirrors that of a logical OR operation for the applied inputs, indicating a specific fault mode[cite: 2].`,
+    detailedSolution: String.raw`Tracing the signals from the timing diagram across each time interval:
+- **Left NOT gate (1 → 2):** Signal 2 is always the exact complement of signal 1, so the first NOT gate works properly and node 3 has the same waveform as node 2.
+- **Middle gate (inputs 3 and 4 → output 5):**
+  - When $3 = 1, 4 = 0 \implies 5 = 1$ (an AND gate would give $0$, whereas an **OR** gate gives $1$).
+  - When $3 = 0, 4 = 0 \implies 5 = 0$.
+  - When $3 = 0, 4 = 1 \implies 5 = 1$ (an AND gate would give $0$, whereas an **OR** gate gives $1$).
+  - When $3 = 1, 4 = 1 \implies 5 = 1$.
+  Thus, the AND gate is faulty and behaves exactly like an **OR gate** — **Option (D) is true**.
+- **Right NOT gate (6 = 5 → 7):** Signal 7 is always the exact complement of signal 5, so the right NOT gate is working properly (Option B is false).
+- **Nodes 3 and 7:** During the middle pulse, node 2 (= node 3) is LOW while node 7 is also LOW, whereas during the first pulse node 3 is LOW while node 7 is HIGH — so nodes 3 and 7 are **not** shorted (Option A is false).
 
-    correctAnswers: [0,3],
+Therefore, only **Option (D)** is correct.`,
+
+    correctAnswers: [3],
   },
 
   {
@@ -17914,9 +17879,9 @@ Let $K = \left(\frac{1}{R_1} - \frac{1}{R_2}\right)$.
     $$\frac{1}{f_{liquid}} = \left(\frac{9}{8} - 1\right) \left(\frac{1}{5}\right)$$
     $$\frac{1}{f_{liquid}} = \left(\frac{1}{8}\right) \left(\frac{1}{5}\right) = \frac{1}{40}\text{ cm}^{-1}$$
     $$f_{liquid} = 40\text{ cm}$$
-The focal length inside the liquid is $40\text{ cm}$[cite: 3, 4].`,
+The focal length inside the liquid is $40\text{ cm}$ (Option C).`,
 
-    correctAnswers: [2],
+    correctAnswer: 2,
   },
 
   {
