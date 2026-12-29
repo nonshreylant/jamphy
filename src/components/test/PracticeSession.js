@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import MathText from "../MathText";
 import InlineLofiPlayer from "../InlineLofiPlayer";
@@ -63,6 +63,22 @@ export default function PracticeSession({
   const isEvaluated = Boolean(currentRecord);
   const isNAT = activeQuestion?.type === "NAT";
   const isMSQ = activeQuestion?.type === "MSQ";
+
+  // Preload next question's images so remote Supabase diagrams appear instantly
+  useEffect(() => {
+    const nextQ = questions[currentIndex + 1];
+    if (!nextQ) return;
+    const urls = [
+      nextQ.imageUrl,
+      nextQ.questionImage,
+      nextQ.image,
+      ...(Array.isArray(nextQ.optionImages) ? nextQ.optionImages : []),
+    ].filter(Boolean);
+    urls.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, [currentIndex, questions]);
 
   const navigateTo = (nextIdx) => {
     if (nextIdx < 0 || nextIdx >= questions.length) return;
@@ -519,12 +535,15 @@ export default function PracticeSession({
                 <MathText>{activeQuestion.question}</MathText>
               </div>
 
-              {(activeQuestion.questionImage || activeQuestion.image) && (
+              {(activeQuestion.imageUrl || activeQuestion.questionImage || activeQuestion.image) && (
                 <div className="mb-8 sm:mb-12">
                   <img
-                    src={activeQuestion.questionImage || activeQuestion.image}
-                    alt="Question"
-                    className="max-h-[320px] sm:max-h-[400px] max-w-full w-auto rounded-xl border border-zinc-800 bg-white p-2"
+                    key={`${activeQuestion.year}-${activeQuestion.id}-qimg`}
+                    src={activeQuestion.imageUrl || activeQuestion.questionImage || activeQuestion.image}
+                    alt="Question diagram"
+                    loading="eager"
+                    decoding="async"
+                    className="max-h-[340px] sm:max-h-[420px] max-w-full w-auto h-auto rounded-xl border border-zinc-800 object-contain"
                   />
                 </div>
               )}
@@ -632,20 +651,25 @@ export default function PracticeSession({
                           <div className="flex-1 min-w-0 overflow-x-auto">
                             {activeQuestion.optionImages?.[index] && (
                               <img
+                                key={`${activeQuestion.year}-${activeQuestion.id}-opt-${index}`}
                                 src={activeQuestion.optionImages[index]}
                                 alt={`Option ${index + 1}`}
-                                className="rounded-xl border border-zinc-700 mb-3 h-auto max-h-32 object-contain bg-white p-1"
+                                loading="eager"
+                                decoding="async"
+                                className="rounded-xl border border-zinc-700 mb-3 h-auto max-h-48 max-w-full w-auto object-contain"
                               />
                             )}
-                            <MathText
-                              className={`text-[14px] sm:text-[16px] leading-relaxed break-words font-normal transition-colors ${
-                                isSelected || (isEvaluated && isOptionCorrect)
-                                  ? "text-white"
-                                  : "text-zinc-300"
-                              }`}
-                            >
-                              {option}
-                            </MathText>
+                            {option && (
+                              <MathText
+                                className={`text-[14px] sm:text-[16px] leading-relaxed break-words font-normal transition-colors ${
+                                  isSelected || (isEvaluated && isOptionCorrect)
+                                    ? "text-white"
+                                    : "text-zinc-300"
+                                }`}
+                              >
+                                {option}
+                              </MathText>
+                            )}
                           </div>
                         </button>
                       );
