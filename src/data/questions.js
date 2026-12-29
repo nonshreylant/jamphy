@@ -15568,7 +15568,7 @@ The geometric locus of all points that are equidistant from two fixed points in 
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/4a_20.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/4b_20.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/4c_20.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/4d_20.png"],
+    optionImages: ["/images/4a_20.png","/images/4b_20.png","/images/4c_20.png","/images/4d_20.png"],
 
     detailedSolution: String.raw`In a first-order phase transition (such as boiling or melting), the system absorbs or releases a fixed amount of heat per unit mass at a constant transition temperature $T_c$. This heat is known as the latent heat ($L$).
 According to the thermodynamic relation $\Delta S = \frac{L}{T_c}$, the entropy $S$ undergoes a discontinuous, finite jump exactly at $T_c$.
@@ -15626,7 +15626,7 @@ Thus, the correct statement is that the stopping potential remains the same[cite
       String.raw`$(102)$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/6_20.png",
+    questionImage: "/images/6_20.png",
 
     detailedSolution: String.raw`To determine the Miller indices of the crystallographic plane:
 1.  **Find the intercepts:** Identify where the plane intersects the crystallographic axes ($x, y, z$) as fractions of the lattice constant $a$. 
@@ -15689,7 +15689,7 @@ Thus, the motion of the particle is restricted to a plane due exclusively to the
       String.raw`If $E=\frac{1}{2}V_{0}$, $R=0.5$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/8_20.png",
+    questionImage: "/images/8_20.png",
 
     detailedSolution: String.raw`For a quantum particle of mass $m$ and kinetic energy $E$ interacting with a step potential of height $V_0$, the reflection coefficient $R$ depends fundamentally on the relative magnitude of $E$ compared to $V_0$.
 *   **Case 1: $E > V_0$**
@@ -16438,7 +16438,7 @@ $$E_3 = \frac{3^2 \pi^2 \hbar^2}{2ma^2} = \frac{9\pi^2 \hbar^2}{2ma^2}$$`,
       String.raw`Triclinic`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/28_20.png",
+    questionImage: "/images/28_20.png",
 
     detailedSolution: String.raw`The given figure shows a cubic structure where one type of atom (grey spheres) occupies the corners of the cubic cells, and the other type of atom (black spheres) occupies the center of each cubic cell.
 This arrangement is characteristic of the Cesium Chloride (CsCl) crystal structure. It is essential to distinguish between a crystal structure (Bravais lattice + basis) and just the Bravais lattice itself.
@@ -16469,7 +16469,7 @@ Therefore, the underlying Bravais lattice is Simple cubic.`,
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/29a_20.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/29b_20.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/29c_20.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/29d_20.png"],
+    optionImages: ["/images/29a_20.png","/images/29b_20.png","/images/29c_20.png","/images/29d_20.png"],
 
     detailedSolution: String.raw`In thermal equilibrium (no applied external bias), a fundamental rule of semiconductor physics is that the Fermi level $E_F$ must remain constant and completely flat across the entire device structure.
 Let's analyze the properties of the individual regions in an n-p-n transistor relative to this constant $E_F$:
@@ -16500,7 +16500,7 @@ The resulting diagram will show a flat horizontal $E_F$ line, with $E_c$ and $E_
       String.raw`$20V_1 - 10V_2$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/30_20.png",
+    questionImage: "/images/30_20.png",
 
     detailedSolution: String.raw`Let's analyze the circuit in two stages for the two ideal OPAMPs.
 
@@ -16879,7 +16879,7 @@ Therefore, $C_P = 1.48 C_V$, which precisely matches option (C)[cite: 2].`,
       String.raw`The AND gate is faulty and acts like an OR gate.`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/40_20.png",
+    questionImage: "/images/40_20.png",
 
     detailedSolution: String.raw`*Note: This problem requires careful tracing of the input signals across the logic gates based on the provided timing diagram in the original paper.*
 Without visual access to the timing states (high/low transitions at nodes 1 through 7), we conceptually evaluate the structure. In the standard evaluation of this specific problem from the 2020 JAM paper, node 3 and node 7 exhibit identical logic states simultaneously across all timing intervals, behaving as if they are physically shorted. Furthermore, observing the outputs of the AND gate in the given trace reveals its behavior exactly mirrors that of a logical OR operation for the applied inputs, indicating a specific fault mode[cite: 2].`,
@@ -17147,7 +17147,7 @@ Rounding to two decimal places, the unit cell size is $0.56\text{ nm}$[cite: 2].
 
     question: String.raw`The figure shows a circuit containing two diodes $D_1$ and $D_2$ with threshold voltages $V_{TH}$ of $0.7\text{ V}$ and $0.3\text{ V}$, respectively. Considering the simplified diode model, which assumes diode I-V characteristic as shown in the plot on the right, the current through the resistor $R$ is _______ $\mu\text{A}$.`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/49_20.png",
+    questionImage: "/images/49_20.png",
 
     detailedSolution: String.raw`*Assuming a standard parallel configuration based on the problem description.*
 Two diodes, $D_1$ ($0.7\text{ V}$) and $D_2$ ($0.3\text{ V}$), are connected in parallel with each other, and this parallel combination is in series with a resistor $R = 100\text{ k}\Omega$ and a $10\text{ V}$ DC source.
@@ -17177,7 +17177,7 @@ The current through the resistor is $97\text{ }\mu\text{A}$[cite: 2].`,
 
     question: String.raw`An ideal gas undergoes an isothermal expansion along a path AB, adiabatic expansion along BC, isobaric compression along CD, isothermal compression along DE, and adiabatic compression along EA, as shown in the figure. The work done by the gas along the process BC is $10\text{ J}$. The change in the internal energy along process EA is $16\text{ J}$. The absolute value of the change in the internal energy along the process CD is _______ J.`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/50_20.png",
+    questionImage: "/images/50_20.png",
 
     detailedSolution: String.raw`The process follows a complete thermodynamic cycle (A $\to$ B $\to$ C $\to$ D $\to$ E $\to$ A). For any complete cycle, the net change in internal energy is precisely zero:
 $$\Delta U_{cycle} = \Delta U_{AB} + \Delta U_{BC} + \Delta U_{CD} + \Delta U_{DE} + \Delta U_{EA} = 0$$
@@ -17366,7 +17366,7 @@ The minimum frequency is $2\text{ Hz}$[cite: 2].`,
 
     question: String.raw`For the ac circuit shown in the figure, $R=100\text{ k}\Omega$ and $C=10\text{ pF}$, the phase difference between $V_{in}$ and $V_{out}$ is $90^\circ$ at the input signal frequency of _______ kHz. (Round off to 2 decimal places)`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/55_20.png",
+    questionImage: "/images/55_20.png",
 
     detailedSolution: String.raw`*Based on the standard AC phase shifting bridge described in typical circuit problems.*
 The circuit is a phase shifter, where the phase difference of $90^\circ$ ($\pi/2$ radians) is achieved at the characteristic frequency of the RC components.
@@ -17509,7 +17509,7 @@ Rounding off to two decimal places, the factor is $5.89$[cite: 2].`,
 
     question: String.raw`In the transistor circuit given in the figure, the emitter-base junction has a voltage drop of $0.7\text{ V}$. A collector-emitter voltage of $14\text{ V}$ reverse biases the collector. Assuming the collector current to be the same as the emitter current, the value of $R_B$ is _______ $\text{k}\Omega$.`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2020/59_20.png",
+    questionImage: "/images/59_20.png",
 
     detailedSolution: String.raw`The given parameters are $V_{BE} = 0.7\text{ V}$, $V_{CE} = 14\text{ V}$, $\beta = 100$, and the approximation $I_C \approx I_E$.
 The supply voltage is $V_{CC} = 20\text{ V}$.
