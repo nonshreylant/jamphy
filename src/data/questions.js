@@ -17629,7 +17629,7 @@ Therefore, the function has discontinuities at $x = \pm 3i$[cite: 3, 4].`,
       String.raw`I and III`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/2_19.png",
+    questionImage: "/images/2_19.png",
 
     detailedSolution: String.raw`In classical mechanics, the total energy $E$ of a particle is the sum of its kinetic energy $K$ and potential energy $U$:
 $$E = K + U(r)$$
@@ -17661,7 +17661,7 @@ Thus, regions I and III are forbidden[cite: 3, 4].`,
       String.raw`Linearly decreasing distribution`,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/3a_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/3b_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/3c_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/3d_19.png"],
+    optionImages: ["/images/3a_19.png","/images/3b_19.png","/images/3c_19.png","/images/3d_19.png"],
 
     detailedSolution: String.raw`When Uranium-235 undergoes thermal neutron fission, it rarely splits into two equal halves. Instead, the fission is overwhelmingly asymmetric, predominantly producing one heavier fragment (mass number $A \approx 140$) and one lighter fragment (mass number $A \approx 95$). 
 This results in a characteristic "camel-hump" or bimodal asymmetric distribution curve for the fission yield versus mass number. Option A represents this bimodal shape[cite: 3, 4].`,
@@ -17689,7 +17689,7 @@ This results in a characteristic "camel-hump" or bimodal asymmetric distribution
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/4a_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/4b_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/4c_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/4d_19.png"],
+    optionImages: ["/images/4a_19.png","/images/4b_19.png","/images/4c_19.png","/images/4d_19.png"],
 
     detailedSolution: String.raw`To interpret the Miller indices $(1 0 1)$:
 1.  **Find the intercepts:** Take the reciprocals of the indices to find the intersection points on the $x, y,$ and $z$ axes respectively.
@@ -18015,7 +18015,7 @@ The energy of the first excited state is exactly twice the ground state energy[c
       String.raw`$\frac{mg\epsilon_0}{q\sqrt{2}}$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/14_19.png",
+    questionImage: "/images/14_19.png",
 
     detailedSolution: String.raw`The charged spherical ball is in static equilibrium under the influence of three forces:
 1.  **Gravitational force ($W$):** Acts downwards, $W = mg$.
@@ -18056,7 +18056,7 @@ This corresponds to option (C)[cite: 3, 4].`,
       String.raw`$\frac{-E_0}{v_1}\exp[i(k_1z-\omega t)]\hat{y}$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/15_19.png",
+    questionImage: "/images/15_19.png",
 
     detailedSolution: String.raw`1.  **Reflected Electric Field Phase:** The incident wave travels in Medium 1 with velocity $v_1$ and reflects off Medium 2 with velocity $v_2$. Since $v_2 > v_1$, the refractive index of Medium 2 is lower than Medium 1 ($n_2 < n_1$). When light reflects off a less optically dense medium, there is **no phase change** ($0$ phase shift) in the electric field reflection coefficient ($r > 0$).
     Thus, the reflected electric field $\vec{E}_r$ points in the same direction ($+\hat{x}$) but propagates in the $-z$ direction.
@@ -18092,7 +18092,7 @@ This corresponds to option (C)[cite: 3, 4].`,
       String.raw`$X+Y+Z$`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/16_19.png",
+    questionImage: "/images/16_19.png",
 
     detailedSolution: String.raw`Let's carefully trace the logic path through the interconnected gates in the schematic diagram.
 1.  **Top AND Gate:** The inputs to this gate are $X$ and $Y$. The output is $X \cdot Y$.
@@ -18198,7 +18198,7 @@ The moment of inertia is 12[cite: 3, 4].`,
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/19a_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/19b_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/19c_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/19d_19.png"],
+    optionImages: ["/images/19a_19.png","/images/19b_19.png","/images/19c_19.png","/images/19d_19.png"],
 
     detailedSolution: String.raw`When a p-n junction is placed under forward bias, a positive external voltage $V$ is applied to the p-type region relative to the n-type region.
 In an energy band diagram, electron energy $E$ is related to the electrostatic potential $V_{elec}$ by $E = -q V_{elec}$. Applying a positive potential to the p-side reduces the electron potential energy on that side. This effectively "lowers" the entire energy band structure (conduction band, valence band, and Fermi level) of the p-side relative to the n-side.
@@ -18263,7 +18263,7 @@ This matches option (B)[cite: 3, 4].`,
       String.raw`base centered orthorhombic`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/21_19.png",
+    questionImage: "/images/21_19.png",
 
     detailedSolution: String.raw`The given figure shows a cubic unit cell where $\text{Cl}^-$ ions are located at the eight corners $(0,0,0)$ and the $\text{Cs}^+$ ion is located exactly at the body center $(1/2, 1/2, 1/2)$.
 While this geometric arrangement looks identical to a Body-Centered Cubic (BCC) lattice, a true Bravais lattice strictly requires every lattice point to have an identical physical environment. Since the atom at the corner ($\text{Cl}^-$) is chemically different from the atom at the center ($\text{Cs}^+$), they are not equivalent.
@@ -18357,7 +18357,7 @@ Since the change in internal energy is zero, the internal energy of the gas rema
       String.raw`Vapor, Gas, Liquid, Solid`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/24_19.png",
+    questionImage: "/images/24_19.png",
 
     detailedSolution: String.raw`The provided image displays a standard Pressure-Temperature (P-T) phase diagram. We identify the phases by their generic locations relative to the curves and the critical point:
 1.  **Solid (Region IV):** Exists at low temperatures and high pressures, found on the far left of the diagram.
@@ -18456,7 +18456,7 @@ Therefore, the highest observable diffraction order is $m = 15$. The question in
       String.raw`Fig. III and Fig. IV`,
     ],
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/27_19.png",
+    questionImage: "/images/27_19.png",
 
     detailedSolution: String.raw`When an uncharged capacitor is connected in series with a resistor to a DC voltage source $V$, the charging process is described by exponential functions dependent on the time constant $\tau = RC$.
 1.  **Charge $q(t)$:** The charge on the capacitor initially starts at zero and gradually builds up as current flows, eventually plateauing at the maximum steady-state value $Q_{max} = CV$. The mathematical relation is $q(t) = Q_{max}(1 - e^{-t/\tau})$. This is an inverted exponential decay curve starting from the origin, which exactly corresponds to **Fig. I**.
@@ -18547,9 +18547,7 @@ The simultaneous combination of uniform circular motion in a horizontal plane an
       String.raw``,
     ],
 
-    optionImages: ["https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/30a_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/30b_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/30c_19.png","https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/30d_19.png"],
-
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/30_19.png",
+    optionImages: ["/images/30a_19.png","/images/30b_19.png","/images/30c_19.png","/images/30d_19.png"],
 
     detailedSolution: String.raw`We set up the equation of motion for a falling ball subject to gravity and linear drag. Taking downwards as positive:
 $$m \frac{dv}{dt} = mg - kv$$
@@ -19039,7 +19037,7 @@ Magnitude of image height $|h'| = 4\text{ cm}$[cite: 3, 4].`,
 
     question: String.raw`The flux of the function $\vec{F}=(y^{2})\hat{x}+(3xy-z^{2})\hat{y}+(4yz)\hat{z}$ passing through the surface ABCD along $\hat{n}$ is _______ (Round off to 2 decimal places)`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/46_19.png",
+    questionImage: "/images/46_19.png",
 
     detailedSolution: String.raw`The problem requests the flux $\Phi$ passing through the specifically highlighted square surface ABCD.
 **1. Geometric Identification of Surface ABCD:**
@@ -19167,7 +19165,7 @@ Rounding off properly to two decimal places, the value is $0.64$[cite: 3, 4].`,
 
     question: String.raw`For the input voltage $V_i = (200\text{mV}) \sin(400t)$, the amplitude of the output voltage ($V_0$) of the given OPAMP circuit is _______ V. (Round off to 2 decimal places)`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/50_19.png",
+    questionImage: "/images/50_19.png",
 
     detailedSolution: String.raw`The given electrical schematic depicts a cascaded sequence of three distinct ideal operational amplifier (OPAMP) stages.
 Let's analyze the voltage gain sequentially for each individual stage:
@@ -19212,7 +19210,7 @@ Rounding appropriately to two decimal places yields $11.03\text{ V}$[cite: 3, 4]
 
     question: String.raw`The value of emitter current in the given circuit is _______ $\mu\text{A}$. (Round off to 1 decimal place)`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/51_19.png",
+    questionImage: "/images/51_19.png",
 
     detailedSolution: String.raw`Let's systematically solve the DC bias state of the given BJT transistor circuit.
 **1. Establish Variables and Given Parameters:**
@@ -19393,7 +19391,7 @@ The precise probability is exactly $0.5$[cite: 3, 4].`,
 
     question: String.raw`The Zener current $I_{Z}$ for the given circuit is _______ mA.`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/56_19.png",
+    questionImage: "/images/56_19.png",
 
     detailedSolution: String.raw`To evaluate a Zener diode voltage regulator circuit properly, first hypothetically assume the Zener diode acts as an open circuit (OFF state) and compute the resultant unregulated voltage $V_{open}$ strictly across the load terminals.
 $$V_{open} = V_{in} \times \left( \frac{R_L}{R + R_L} \right) = 40\text{ V} \times \left( \frac{20\text{ k}\Omega}{10\text{ k}\Omega + 20\text{ k}\Omega} \right) = 40 \times \frac{20}{30} = 26.67\text{ V}$$
@@ -19507,7 +19505,7 @@ The equivalent decimal format correctly maps to $6.625$[cite: 3, 4].`,
 
     question: String.raw`A surface current $\vec{K}=100\hat{x}\text{ A/m}$ flows on the surface $z=0$ which separates two media with magnetic permeabilities $\mu_1$ and $\mu_2$ as shown in the figure. If the magnetic field in the region 1 is $\vec{B}_1=4\hat{x}-6\hat{y}+2\hat{z}\text{ mT}$, then the magnitude of the normal component of $\vec{B}_2$ will be _______ mT.`,
 
-    questionImage: "https://xxhbqsayrqprfrmeixhn.supabase.co/storage/v1/object/public/question-images-from2019/60_19.png",
+    questionImage: "/images/60_19.png",
 
     detailedSolution: String.raw`The core physical principle governing magnetic fields traversing differing media boundary interfaces establishes two strict mathematical continuity conditions.
 1.  **Normal Component:** By Gauss's Law for magnetism ($\vec{\nabla} \cdot \vec{B} = 0$), the physical flux entering an interface must exactly match the flux exiting it. Thus, the normal (perpendicular) vectorial component of a magnetic field $\vec{B}$ is absolutely strictly continuous directly across any physical boundary, entirely regardless of external surface currents present. Mathematically: $B_{1n} = B_{2n}$.
