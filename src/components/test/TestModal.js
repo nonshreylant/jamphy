@@ -244,10 +244,10 @@ export default function TestModal({
   const qLower = searchQuery.trim().toLowerCase();
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-2xl flex flex-col items-center justify-start sm:justify-center p-3 sm:p-6 overflow-y-auto font-sans text-zinc-100">
-      <div className="w-full max-w-4xl flex flex-col my-4 sm:my-8 bg-zinc-950/95 border border-zinc-800/80 rounded-3xl sm:rounded-[32px] p-5 sm:p-10 shadow-2xl">
+    <div className="fixed inset-0 z-[100] bg-black/40 backdrop-blur-xl flex flex-col items-center justify-start sm:justify-center p-4 sm:p-8 overflow-y-auto font-sans text-zinc-100">
+      <div className="w-full max-w-4xl flex flex-col my-4 sm:my-10">
         
-        <div className="flex items-start justify-between mb-8 pb-4 border-b border-zinc-800/60">
+        <div className="flex items-start justify-between mb-8 pb-4 border-b border-white/10">
           <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
             <h2 className="text-2xl sm:text-3xl font-light tracking-wide text-white">{title}</h2>
             <p className="text-zinc-400 font-light tracking-wider text-xs uppercase">
@@ -339,7 +339,7 @@ export default function TestModal({
                 </div>
 
                 {/* Hierarchical Syllabus Tree */}
-                <div className="max-h-72 overflow-y-auto space-y-2 pr-2 rounded-2xl border border-zinc-800/80 bg-zinc-900/30 p-3">
+                <div className="max-h-72 overflow-y-auto space-y-2 pr-2 rounded-2xl border border-white/10 bg-black/25 p-3">
                   {syllabus.map(subject => {
                     const subSubList = subjectMap[subject.id] || [];
                     const selectedCount = subSubList.filter(s => selectedSubSubtopics.has(s)).length;
@@ -657,10 +657,10 @@ export default function TestModal({
               <div className="space-y-3">
                 <label className="text-xs font-medium text-zinc-400 tracking-[0.2em] uppercase">Session Options</label>
                 <div className="space-y-2.5 pt-0.5">
-                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 px-3.5 py-2.5">
+                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
                     <div>
                       <div className="text-xs font-normal text-zinc-200">Unattempted only</div>
-                      <div className="text-[11px] font-light text-zinc-500">Skip questions you already solved</div>
+                      <div className="text-[11px] font-light text-zinc-400">Skip questions you already solved</div>
                     </div>
                     <button
                       type="button"
@@ -668,7 +668,7 @@ export default function TestModal({
                       aria-checked={unattemptedOnly}
                       onClick={() => setUnattemptedOnly((prev) => !prev)}
                       className={`w-10 h-5 rounded-full p-0.5 transition-colors shrink-0 cursor-pointer ${
-                        unattemptedOnly ? "bg-white" : "bg-zinc-800 border border-white/15"
+                        unattemptedOnly ? "bg-white" : "bg-white/10 border border-white/15"
                       }`}
                     >
                       <div
@@ -680,13 +680,13 @@ export default function TestModal({
                   </div>
 
                   {advancedQuestions.length > 0 && (
-                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 px-3.5 py-2.5">
+                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5">
                       <div>
                         <div className="flex items-center gap-1.5 text-xs font-normal text-zinc-200">
                           <span>Mix in TIFR &amp; JEST</span>
                           {!isPro && <ProLockBadge />}
                         </div>
-                        <div className="text-[11px] font-light text-zinc-500">Blend advanced problems into the shuffle</div>
+                        <div className="text-[11px] font-light text-zinc-400">Blend advanced problems into the shuffle</div>
                       </div>
                       <button
                         type="button"
@@ -700,7 +700,7 @@ export default function TestModal({
                           setIncludeAdvanced((prev) => !prev);
                         }}
                         className={`w-10 h-5 rounded-full p-0.5 transition-colors shrink-0 cursor-pointer ${
-                          includeAdvanced && isPro ? "bg-white" : "bg-zinc-800 border border-white/15"
+                          includeAdvanced && isPro ? "bg-white" : "bg-white/10 border border-white/15"
                         }`}
                       >
                         <div
@@ -780,10 +780,10 @@ export default function TestModal({
 
         </div>
 
-        <div className="mt-10 pt-4 border-t border-zinc-800/60 flex items-center justify-between">
+        <div className="mt-10 pt-5 border-t border-white/10 flex items-center justify-between">
           <button
             onClick={onClose}
-            className="text-sm font-light text-zinc-500 hover:text-zinc-300 transition"
+            className="text-sm font-light tracking-widest uppercase text-zinc-400 hover:text-white transition cursor-pointer"
           >
             Cancel
           </button>
@@ -791,10 +791,10 @@ export default function TestModal({
           <button 
             onClick={handleGenerate}
             disabled={types.length === 0 || (syllabusMode === "specific" && selectedSubSubtopics.size === 0) || availableCount === 0 || parsedNumQuestions < 1 || (!hideDuration && parsedDuration < 1)}
-            className="px-6 py-2.5 rounded-2xl bg-white text-black text-sm font-medium tracking-wide uppercase hover:bg-zinc-200 transition disabled:opacity-20 disabled:cursor-not-allowed group flex items-center gap-2 cursor-pointer"
+            className="text-base sm:text-lg font-light tracking-widest text-white uppercase hover:text-zinc-300 transition disabled:opacity-20 disabled:cursor-not-allowed group flex items-center gap-2.5 cursor-pointer"
           >
             {submitLabel}
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5 group-hover:translate-x-1 transition-transform">
               <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
             </svg>
           </button>

@@ -311,11 +311,11 @@ export default function SprintMode() {
       {backdrop}
       {navbar}
 
-      {/* PHASE 1: SETUP */}
+      {/* PHASE 1: SETUP — Open minimalist layout over bg image matching Create Test */}
       {phase === "setup" && (
-        <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-14 flex items-center">
-          <div className="w-full rounded-3xl sm:rounded-[32px] border border-zinc-800/80 bg-zinc-950/95 p-6 sm:p-10 shadow-2xl">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-zinc-800/60">
+        <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-14 flex items-center">
+          <div className="w-full flex flex-col">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-white/10">
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
                 <h1 className="text-2xl sm:text-3xl font-light tracking-wide text-white">
                   Sprint Mode
@@ -327,9 +327,9 @@ export default function SprintMode() {
               <button
                 type="button"
                 onClick={() => navigateWithTransition("/questions")}
-                className="self-start sm:self-auto text-xs font-light text-zinc-500 hover:text-white transition cursor-pointer"
+                className="self-start sm:self-auto text-xs font-light tracking-widest uppercase text-zinc-400 hover:text-white transition cursor-pointer"
               >
-                ← Back to Questions
+                ← Back
               </button>
             </div>
 
@@ -349,7 +349,7 @@ export default function SprintMode() {
                       className={`rounded-2xl p-4 text-left border transition cursor-pointer ${
                         active
                           ? "bg-white text-black border-white"
-                          : "bg-zinc-900/40 border-zinc-800 text-white hover:bg-zinc-900 hover:border-zinc-700"
+                          : "bg-white/[0.03] border-white/10 text-white hover:bg-white/[0.07] hover:border-white/25"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1.5">
@@ -358,7 +358,7 @@ export default function SprintMode() {
                           className={`text-[11px] font-mono px-2 py-0.5 rounded-full tabular-nums ${
                             active
                               ? "bg-black/10 text-black"
-                              : "bg-zinc-800 text-zinc-300"
+                              : "bg-white/10 text-zinc-300"
                           }`}
                         >
                           {mode.questions} Qs
@@ -389,7 +389,7 @@ export default function SprintMode() {
                   className={`px-4 py-1.5 rounded-xl text-sm font-light tracking-wide border transition cursor-pointer ${
                     selectedSubjectId === "all"
                       ? "bg-white text-black border-white font-normal"
-                      : "bg-transparent border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-white"
+                      : "bg-white/[0.02] border-white/10 text-zinc-300 hover:border-white/25 hover:text-white"
                   }`}
                 >
                   All Subjects (Mixed)
@@ -404,7 +404,7 @@ export default function SprintMode() {
                       className={`px-4 py-1.5 rounded-xl text-sm font-light tracking-wide border transition cursor-pointer ${
                         active
                           ? "bg-white text-black border-white font-normal"
-                          : "bg-transparent border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-white"
+                          : "bg-white/[0.02] border-white/10 text-zinc-300 hover:border-white/25 hover:text-white"
                       }`}
                     >
                       {s.name}
@@ -415,13 +415,13 @@ export default function SprintMode() {
             </div>
 
             {/* Optional Advanced Mix Toggle */}
-            <div className="mb-8 flex items-center justify-between gap-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 px-4 py-3.5">
+            <div className="mb-8 flex items-center justify-between gap-4 rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3.5">
               <div>
                 <div className="flex items-center gap-2 text-sm font-light text-white">
                   <span>Mix in Advanced (TIFR & JEST) MCQs</span>
                   {!isPro && <ProLockBadge />}
                 </div>
-                <p className="text-xs font-light text-zinc-500 mt-0.5">
+                <p className="text-xs font-light text-zinc-400 mt-0.5">
                   Raise difficulty by blending curated TIFR 2027/2026/2025 & JEST 2024 problems into the sprint pool.
                 </p>
               </div>
@@ -437,7 +437,7 @@ export default function SprintMode() {
                   setIncludeAdvanced((prev) => !prev);
                 }}
                 className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 cursor-pointer ${
-                  includeAdvanced && isPro ? "bg-white" : "bg-zinc-800 border border-white/15"
+                  includeAdvanced && isPro ? "bg-white" : "bg-white/10 border border-white/15"
                 }`}
               >
                 <div
@@ -456,8 +456,8 @@ export default function SprintMode() {
               </div>
             )}
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-zinc-800/60">
-              <div className="text-xs font-light text-zinc-500">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-white/10">
+              <div className="text-xs font-light text-zinc-400">
                 {session
                   ? "Attempts sync automatically with your Daily Goal, Streak & Vault."
                   : "Sign in to save Sprint results to your Daily Goal & Vault."}
@@ -466,9 +466,12 @@ export default function SprintMode() {
                 type="button"
                 onClick={startSprint}
                 disabled={isLoading}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-white text-black font-medium text-sm tracking-wide uppercase hover:bg-zinc-200 transition disabled:opacity-50 cursor-pointer"
+                className="text-base sm:text-lg font-light tracking-widest text-white uppercase hover:text-zinc-300 transition disabled:opacity-30 cursor-pointer flex items-center gap-2.5 group"
               >
-                {isLoading ? "Preparing Sprint..." : `Start ${selectedMode.label} →`}
+                {isLoading ? "Preparing..." : `Start ${selectedMode.label}`}
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5 group-hover:translate-x-1 transition-transform">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                </svg>
               </button>
             </div>
           </div>
