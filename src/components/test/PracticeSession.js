@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useRef, useMemo, useEffect } from "react";
+import { useState, useRef, useMemo, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { useSession } from "next-auth/react";
 import MathText from "../MathText";
 import InlineLofiPlayer from "../InlineLofiPlayer";
@@ -8,6 +9,28 @@ import JamCalculator from "../JamCalculator";
 import ConstantsFormulaDrawer from "../ConstantsFormulaDrawer";
 import SoundToggleButton from "../SoundToggleButton";
 import { playAnswerSound } from "../../lib/soundEffects";
+import { syllabus } from "../../data/syllabus";
+
+function derivePracticeTitle(config, totalQs) {
+  if (config?.title) return config.title;
+  if (config?.syllabusMode === "specific") {
+    if (Array.isArray(config.selectedChapters) && config.selectedChapters.length > 0) {
+      const names = syllabus
+        .filter((s) => config.selectedChapters.includes(s.id))
+        .map((s) => s.name);
+      if (names.length === 1) return `Practice · ${names[0]}`;
+      if (names.length === 2) return `Practice · ${names[0]} & ${names[1]}`;
+      if (names.length > 2) return `Practice · ${names[0]} +${names.length - 1} Subjects`;
+    }
+    if (Array.isArray(config.selectedSubtopics) && config.selectedSubtopics.length > 0) {
+      const first = config.selectedSubtopics[0];
+      return config.selectedSubtopics.length === 1
+        ? `Practice · ${first}`
+        : `Practice · ${first} +${config.selectedSubtopics.length - 1}`;
+    }
+  }
+  return `Practice · Mixed Syllabus (${totalQs} Qs)`;
+}
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 
@@ -32,6 +55,7 @@ function formatCorrectAnswerLabel(q) {
 
 export default function PracticeSession({
   questions,
+  config = null,
   vaultItems,
   onToggleBookmark,
   onAttemptSaved,
@@ -44,6 +68,8 @@ export default function PracticeSession({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [phase, setPhase] = useState("active"); // active | summary
   const [reviewWrongOnly, setReviewWrongOnly] = useState(false);
+  const [savedHistoryId, setSavedHistoryId] = useState(null);
+  const hasSavedHistoryRef = useRef(false);
 
   // Per-question evaluated record: { selected, status: 'correct' | 'wrong' | 'revealed' }
   const [answers, setAnswers] = useState({});
@@ -238,6 +264,93 @@ export default function PracticeSession({
     return { correct, wrong, revealed, attempted, accuracy };
   }, [answers]);
 
+  // Save completed Practice Mode session to My Tests history so user can revisit mistakes anytime
+  const saveSessionToHistory = useCallback(async () => {
+    if (!session?.user || hasSavedHistoryRef.current) return;
+    if (Object.keys(answers).length === 0) return;
+    hasSavedHistoryRef.current = true;
+
+    const normalizedAnswers = {};
+    let rawMarks = 0;
+    let maxMarks = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unattemptedCount = 0;
+
+    questions.forEach((q, idx) => {
+      const fallbackMarks =
+        q.type === "MSQ"
+          ? 2
+          : (q.id >= 1 && q.id <= 10) || (q.id >= 41 && q.id <= 50)
+          ? 1
+          : 2;
+      const qMarks = Number(q.marks) || fallbackMarks;
+      maxMarks += qMarks;
+
+      const rec = answers[idx];
+      if (rec && (rec.status === "correct" || rec.status === "wrong")) {
+        normalizedAnswers[idx] = { status: "answered", value: rec.selected };
+        if (rec.status === "correct") {
+          correctCount++;
+          rawMarks += qMarks;
+        } else {
+          wrongCount++;
+          if (q.type === "MCQ") rawMarks -= qMarks / 3;
+        }
+      } else {
+        normalizedAnswers[idx] = { status: "visited", value: null };
+        unattemptedCount++;
+      }
+    });
+
+    const attemptedCount = correctCount + wrongCount;
+    const accuracyPct =
+      attemptedCount > 0 ? Number(((correctCount / attemptedCount) * 100).toFixed(1)) : 0;
+
+    try {
+      const res = await fetch("/api/tests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: derivePracticeTitle(config, questions.length),
+          mode: "PRACTICE",
+          config: config || null,
+          questionKeys: questions.map((q) => `${q.year}-${q.id}`),
+          answers: normalizedAnswers,
+          totalQs: questions.length,
+          correct: correctCount,
+          wrong: wrongCount,
+          unattempted: unattemptedCount,
+          rawMarks: Number(rawMarks.toFixed(2)),
+          maxMarks,
+          accuracy: accuracyPct,
+          durationMins: 0,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSavedHistoryId(data?.test?.id || "saved");
+      }
+    } catch (err) {
+      console.error("Failed to save practice session to history:", err);
+      hasSavedHistoryRef.current = false;
+    }
+  }, [session, answers, questions, config]);
+
+  // Auto-save whenever user enters summary screen
+  useEffect(() => {
+    if (phase === "summary") {
+      saveSessionToHistory();
+    }
+  }, [phase, saveSessionToHistory]);
+
+  const handleExit = async () => {
+    if (Object.keys(answers).length > 0 && !hasSavedHistoryRef.current) {
+      await saveSessionToHistory();
+    }
+    onClose?.();
+  };
+
   const canCheck =
     !isEvaluated &&
     ((activeQuestion?.type === "MCQ" && draftMcq !== null) ||
@@ -268,6 +381,14 @@ export default function PracticeSession({
               <h1 className="text-2xl sm:text-3xl font-light tracking-wide text-white">
                 Session Summary
               </h1>
+              {savedHistoryId && (
+                <Link
+                  href="/tests"
+                  className="inline-block mt-1.5 text-[11px] font-light tracking-wide text-emerald-400 hover:text-emerald-300 transition"
+                >
+                  Saved to My Tests history ✓ — view anytime →
+                </Link>
+              )}
             </div>
             <div className="flex items-center gap-5 text-xs font-light uppercase tracking-widest">
               <button
@@ -399,7 +520,7 @@ export default function PracticeSession({
             </button>
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleExit}
               className="text-xs sm:text-sm font-light tracking-widest uppercase text-white border-b border-transparent hover:border-white pb-0.5 transition cursor-pointer"
             >
               Exit Practice

@@ -53,9 +53,12 @@ export async function POST(req) {
       return NextResponse.json({ error: "Invalid test payload" }, { status: 400 });
     }
 
-    const safeMode = ["CUSTOM", "FULL_PAPER", "LIVE_ROOM"].includes(mode)
+    const safeMode = ["CUSTOM", "FULL_PAPER", "LIVE_ROOM", "PRACTICE"].includes(mode)
       ? mode
       : "CUSTOM";
+
+    const parsedDuration = Number(durationMins);
+    const safeDuration = Number.isFinite(parsedDuration) ? parsedDuration : 30;
 
     const created = await prisma.testHistory.create({
       data: {
@@ -72,7 +75,7 @@ export async function POST(req) {
         rawMarks: Number(rawMarks) || 0,
         maxMarks: Number(maxMarks) || 0,
         accuracy: Number(accuracy) || 0,
-        durationMins: Number(durationMins) || 30,
+        durationMins: safeDuration,
       },
     });
 

@@ -8,11 +8,16 @@ import UserMenu from "@/components/UserMenu";
 import InlineLofiPlayer from "@/components/InlineLofiPlayer";
 import TestResult from "@/components/test/TestResult";
 import TestInterface from "@/components/test/TestInterface";
+import PracticeSession from "@/components/test/PracticeSession";
 import { useTransitionContext } from "@/components/TransitionProvider";
 import { questions as staticQuestions } from "@/data/questions";
 import { advancedQuestions } from "@/data/advancedQuestions";
 
 const MODE_LABELS = {
+  PRACTICE: {
+    label: "Practice Mode",
+    badge: "bg-sky-500/15 border-sky-500/30 text-sky-300",
+  },
   FULL_PAPER: {
     label: "3-Hr Full Paper",
     badge: "bg-amber-500/15 border-amber-500/30 text-amber-300",
@@ -238,8 +243,26 @@ export default function MyTestsPage() {
     </nav>
   );
 
-  // Retaking a past test (Active CBT TestInterface)
+  // Retaking a past test (Untimed PracticeSession for PRACTICE mode, or CBT TestInterface)
   if (retakingTest?.phase === "active") {
+    if (retakingTest.test.mode === "PRACTICE") {
+      return (
+        <div className="min-h-screen text-white relative z-0">
+          {backdrop}
+          <PracticeSession
+            questions={retakingTest.questions}
+            config={{
+              ...(retakingTest.test.config || {}),
+              title: `${retakingTest.test.title} (Retake)`,
+            }}
+            onClose={() => {
+              setRetakingTest(null);
+              fetchTests();
+            }}
+          />
+        </div>
+      );
+    }
     return (
       <TestInterface
         questions={retakingTest.questions}
@@ -454,6 +477,10 @@ export default function MyTestsPage() {
             {[
               { id: "ALL", label: `All (${tests.length})` },
               {
+                id: "PRACTICE",
+                label: `Practice Sets (${tests.filter((t) => t.mode === "PRACTICE").length})`,
+              },
+              {
                 id: "CUSTOM",
                 label: `Custom Tests (${tests.filter((t) => t.mode === "CUSTOM").length})`,
               },
@@ -532,7 +559,7 @@ export default function MyTestsPage() {
                       </span>
                       <span className="text-xs text-zinc-600">·</span>
                       <span className="text-xs text-zinc-400 tabular-nums">
-                        {test.totalQs} Qs · {test.durationMins} min
+                        {test.totalQs} Qs · {test.mode === "PRACTICE" || !test.durationMins ? "Untimed" : `${test.durationMins} min`}
                       </span>
                     </div>
 
