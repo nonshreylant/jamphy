@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useSWRConfig } from "swr";
+import PaymentsLedger from "./PaymentsLedger";
 
 const CONFIRM = {
   grant: "Give this user Pro for free?",
@@ -12,6 +14,8 @@ export default function PaymentsPanel() {
   const [users, setUsers] = useState(null);
   const [message, setMessage] = useState("");
   const [busyId, setBusyId] = useState(null);
+  const membersRef = useRef(null);
+  const { mutate } = useSWRConfig();
 
   const search = useCallback(async (text) => {
     try {
@@ -44,6 +48,7 @@ export default function PaymentsPanel() {
       if (!res.ok) throw new Error(data.error);
       setUsers((prev) => prev.map((u) => (u.id === data.user.id ? data.user : u)));
       setMessage(`${user.email}: ${data.message}`);
+      mutate((key) => typeof key === "string" && key.startsWith("/api/admin/payments/ledger"));
     } catch (err) {
       setMessage(err.message || "Something went wrong");
     } finally {
@@ -51,12 +56,29 @@ export default function PaymentsPanel() {
     }
   };
 
+  const openUser = (text) => {
+    setQuery(text);
+    search(text);
+    membersRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const button =
     "px-3 py-1.5 text-xs font-bold rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition disabled:opacity-50";
 
   return (
-    <section className="space-y-6">
-      <h2 className="text-3xl font-black">Payments &amp; Pro</h2>
+    <div className="space-y-16">
+      <section className="space-y-6">
+        <h2 className="text-3xl font-black">Payments</h2>
+        <PaymentsLedger onSelectUser={openUser} />
+      </section>
+
+    <section ref={membersRef} className="space-y-6 scroll-mt-24">
+      <div>
+        <h2 className="text-3xl font-black">Pro members</h2>
+        <p className="mt-2 text-sm text-zinc-400">
+          Find anyone to see their full payment history, or to grant and remove Pro.
+        </p>
+      </div>
 
       <form
         onSubmit={(e) => {
@@ -97,7 +119,11 @@ export default function PaymentsPanel() {
                   <p className="font-medium text-white truncate">{user.name || "Unknown"}</p>
                   <p className="text-sm text-zinc-400 break-all">{user.email}</p>
                   <p className="text-xs text-zinc-500 mt-1">
-                    {user.alwaysPro ? "Pro (free list)" : user.isPro ? "Pro" : "Free"}
+                    {user.alwaysPro
+                      ? "Pro (free list)"
+                      : user.isPro
+                        ? `Pro${user.proPurchasedAt ? ` since ${new Date(user.proPurchasedAt).toLocaleDateString("en-IN", { dateStyle: "medium" })}` : ""}`
+                        : "Free"}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -133,5 +159,6 @@ export default function PaymentsPanel() {
         </ul>
       )}
     </section>
+    </div>
   );
 }
