@@ -20,6 +20,19 @@ export default function ProfilePage() {
   const router = useRouter();
   const { navigateWithTransition } = useTransitionContext();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const handleCopyProfileLink = async () => {
+    if (!session?.user?.id || typeof window === "undefined") return;
+    const shareUrl = `${window.location.origin}/profile/${session.user.id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      window.prompt("Copy your profile link:", shareUrl);
+    }
+  };
   const fetcher = async (url) => {
     const res = await fetch(url);
     if (!res.ok) throw new Error("Failed to load profile stats");
@@ -109,21 +122,65 @@ export default function ProfilePage() {
             </div>
             <p className="text-zinc-500 font-light tracking-wider truncate w-full max-w-full">{session.user.email}</p>
             {profileData?.stats && (
-              <div className="flex items-center gap-4 text-sm font-bold mt-2">
-                <span className="text-zinc-300">
-                  <span className="text-white text-lg">{profileData.stats.followersCount}</span> Followers
-                </span>
-                <span className="text-zinc-300">
-                  <span className="text-white text-lg">{profileData.stats.followingCount}</span> Following
-                </span>
+              <div className="flex items-center flex-wrap justify-center md:justify-start gap-4 sm:gap-5 text-sm font-light mt-2 tabular-nums">
+                <Link
+                  href="/friends?tab=friends"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateWithTransition("/friends?tab=friends");
+                  }}
+                  className="text-zinc-400 hover:text-white transition"
+                >
+                  <span className="text-white font-normal text-lg">{profileData.stats.friendsCount ?? 0}</span> Friends
+                </Link>
+                <Link
+                  href="/friends?tab=followers"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateWithTransition("/friends?tab=followers");
+                  }}
+                  className="text-zinc-400 hover:text-white transition"
+                >
+                  <span className="text-white font-normal text-lg">{profileData.stats.followersCount}</span> Followers
+                </Link>
+                <Link
+                  href="/friends?tab=following"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateWithTransition("/friends?tab=following");
+                  }}
+                  className="text-zinc-400 hover:text-white transition"
+                >
+                  <span className="text-white font-normal text-lg">{profileData.stats.followingCount}</span> Following
+                </Link>
               </div>
             )}
           </div>
           
-          <div className="relative z-10 mt-6 md:mt-0 shrink-0">
+          <div className="relative z-10 mt-6 md:mt-0 shrink-0 flex flex-col sm:flex-row md:flex-col items-center md:items-end gap-3">
+            <div className="flex items-center gap-2">
+              <Link
+                href="/friends?tab=find"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateWithTransition("/friends?tab=find");
+                }}
+                className="px-4 py-2 rounded-xl bg-white text-black text-xs uppercase tracking-[0.14em] font-medium hover:bg-zinc-200 transition whitespace-nowrap"
+              >
+                Find Friends
+              </Link>
+              <button
+                type="button"
+                onClick={handleCopyProfileLink}
+                className="px-4 py-2 rounded-xl bg-white/[0.06] border border-white/15 hover:bg-white/[0.12] text-zinc-200 text-xs uppercase tracking-[0.14em] font-medium transition cursor-pointer whitespace-nowrap"
+              >
+                {copiedLink ? "Copied ✓" : "Share Link"}
+              </button>
+            </div>
             <button 
+              type="button"
               onClick={() => setIsEditModalOpen(true)}
-              className="text-sm font-light tracking-widest text-zinc-400 uppercase hover:text-white transition border-b border-transparent hover:border-white pb-1"
+              className="text-xs font-light tracking-widest text-zinc-400 uppercase hover:text-white transition border-b border-transparent hover:border-white pb-1 cursor-pointer"
             >
               Edit Profile
             </button>
