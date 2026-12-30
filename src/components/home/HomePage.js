@@ -271,6 +271,9 @@ export default function HomePage({ children }) {
                   <Link href="/terms" className="hover:text-zinc-300 transition-colors">
                     Terms
                   </Link>
+                  <Link href="/admin" className="hover:text-zinc-300 transition-colors">
+                    Admin
+                  </Link>
                 </li>
               </ul>
             </div>

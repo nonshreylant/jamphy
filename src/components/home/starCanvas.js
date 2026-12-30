@@ -339,7 +339,7 @@ export function createStarStory({ canvas, slots, skyText, stars, subjectCount, l
     for (let k = 1; k < CHAPTERS; k++) {
       const goal = still ? Math.round(target[k]) : target[k];
       shown[k] += (goal - shown[k]) * glide;
-      if (Math.abs(goal - shown[k]) < 0.0005) shown[k] = goal;
+      if (Math.abs(goal - shown[k]) < 0.002) shown[k] = goal;
       if (shown[k] === 1) base = k;
     }
 
@@ -360,15 +360,12 @@ export function createStarStory({ canvas, slots, skyText, stars, subjectCount, l
       let alpha = plan.alpha[i];
       for (let k = base + 1; k < CHAPTERS && shown[k] > 0; k++) {
         plan = plans[k];
-        const t = ease(lead ? shown[k] : clamp(shown[k] * 1.35 - seed[i] * 0.35));
+        // Coherent unified easing so rows and groups move and settle together in crisp alignment.
+        const t = ease(shown[k]);
         const tx = plan.x[i] + (plan.fixed[i] ? 0 : left[k]);
         const ty = plan.y[i] + (plan.fixed[i] ? 0 : top[k]);
-        // A slight curve, so the stars drift round each other instead of sliding in straight lines.
-        const bend = Math.sin(Math.PI * t) * (seed[i] - 0.5) * 0.3;
-        const dx = tx - x;
-        const dy = ty - y;
-        x += dx * t - dy * bend;
-        y += dy * t + dx * bend;
+        x += (tx - x) * t;
+        y += (ty - y) * t;
         size += (plan.size[i] - size) * t;
         alpha += (plan.alpha[i] - alpha) * t;
         // On narrow screens the stars pass over text, so they stay faint until they land.
@@ -378,7 +375,12 @@ export function createStarStory({ canvas, slots, skyText, stars, subjectCount, l
       py[i] = y;
       if (y < -20 || y > height + 20 || alpha < 0.01) continue;
 
-      if (!still && !lead) alpha *= 0.86 + 0.14 * Math.sin(clock * (0.5 + seed[i]) + seed[i] * 40);
+      if (!still && !lead) {
+        const structured = shown[YEARS] > 0.5 || shown[SUBJECTS] > 0.5;
+        alpha *= structured
+          ? 0.94 + 0.06 * Math.sin(clock * 0.6)
+          : 0.86 + 0.14 * Math.sin(clock * (0.5 + seed[i]) + seed[i] * 40);
+      }
       const inGroup = grouped && stars[i][2] === highlighted;
       if (grouped && !inGroup) alpha *= 0.3;
       if (i === picked) {
