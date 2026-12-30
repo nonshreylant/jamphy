@@ -158,6 +158,12 @@ export default function EditProfileModal({ onClose }) {
                         { num: 4, label: "Constellation" },
                         { num: 5, label: "Orbital" },
                         { num: 6, label: "Pendulum" },
+                        { num: 7, label: "Psi (ψ)" },
+                        { num: 8, label: "Omega (Ω)" },
+                        { num: 9, label: "Phi (Φ)" },
+                        { num: 10, label: "Singularity" },
+                        { num: 11, label: "Planck (ħ)" },
+                        { num: 12, label: "Infinity (∞)" },
                       ].map(({ num, label }) => {
                         const src = `/avatars/avatar${num}.png`;
                         const selected = formData.image === src;
