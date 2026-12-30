@@ -60,7 +60,8 @@ export async function POST(req) {
 
     if (existing) {
       if (isCorrect) {
-        newInterval = Math.round(existing.reviewInterval * 2.5);
+        // A first mistake is saved with interval 0, which would never grow.
+        newInterval = Math.max(1, Math.round(existing.reviewInterval * 2.5));
         correctStreak = existing.correctStreak + 1;
       } else {
         newInterval = 1;
