@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 
 export default function AdminShortcut() {
   const pathname = usePathname();
+  // On the homepage these belong to the first screen, so they scroll away with it.
+  const pinned = pathname === "/" ? "absolute top-[calc(100dvh-2.25rem)]" : "fixed bottom-4";
 
   return (
     <>
-      <div className="fixed bottom-4 right-4 flex items-center z-50">
+      <div className={`${pinned} right-4 flex items-center z-50`}>
         {pathname !== "/admin" && (
           <Link
             href="/admin"
@@ -20,7 +22,7 @@ export default function AdminShortcut() {
       </div>
 
       {pathname === "/" && (
-        <div className="fixed bottom-4 left-4 flex items-center gap-4 z-50">
+        <div className={`${pinned} left-4 flex items-center gap-4 z-50`}>
           <Link
             href="/privacy"
             className="text-xs font-medium text-zinc-600 hover:text-zinc-300 transition-all"
