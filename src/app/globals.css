@@ -156,3 +156,12 @@ body {
   box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.8), 0 0 4px 1px rgba(255, 255, 255, 0.5);
   animation: orbit 0.7s linear infinite;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -539,7 +539,7 @@ export default function JamCalculator({ isOpen, onClose }) {
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-6 sm:right-6 z-[200] sm:w-[360px] bg-zinc-950/95 backdrop-blur-2xl border border-white/15 rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.8)] text-white overflow-hidden"
+      className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-6 sm:right-6 z-[200] sm:w-[360px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto sm:max-h-none sm:overflow-hidden bg-zinc-950/95 backdrop-blur-2xl border border-white/15 rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.8)] text-white"
       style={{
         transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
       }}

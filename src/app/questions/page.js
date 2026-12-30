@@ -1361,16 +1361,16 @@ export default function IITJamPhysicsHub() {
             >
 
               <div className="flex justify-center mb-6 mt-1 sm:mt-2">
-                <div className="bg-white/[0.02] backdrop-blur-xl p-1 sm:p-1.5 rounded-full flex gap-1 inline-flex border border-white/5 shadow-xl max-w-full">
+                <div className="bg-white/[0.02] backdrop-blur-xl p-1 sm:p-1.5 rounded-full inline-flex gap-1 border border-white/5 shadow-xl max-w-full overflow-x-auto no-scrollbar">
                   <button
                     onClick={() => setBrowseMode('subject')}
-                    className={`px-4 sm:px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 whitespace-nowrap ${browseMode === 'subject' ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`px-3 sm:px-6 py-2 rounded-full font-medium text-[11px] sm:text-xs tracking-wide transition-all duration-300 whitespace-nowrap shrink-0 ${browseMode === 'subject' ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
                     Choose by Subject
                   </button>
                   <button
                     onClick={() => requirePro("Year-wise PYQ Section", () => setBrowseMode('year'))}
-                    className={`flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 whitespace-nowrap ${browseMode === 'year' && isPro ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`flex items-center gap-1 sm:gap-2 px-3 sm:px-6 py-2 rounded-full font-medium text-[11px] sm:text-xs tracking-wide transition-all duration-300 whitespace-nowrap shrink-0 ${browseMode === 'year' && isPro ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
                     <span>Choose by Year</span>
                     {!isPro && <ProLockBadge />}
@@ -1378,7 +1378,7 @@ export default function IITJamPhysicsHub() {
                   <button
                     type="button"
                     onClick={() => navigateWithTransition('/formulas')}
-                    className="px-4 sm:px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 whitespace-nowrap text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                    className="px-3 sm:px-6 py-2 rounded-full font-medium text-[11px] sm:text-xs tracking-wide transition-all duration-300 whitespace-nowrap shrink-0 text-zinc-500 hover:text-zinc-200 cursor-pointer"
                   >
                     Formula Sheet
                   </button>
@@ -2010,7 +2010,7 @@ export default function IITJamPhysicsHub() {
                     type="button"
                     onClick={() => setIsCalcOpen((prev) => !prev)}
                     title="IIT JAM Scientific Virtual Calculator"
-                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all cursor-pointer ${isCalcOpen
+                    className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all cursor-pointer ${isCalcOpen
                         ? "border-white bg-white text-black font-medium"
                         : "border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 font-light"
                       }`}
@@ -2031,7 +2031,7 @@ export default function IITJamPhysicsHub() {
                     type="button"
                     onClick={() => setIsConstantsOpen(true)}
                     title="Official Constants & Formula Sheet"
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 text-xs sm:text-sm font-light tracking-wide transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800 text-zinc-300 text-xs sm:text-sm font-light tracking-wide transition-all cursor-pointer"
                   >
                     <span className="font-serif italic text-sm leading-none">ħ</span>
                     <span>Formulas</span>
@@ -2039,7 +2039,7 @@ export default function IITJamPhysicsHub() {
                   <button
                     onClick={handleShareQuestion}
                     disabled={isSharing}
-                    className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all ${copiedImage
+                    className={`flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border text-xs sm:text-sm tracking-wide transition-all ${copiedImage
                         ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400 font-medium"
                         : "border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 text-zinc-300 font-light"
                       }`}
@@ -2522,20 +2522,20 @@ export default function IITJamPhysicsHub() {
 
                   <div className="space-y-6">
                     {status === "authenticated" ? (
-                      <div className="flex gap-4 items-start">
-                        <div className="w-10 h-10 shrink-0 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center font-bold text-sm overflow-hidden">
+                      <div className="flex gap-3 sm:gap-4 items-start">
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center font-bold text-sm overflow-hidden">
                           {session.user.image ? (
                             <Image src={session.user.image} alt="User" width={40} height={40} className="object-cover" />
                           ) : (
                             session.user.name?.[0].toUpperCase() || "U"
                           )}
                         </div>
-                        <div className="flex-1">
+                        <div className="flex-1 min-w-0">
                           <textarea
                             value={newComment}
                             onChange={(e) => setNewComment(e.target.value)}
                             placeholder="Add a comment or ask a question..."
-                            className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-4 text-white placeholder:text-zinc-500 focus:outline-none focus:border-cyan-500 resize-none h-24"
+                            className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 sm:p-4 text-sm sm:text-base text-white placeholder:text-zinc-500 focus:outline-none focus:border-cyan-500 resize-none h-24"
                           />
                           <div className="flex justify-end mt-2">
                             <button
