@@ -4,6 +4,7 @@ import { verifyWebhookSignature } from "@/lib/razorpay";
 import {
   markPaymentPaid,
   markPaymentRefunded,
+  recordRefund,
   undoPaymentRefund,
 } from "@/lib/proAccess";
 
@@ -48,9 +49,15 @@ export async function POST(req) {
     } else if (eventType === "refund.created" || eventType === "refund.processed") {
       // Partial refunds keep Pro.
       const refunded = paymentEntity?.amount_refunded ?? refundEntity?.amount ?? 0;
-      if (refunded >= paymentRecord.amount) await markPaymentRefunded(paymentRecord);
+      if (refundEntity?.id) {
+        const status = eventType === "refund.processed" ? "processed" : "pending";
+        await recordRefund(paymentRecord, { ...refundEntity, status }, refunded);
+      } else if (refunded >= paymentRecord.amount) {
+        await markPaymentRefunded(paymentRecord);
+      }
     } else if (eventType === "refund.failed") {
-      await undoPaymentRefund(paymentRecord);
+      if (refundEntity?.id) await recordRefund(paymentRecord, { ...refundEntity, status: "failed" });
+      else await undoPaymentRefund(paymentRecord);
     }
 
     return NextResponse.json({ received: true });

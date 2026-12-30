@@ -92,9 +92,43 @@ model Payment {
   plan              String   @default("PRO_LIFETIME")
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
+  refunds           Refund[]
 
   @@index([userId])
   @@index([status])
+}
+
+model Refund {
+  id               String   @id @default(cuid())
+  paymentId        String
+  payment          Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  razorpayRefundId String?  @unique
+  requestId        String?  @unique // Stops a double click from refunding twice
+  amount           Int // Amount in paise
+  status           String   @default("PENDING") // PENDING, PROCESSED, FAILED
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([paymentId])
+  @@index([createdAt])
+}
+
+// A record of what admins did. Rows are only ever added. No link to User, so the
+// record survives if the account is deleted.
+model AdminAction {
+  id        String   @id @default(cuid())
+  action    String // GRANT, REMOVE, REFUND, SYNC
+  userId    String
+  userEmail String?
+  paymentId String?
+  amount    Int? // Amount in paise, for refunds
+  reason    String
+  before    Json?
+  after     Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId])
 }
 
 model VerificationToken {
