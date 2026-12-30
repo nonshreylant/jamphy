@@ -4,7 +4,7 @@ import { useState } from "react";
 import useSWR from "swr";
 import { fetchJson, rupees, when } from "./paymentFormat";
 
-const ACTIONS = { GRANT: "Granted Pro", REMOVE: "Removed Pro", REFUND: "Refunded", SYNC: "Updated from Razorpay" };
+const ACTIONS = { GRANT: "Granted Pro", REMOVE: "Removed Pro", REFUND: "Refund requested", SYNC: "Updated from Razorpay" };
 
 export function BankPayouts() {
   const { data, error } = useSWR("/api/admin/payments/settlements", fetchJson, { shouldRetryOnError: false });
