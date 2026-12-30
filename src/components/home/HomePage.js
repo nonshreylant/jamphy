@@ -186,15 +186,12 @@ export default function HomePage({ children }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 pt-4 border-t border-white/[0.06] text-sm font-light">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 pt-8 border-t border-white/[0.06] text-sm font-light">
             <div className="space-y-3">
-              <h2 className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
+              <h2 className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
                 Year-wise PYQ Papers
               </h2>
-              <div className="flex flex-wrap gap-x-3.5 gap-y-2">
-                <Link href="/pyq" className="text-zinc-200 hover:text-white transition-colors">
-                  All Papers
-                </Link>
+              <div className="grid w-fit grid-cols-3 gap-x-6 gap-y-1.5 tabular-nums">
                 {PYQ_YEARS.map((year) => (
                   <Link
                     key={year}
@@ -204,9 +201,12 @@ export default function HomePage({ children }) {
                     JAM {year}
                   </Link>
                 ))}
+                <Link href="/pyq" className="text-zinc-200 hover:text-white transition-colors">
+                  All Papers
+                </Link>
                 <Link
                   href="/pyq/tifr-jest"
-                  className="text-zinc-300 hover:text-white transition-colors"
+                  className="col-span-2 text-zinc-200 hover:text-white transition-colors"
                 >
                   TIFR &amp; JEST
                 </Link>
@@ -214,7 +214,7 @@ export default function HomePage({ children }) {
             </div>
 
             <div className="space-y-3">
-              <h2 className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
+              <h2 className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
                 Subject-wise PYQ Bank
               </h2>
               <ul className="space-y-1.5">
@@ -232,7 +232,7 @@ export default function HomePage({ children }) {
             </div>
 
             <div className="space-y-3">
-              <h2 className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
+              <h2 className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
                 Study Tools &amp; Info
               </h2>
               <ul className="space-y-1.5">
