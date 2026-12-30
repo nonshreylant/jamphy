@@ -24,8 +24,22 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [isCalcOpen, setIsCalcOpen] = useState(false);
   const [isConstantsOpen, setIsConstantsOpen] = useState(false);
+  const [showSubmitModal, setShowSubmitModal] = useState(false);
+  const [paletteSection, setPaletteSection] = useState("ALL");
 
   const handleFinalSubmitRef = useRef();
+  const isSubmittingRef = useRef(false);
+
+  // Warn before accidentally closing/refreshing tab mid-exam
+  useEffect(() => {
+    const handleBeforeUnload = (e) => {
+      if (isSubmittingRef.current) return;
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, []);
 
   // Timer logic
   useEffect(() => {
@@ -139,12 +153,12 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
   };
 
   const handleFinalSubmit = () => {
+    isSubmittingRef.current = true;
+    setShowSubmitModal(false);
     // Make sure current question state is saved before submitting
     const finalAnswers = { ...answers };
     const isEmpty = currentValue === null || currentValue === "" || (Array.isArray(currentValue) && currentValue.length === 0);
     
-    // Only update if it wasn't already explicitly set in this render cycle
-    // Actually, to be safe, just use the latest `currentValue`
     finalAnswers[currentIndex] = {
       status: finalAnswers[currentIndex].status === 'review' ? 'review' : (isEmpty ? 'visited' : 'answered'),
       value: currentValue
@@ -152,6 +166,30 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
     
     onSubmit(finalAnswers);
   };
+
+  // Live preview of counts including any unsaved choice on the current question
+  const getLiveStats = () => {
+    const snapshot = { ...answers };
+    const isEmpty = currentValue === null || currentValue === "" || (Array.isArray(currentValue) && currentValue.length === 0);
+    snapshot[currentIndex] = {
+      status: snapshot[currentIndex]?.status === 'review' ? 'review' : (isEmpty ? 'visited' : 'answered'),
+      value: currentValue,
+    };
+    const values = Object.values(snapshot);
+    return {
+      answered: values.filter(a => a.status === 'answered').length,
+      review: values.filter(a => a.status === 'review').length,
+      visited: values.filter(a => a.status === 'visited' && (a.value === null || a.value === "" || (Array.isArray(a.value) && a.value.length === 0))).length,
+      unvisited: values.filter(a => a.status === 'unvisited').length,
+    };
+  };
+
+  const sectionCounts = {
+    MCQ: questions.filter(q => q.type === "MCQ").length,
+    MSQ: questions.filter(q => q.type === "MSQ").length,
+    NAT: questions.filter(q => q.type === "NAT").length,
+  };
+  const availableSections = ["MCQ", "MSQ", "NAT"].filter(s => sectionCounts[s] > 0);
   
   useEffect(() => {
     handleFinalSubmitRef.current = handleFinalSubmit;
@@ -272,7 +310,8 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
             {currentIndex + 1}/{questions.length}
           </button>
           <button 
-            onClick={handleFinalSubmit}
+            type="button"
+            onClick={() => setShowSubmitModal(true)}
             className="text-xs sm:text-sm font-medium sm:font-light tracking-wider sm:tracking-widest text-zinc-300 sm:text-zinc-400 uppercase hover:text-white transition border border-zinc-700 sm:border-0 sm:border-b sm:border-transparent sm:hover:border-white px-2.5 py-1.5 sm:px-0 sm:py-0 sm:pb-1 rounded-xl sm:rounded-none cursor-pointer"
           >
             Submit<span className="hidden sm:inline"> Test</span>
@@ -314,12 +353,15 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
           </div>
 
           {(activeQuestion.questionImage || activeQuestion.imageUrl || activeQuestion.image) && (
-            <div className="mb-8 sm:mb-12">
-              <img 
-                src={activeQuestion.questionImage || activeQuestion.imageUrl || activeQuestion.image} 
-                alt="Question" 
-                className="max-h-[320px] sm:max-h-[400px] max-w-full w-auto rounded-xl border border-zinc-800"
-              />
+            <div className="mb-8 sm:mb-12 flex justify-start">
+              <div className="bg-white rounded-xl border border-white/10 p-2 sm:p-3 max-w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={activeQuestion.questionImage || activeQuestion.imageUrl || activeQuestion.image}
+                  alt={`Question ${currentIndex + 1} diagram`}
+                  className="block max-h-[320px] sm:max-h-[400px] max-w-full w-auto h-auto object-contain"
+                />
+              </div>
             </div>
           )}
 
@@ -392,11 +434,14 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
                       </div>
                       <div className="flex-1 min-w-0 overflow-x-auto">
                         {activeQuestion.optionImages?.[index] && (
-                          <img
-                            src={activeQuestion.optionImages[index]}
-                            alt={`Option ${index + 1}`}
-                            className="rounded-xl border border-zinc-700 mb-3 h-auto max-h-32 object-contain"
-                          />
+                          <div className="bg-white rounded-lg border border-white/10 p-1.5 inline-block max-w-full mb-3">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={activeQuestion.optionImages[index]}
+                              alt={`Option ${String.fromCharCode(65 + index)}`}
+                              className="block h-auto max-h-36 max-w-full w-auto object-contain"
+                            />
+                          </div>
                         )}
                         <MathText className={`text-[14px] sm:text-[16px] leading-relaxed break-words font-normal transition-colors ${isSelected ? "text-white" : "text-zinc-300"}`}>
                           {option}
@@ -445,8 +490,8 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
             className="md:hidden fixed inset-0 bg-black/60 z-20"
           />
         )}
-        <div className={`${isPaletteOpen ? "fixed inset-x-0 bottom-0 h-[60dvh] z-30 rounded-t-3xl border-t" : "hidden"} md:static md:flex md:w-80 md:h-auto md:rounded-none md:border-t-0 md:border-l bg-zinc-950 md:bg-black/40 backdrop-blur-xl flex-col shrink-0 border-zinc-800`}>
-          <div className="p-4 sm:p-6 md:p-8 flex items-center justify-between font-light tracking-widest text-sm uppercase text-zinc-400 border-b border-zinc-800">
+        <div className={`${isPaletteOpen ? "fixed inset-x-0 bottom-0 h-[65dvh] z-30 rounded-t-3xl border-t" : "hidden"} md:static md:flex md:w-80 md:h-auto md:rounded-none md:border-t-0 md:border-l bg-zinc-950 md:bg-black/40 backdrop-blur-xl flex-col shrink-0 border-zinc-800`}>
+          <div className="p-4 sm:p-5 flex items-center justify-between font-light tracking-widest text-xs uppercase text-zinc-400 border-b border-zinc-800">
             <span>Palette ({stats.answered}/{questions.length})</span>
             <button
               type="button"
@@ -456,19 +501,76 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
               Close
             </button>
           </div>
+
+          {/* Compact Status Legend */}
+          <div className="px-4 py-2.5 border-b border-zinc-800/70 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-zinc-400">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500/80 shrink-0" />
+              <span>Answered ({stats.answered})</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-red-500/80 shrink-0" />
+              <span>Not Answered ({stats.visited})</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-purple-500/80 shrink-0" />
+              <span>Review ({stats.review})</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-zinc-700 shrink-0" />
+              <span>Unvisited ({stats.unvisited})</span>
+            </div>
+          </div>
+
+          {/* Section Filter Tabs (when multi-section exam) */}
+          {availableSections.length > 1 && (
+            <div className="px-4 py-2.5 border-b border-zinc-800/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button
+                type="button"
+                onClick={() => setPaletteSection("ALL")}
+                className={`px-2.5 py-1 rounded-full text-[11px] whitespace-nowrap transition cursor-pointer ${
+                  paletteSection === "ALL"
+                    ? "bg-white text-black font-medium"
+                    : "bg-white/[0.04] text-zinc-400 hover:text-white"
+                }`}
+              >
+                All ({questions.length})
+              </button>
+              {availableSections.map((sec) => (
+                <button
+                  key={sec}
+                  type="button"
+                  onClick={() => setPaletteSection(sec)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] whitespace-nowrap transition cursor-pointer ${
+                    paletteSection === sec
+                      ? "bg-white text-black font-medium"
+                      : "bg-white/[0.04] text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {sec} ({sectionCounts[sec]})
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="p-4 overflow-y-auto flex-1">
             <div className="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-4 gap-2">
-              {questions.map((_, index) => {
+              {questions.map((q, index) => {
+                if (paletteSection !== "ALL" && q.type !== paletteSection) return null;
+
                 const status = answers[index]?.status;
                 const isEmpty = answers[index]?.value === null || answers[index]?.value === "" || (Array.isArray(answers[index]?.value) && answers[index]?.value.length === 0);
                 
-                let bgColor = "text-zinc-600 hover:text-zinc-400"; // unvisited
+                let badgeClass = "bg-zinc-900/70 border-zinc-800 text-zinc-500 hover:text-zinc-300"; // unvisited
                 
-                if (status === 'answered') bgColor = "text-white";
-                else if (status === 'review') bgColor = "text-purple-400";
-                else if (status === 'visited') {
-                  if (isEmpty) bgColor = "text-red-400";
-                  else bgColor = "text-white";
+                if (status === 'answered') {
+                  badgeClass = "bg-emerald-500/15 border-emerald-500/40 text-emerald-300";
+                } else if (status === 'review') {
+                  badgeClass = "bg-purple-500/15 border-purple-500/40 text-purple-300";
+                } else if (status === 'visited') {
+                  badgeClass = isEmpty
+                    ? "bg-red-500/10 border-red-500/35 text-red-300"
+                    : "bg-emerald-500/15 border-emerald-500/40 text-emerald-300";
                 }
 
                 const isActive = currentIndex === index;
@@ -476,11 +578,12 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
                 return (
                   <button
                     key={index}
+                    type="button"
                     onClick={() => {
                       setCurrentIndex(index);
                       setIsPaletteOpen(false);
                     }}
-                    className={`h-11 sm:h-12 flex items-center justify-center font-light text-lg sm:text-xl transition-all ${bgColor} ${isActive ? 'scale-110 border-b border-current pb-1' : ''}`}
+                    className={`h-11 rounded-xl border flex items-center justify-center font-mono text-sm transition-all cursor-pointer ${badgeClass} ${isActive ? 'ring-2 ring-white text-white scale-105' : ''}`}
                   >
                     {String(index + 1).padStart(2, '0')}
                   </button>
@@ -491,6 +594,59 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
         </div>
 
       </div>
+
+      {/* Submit Confirmation Modal */}
+      {showSubmitModal && (() => {
+        const live = getLiveStats();
+        return (
+          <div className="fixed inset-0 z-[220] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="w-full max-w-md rounded-2xl bg-zinc-950 border border-white/15 p-6 space-y-5 shadow-2xl">
+              <div className="space-y-1">
+                <h2 className="text-lg font-medium text-white">Submit exam?</h2>
+                <p className="text-xs text-zinc-400">
+                  Time remaining: <span className="font-mono text-zinc-200">{formatTime(timeRemaining)}</span>. Once submitted, you cannot change your answers.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-3">
+                  <div className="text-emerald-300 font-mono text-lg">{live.answered}</div>
+                  <div className="text-zinc-400">Answered</div>
+                </div>
+                <div className="rounded-xl bg-purple-500/10 border border-purple-500/25 p-3">
+                  <div className="text-purple-300 font-mono text-lg">{live.review}</div>
+                  <div className="text-zinc-400">Marked for Review</div>
+                </div>
+                <div className="rounded-xl bg-red-500/10 border border-red-500/25 p-3">
+                  <div className="text-red-300 font-mono text-lg">{live.visited}</div>
+                  <div className="text-zinc-400">Not Answered</div>
+                </div>
+                <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+                  <div className="text-zinc-200 font-mono text-lg">{live.unvisited}</div>
+                  <div className="text-zinc-400">Not Visited</div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowSubmitModal(false)}
+                  className="px-4 py-2.5 rounded-xl border border-white/15 text-xs font-medium text-zinc-200 hover:bg-white/[0.06] transition cursor-pointer"
+                >
+                  Resume Exam
+                </button>
+                <button
+                  type="button"
+                  onClick={handleFinalSubmit}
+                  className="px-5 py-2.5 rounded-xl bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition cursor-pointer"
+                >
+                  Submit Test
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       <JamCalculator isOpen={isCalcOpen} onClose={() => setIsCalcOpen(false)} />
       <ConstantsFormulaDrawer
