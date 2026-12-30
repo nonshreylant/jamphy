@@ -2,31 +2,23 @@
 
 import { useState } from "react";
 import useSWR from "swr";
+import { fetchJson, rupees, when } from "./paymentFormat";
 
 const PERIODS = [
   ["today", "Today"],
   ["7d", "7 days"],
   ["30d", "30 days"],
   ["all", "All time"],
+  ["dates", "Choose dates"],
 ];
 const FILTERS = [
   ["all", "Everything"],
   ["paid", "Paid"],
   ["refunded", "Refunded"],
+  ["failed", "Failed"],
   ["unfinished", "Not completed"],
 ];
 const STATUS_LABEL = { PAID: "Paid", REFUNDED: "Refunded", CREATED: "Not completed", FAILED: "Failed" };
-
-const rupees = (paise) => `₹${(paise / 100).toLocaleString("en-IN")}`;
-const when = (date) =>
-  new Date(date).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
-
-const fetcher = async (url) => {
-  const res = await fetch(url);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Failed to load payments");
-  return data;
-};
 
 function Choices({ label, options, value, onChange }) {
   return (
@@ -51,11 +43,14 @@ function Choices({ label, options, value, onChange }) {
 export default function PaymentsLedger({ onSelectUser }) {
   const [period, setPeriod] = useState("30d");
   const [status, setStatus] = useState("all");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
   const [page, setPage] = useState(0);
 
+  const filters = new URLSearchParams({ period, status, ...(period === "dates" ? { from, to } : {}) });
   const { data, error } = useSWR(
-    `/api/admin/payments/ledger?period=${period}&status=${status}&page=${page}`,
-    fetcher,
+    `/api/admin/payments/ledger?${filters}&page=${page}`,
+    fetchJson,
     { keepPreviousData: true, refreshInterval: 60000 }
   );
   const totals = data?.totals;
@@ -66,8 +61,8 @@ export default function PaymentsLedger({ onSelectUser }) {
   };
 
   const figures = totals && [
-    ["Money in", rupees(totals.moneyIn), `${totals.paidCount} payments`],
-    ["Refunded", rupees(totals.moneyOut), `${totals.refundCount} full refunds`],
+    ["Money in", rupees(totals.moneyIn), `${totals.paidCount} ${totals.paidCount === 1 ? "payment" : "payments"}`],
+    ["Refunded", rupees(totals.moneyOut), `${totals.refundCount} ${totals.refundCount === 1 ? "refund" : "refunds"}`],
     ["Kept", rupees(totals.net), "Before Razorpay fees"],
     ["Pro members now", totals.proMembers, `${totals.freeProMembers} without a payment`],
   ];
@@ -75,6 +70,22 @@ export default function PaymentsLedger({ onSelectUser }) {
   return (
     <div className="space-y-6">
       <Choices label="Period" options={PERIODS} value={period} onChange={change(setPeriod)} />
+
+      {period === "dates" && (
+        <div className="flex flex-wrap gap-4 text-sm text-zinc-400">
+          {[["From", from, setFrom], ["To", to, setTo]].map(([label, value, setter]) => (
+            <label key={label} className="flex items-center gap-2">
+              {label}
+              <input
+                type="date"
+                value={value}
+                onChange={(e) => change(setter)(e.target.value)}
+                className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-white outline-none focus:border-zinc-500 [color-scheme:dark]"
+              />
+            </label>
+          ))}
+        </div>
+      )}
 
       {error && (
         <p role="alert" className="text-sm text-red-400">
@@ -94,7 +105,23 @@ export default function PaymentsLedger({ onSelectUser }) {
         </dl>
       )}
 
-      <Choices label="Status" options={FILTERS} value={status} onChange={change(setStatus)} />
+      {totals && (totals.failed > 0 || totals.unfinished > 0) && (
+        <p className="text-sm text-zinc-400">
+          {totals.failed} failed and {totals.unfinished} not completed in this period. If someone says they paid, find
+          them below and press Check Razorpay.
+        </p>
+      )}
+
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <Choices label="Status" options={FILTERS} value={status} onChange={change(setStatus)} />
+        <a
+          href={`/api/admin/payments/export?${filters}`}
+          download
+          className="py-2 text-sm text-zinc-300 underline decoration-zinc-600 underline-offset-4 hover:text-white"
+        >
+          Download CSV
+        </a>
+      </div>
 
       {!data && !error && <p className="text-sm text-zinc-500">Loading...</p>}
       {data?.payments.length === 0 && <p className="text-sm text-zinc-500">No payments here.</p>}
@@ -119,9 +146,13 @@ export default function PaymentsLedger({ onSelectUser }) {
                 {rupees(p.amount)}
               </span>
               <span className="min-w-0 text-xs text-zinc-500 break-all">
-                {when(p.status === "REFUNDED" ? p.updatedAt : p.createdAt)}, {p.razorpayPaymentId || p.razorpayOrderId}
+                {when(p.createdAt)}, {p.razorpayPaymentId || p.razorpayOrderId}
               </span>
-              <span className="text-xs text-zinc-400 text-right">{STATUS_LABEL[p.status] || p.status}</span>
+              <span className="text-xs text-zinc-400 text-right">
+                {p.status === "PAID" && p.refunded > 0
+                  ? `${rupees(p.refunded)} refunded`
+                  : STATUS_LABEL[p.status] || p.status}
+              </span>
             </li>
           ))}
         </ul>

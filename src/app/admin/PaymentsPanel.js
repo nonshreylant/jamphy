@@ -3,17 +3,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSWRConfig } from "swr";
 import PaymentsLedger from "./PaymentsLedger";
+import ReasonDialog from "./ReasonDialog";
+import { AdminLog, BankPayouts } from "./PaymentRecords";
+import { rupees, when } from "./paymentFormat";
 
-const CONFIRM = {
-  grant: "Give this user Pro for free?",
-  remove: "Remove Pro from this user? This does not refund any money.",
-};
+const leftToRefund = (payment) =>
+  payment.status === "PAID" && payment.razorpayPaymentId
+    ? payment.amount -
+      payment.refunds.filter((item) => item.status !== "FAILED").reduce((sum, item) => sum + item.amount, 0)
+    : 0;
+
+const REFUND_STATUS = { PENDING: "on its way", PROCESSED: "done", FAILED: "failed" };
 
 export default function PaymentsPanel() {
   const [query, setQuery] = useState("");
   const [users, setUsers] = useState(null);
   const [message, setMessage] = useState("");
   const [busyId, setBusyId] = useState(null);
+  const [request, setRequest] = useState(null);
   const membersRef = useRef(null);
   const { mutate } = useSWRConfig();
 
@@ -35,24 +42,26 @@ export default function PaymentsPanel() {
     search("");
   }, [search]);
 
-  const act = async (user, action) => {
-    if (CONFIRM[action] && !window.confirm(`${user.email}\n\n${CONFIRM[action]}`)) return;
+  // Returns the problem as text, or nothing if it worked.
+  const act = async (user, action, details = {}) => {
     setBusyId(user.id);
     try {
       const res = await fetch("/api/admin/payments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: user.id, action }),
+        body: JSON.stringify({ userId: user.id, action, ...details }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setUsers((prev) => prev.map((u) => (u.id === data.user.id ? data.user : u)));
       setMessage(`${user.email}: ${data.message}`);
-      mutate((key) => typeof key === "string" && key.startsWith("/api/admin/payments/ledger"));
+      setRequest(null);
+      return "";
     } catch (err) {
-      setMessage(err.message || "Something went wrong");
+      return err.message || "Something went wrong";
     } finally {
       setBusyId(null);
+      mutate((key) => typeof key === "string" && /^\/api\/admin\/payments\/(ledger|log)/.test(key));
     }
   };
 
@@ -76,7 +85,7 @@ export default function PaymentsPanel() {
       <div>
         <h2 className="text-3xl font-black">Pro members</h2>
         <p className="mt-2 text-sm text-zinc-400">
-          Find anyone to see their full payment history, or to grant and remove Pro.
+          Find anyone to see their payments, refund them, or grant and remove Pro.
         </p>
       </div>
 
@@ -127,13 +136,16 @@ export default function PaymentsPanel() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button disabled={busyId === user.id} onClick={() => act(user, "sync")} className={button}>
+                  <button disabled={busyId === user.id} onClick={async () => {
+                      const problem = await act(user, "sync");
+                      if (problem) setMessage(`${user.email}: ${problem}`);
+                    }} className={button}>
                     Check Razorpay
                   </button>
                   {!user.alwaysPro && (
                     <button
                       disabled={busyId === user.id}
-                      onClick={() => act(user, user.isPro ? "remove" : "grant")}
+                      onClick={() => setRequest({ user, action: user.isPro ? "remove" : "grant" })}
                       className={button}
                     >
                       {user.isPro ? "Remove Pro" : "Grant Pro"}
@@ -145,11 +157,27 @@ export default function PaymentsPanel() {
               {user.payments.length > 0 && (
                 <ul className="divide-y divide-white/5 text-xs text-zinc-400">
                   {user.payments.map((p) => (
-                    <li key={p.id} className="py-2 flex flex-wrap gap-x-4 gap-y-1">
-                      <span className="font-bold text-zinc-200">{p.status}</span>
-                      <span>{p.plan === "PRO_MANUAL" ? "Granted by admin" : `₹${p.amount / 100}`}</span>
-                      <span>{new Date(p.createdAt).toLocaleString("en-IN")}</span>
-                      <span className="break-all">{p.razorpayPaymentId || p.razorpayOrderId}</span>
+                    <li key={p.id} className="py-3 space-y-1">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <span className="font-bold text-zinc-200">{p.status}</span>
+                        <span>{p.plan === "PRO_MANUAL" ? "Granted by admin" : rupees(p.amount)}</span>
+                        <span>{when(p.createdAt)}</span>
+                        <span className="break-all">{p.razorpayPaymentId || p.razorpayOrderId}</span>
+                        {leftToRefund(p) > 0 && (
+                          <button
+                            disabled={busyId === user.id}
+                            onClick={() => setRequest({ user, action: "refund", payment: p, refundable: leftToRefund(p) })}
+                            className={`${button} sm:ml-auto`}
+                          >
+                            Refund
+                          </button>
+                        )}
+                      </div>
+                      {p.refunds.map((item) => (
+                        <p key={item.id} className="text-red-300">
+                          {rupees(item.amount)} refund {REFUND_STATUS[item.status] || item.status}, {when(item.createdAt)}
+                        </p>
+                      ))}
                     </li>
                   ))}
                 </ul>
@@ -159,6 +187,17 @@ export default function PaymentsPanel() {
         </ul>
       )}
     </section>
+
+      <BankPayouts />
+      <AdminLog />
+
+      {request && (
+        <ReasonDialog
+          request={request}
+          onCancel={() => setRequest(null)}
+          onConfirm={(details) => act(request.user, request.action, details)}
+        />
+      )}
     </div>
   );
 }
