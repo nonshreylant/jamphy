@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { prisma } from "@/lib/prisma";
 import { verifyRazorpaySignature } from "@/lib/razorpay";
+import { markPaymentPaid } from "@/lib/proAccess";
 
 export const dynamic = "force-dynamic";
 
@@ -42,40 +43,34 @@ export async function POST(req) {
     });
 
     if (!isValid) {
-      await prisma.payment.update({
-        where: { id: paymentRecord.id },
-        data: { status: "FAILED" },
-      });
       return NextResponse.json(
         { error: "Invalid payment signature. Verification failed." },
         { status: 400 }
       );
     }
 
-    const now = new Date();
+    await markPaymentPaid(paymentRecord, {
+      paymentId: razorpay_payment_id,
+      signature: razorpay_signature,
+    });
 
-    await prisma.$transaction([
-      prisma.payment.update({
-        where: { id: paymentRecord.id },
-        data: {
-          status: "PAID",
-          razorpayPaymentId: razorpay_payment_id,
-          razorpaySignature: razorpay_signature,
-        },
-      }),
-      prisma.user.update({
-        where: { id: session.user.id },
-        data: {
-          isPro: true,
-          proPurchasedAt: now,
-        },
-      }),
-    ]);
+    // Read the result back: an old, refunded payment is valid but no longer gives Pro.
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { isPro: true, proPurchasedAt: true },
+    });
+
+    if (!user?.isPro) {
+      return NextResponse.json(
+        { error: "This payment no longer gives Pro access. Please contact support." },
+        { status: 409 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
       isPro: true,
-      proPurchasedAt: now.toISOString(),
+      proPurchasedAt: user.proPurchasedAt,
     });
   } catch (error) {
     console.error("Razorpay verify error:", error);

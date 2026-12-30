@@ -13,6 +13,18 @@ When you push your code to Vercel, you must manually add the following Environme
 - **`NEXTAUTH_SECRET`**: A random secure string used to encrypt session tokens. You can generate one by running `openssl rand -base64 32` in your terminal.
 - **`NEXTAUTH_URL`**: Your production Vercel URL (e.g., `https://jam-physics-hub.vercel.app`). This is critical, otherwise NextAuth will fail to redirect properly in production!
 
+- **`DIRECT_URL`**: Direct (non-pooled) PostgreSQL connection string, used by Prisma for schema changes.
+- **`ADMIN_PASSWORD`**: Password for `/admin/login`. Changing it signs out everyone who used it. `ADMIN_USERNAME` is optional and defaults to `admin`.
+- **`RAZORPAY_KEY_ID`** and **`RAZORPAY_KEY_SECRET`**: Razorpay API keys. Use test keys outside production.
+- **`RAZORPAY_WEBHOOK_SECRET`**: The secret you set when creating the webhook in Razorpay.
+- **`NEXT_PUBLIC_PAYWALL_ENABLED`**: Leave unset or `true`. Setting it to `false` gives everyone Pro.
+
+### Razorpay setup
+
+1. In **Account & Settings > Webhooks**, add `https://www.jamphy.com/api/razorpay/webhook` with the same secret as `RAZORPAY_WEBHOOK_SECRET`. Use the exact live domain, because a redirected webhook is not delivered.
+2. Turn on these events: `payment.captured`, `payment.failed`, `order.paid`, `refund.created`, `refund.processed`, `refund.failed`.
+3. Make sure payments are captured automatically.
+
 ## 2. Google OAuth Authorized Redirect URIs
 
 When you deploy to Vercel, Google will block logins unless you explicitly tell it that your Vercel domain is a trusted origin. 
