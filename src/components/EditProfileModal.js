@@ -150,19 +150,37 @@ export default function EditProfileModal({ onClose }) {
                   )}
                   
                   <div className="flex-1 w-full">
-                    <div className="flex flex-wrap gap-4 items-center mt-2">
-                      {[1, 2, 3, 4].map(num => (
-                        <button
-                          key={num}
-                          type="button"
-                          onClick={() => setFormData(prev => ({ ...prev, image: `/avatars/avatar${num}.png` }))}
-                          className={`w-10 h-10 rounded-full overflow-hidden border transition ${formData.image === `/avatars/avatar${num}.png` ? 'border-white' : 'border-transparent hover:border-zinc-500'}`}
-                        >
-                          <Image src={`/avatars/avatar${num}.png`} alt={`Preset ${num}`} width={40} height={40} className="object-cover" />
-                        </button>
-                      ))}
+                    <div className="flex flex-wrap gap-3 items-center mt-2">
+                      {[
+                        { num: 1, label: "Eclipse" },
+                        { num: 2, label: "Harmonic" },
+                        { num: 3, label: "Prism" },
+                        { num: 4, label: "Constellation" },
+                        { num: 5, label: "Orbital" },
+                        { num: 6, label: "Pendulum" },
+                      ].map(({ num, label }) => {
+                        const src = `/avatars/avatar${num}.png`;
+                        const selected = formData.image === src;
+                        return (
+                          <button
+                            key={num}
+                            type="button"
+                            title={label}
+                            aria-label={`Select ${label} avatar`}
+                            aria-pressed={selected}
+                            onClick={() => setFormData((prev) => ({ ...prev, image: src }))}
+                            className={`w-11 h-11 rounded-full overflow-hidden border transition cursor-pointer shrink-0 ${
+                              selected
+                                ? "border-[#f4c275] ring-2 ring-[#f4c275]/35 scale-105"
+                                : "border-white/10 hover:border-white/40"
+                            }`}
+                          >
+                            <Image src={src} alt={label} width={44} height={44} className="w-full h-full object-cover" />
+                          </button>
+                        );
+                      })}
                       
-                      <div className="w-[1px] h-6 bg-zinc-800 mx-2 hidden sm:block"></div>
+                      <div className="w-[1px] h-6 bg-zinc-800 mx-1 hidden sm:block"></div>
                       
                       <input type="file" accept="image/*" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
                       <button type="button" onClick={() => fileInputRef.current?.click()} className="text-xs font-light tracking-widest uppercase text-zinc-400 hover:text-white transition border-b border-transparent hover:border-white pb-1">
