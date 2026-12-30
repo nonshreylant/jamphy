@@ -70,6 +70,7 @@ export default function StarStory({ stars, subjects, topics, lead, question }) {
 
   return (
     <section
+      id="story"
       ref={sectionRef}
       aria-label="What Jamphy does"
       onPointerMove={pick}
@@ -79,10 +80,10 @@ export default function StarStory({ stars, subjects, topics, lead, question }) {
         setPicked(null);
       }}
       className="relative text-white"
-      // Leaves the first screen's black, takes the blue from its window, and lands on the footer.
+      // Melts smoothly out of the hero's black edge, opens into deep navy, and lands on the footer.
       style={{
         background:
-          "linear-gradient(to bottom, #000 0, #060b1d 70vh, #0a1230 180vh, #0a1230 calc(100% - 90vh), #09090b 100%)",
+          "linear-gradient(to bottom, #000000 0, #030612 45vh, #060b1d 90vh, #0a1230 190vh, #0a1230 calc(100% - 90vh), #09090b 100%)",
       }}
     >
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
