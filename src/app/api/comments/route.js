@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { prisma } from "@/lib/prisma";
+import { isAdminRequest } from "@/lib/requireAdmin";
 
 export const dynamic = 'force-dynamic';
 
@@ -140,12 +141,8 @@ export async function DELETE(req) {
     }
 
     // Check if requester is admin (via cookie or next-auth session email)
-    const adminCookie = req.cookies.get("admin_session");
-    const isCookieAdmin = adminCookie && adminCookie.value === "authenticated";
-
     const session = await getServerSession(authOptions);
-    const isGoogleAdmin = session?.user?.email === "jamphy.admin@gmail.com";
-    const isAdmin = isCookieAdmin || isGoogleAdmin;
+    const isAdmin = await isAdminRequest();
 
     if (!isAdmin && !session?.user?.id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

@@ -2,25 +2,36 @@ import { prisma } from "@/lib/prisma";
 import InlineLofiPlayer from "@/components/InlineLofiPlayer";
 import Link from "next/link";
 import Image from "next/image";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { adminLogout, updateReportStatus } from "./actions";
+import { adminLogout } from "./actions";
+import { isAdminRequest } from "@/lib/requireAdmin";
 import AdminTabs from "./AdminTabs";
 import AdminLogo from "./AdminLogo";
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminDashboard() {
-  // We already have middleware, but we can do an extra check here if we want
+  if (!(await isAdminRequest())) redirect("/admin/login");
 
   // Fetch users
   const users = await prisma.user.findMany({
     orderBy: {
       id: 'desc'
     },
-    include: {
-      accounts: true,
-    }
+    // Everything here is sent to the browser. Never include account tokens.
+    select: {
+      id: true,
+      name: true,
+      username: true,
+      email: true,
+      image: true,
+      dob: true,
+      college: true,
+      year: true,
+      course: true,
+      isBlocked: true,
+      accounts: { select: { provider: true } },
+    },
   });
 
   // Fetch reports
@@ -29,7 +40,7 @@ export default async function AdminDashboard() {
       createdAt: 'desc'
     },
     include: {
-      user: true,
+      user: { select: { name: true, email: true, image: true } },
     }
   });
 

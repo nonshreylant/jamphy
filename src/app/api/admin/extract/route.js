@@ -1,22 +1,14 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
-import { getServerSession } from "next-auth/next";
-import { cookies } from "next/headers";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { isAdminRequest } from "@/lib/requireAdmin";
 
 export async function POST(req) {
   try {
-    const { base64Data, mimeType, adminPassword } = await req.json();
-
-    const session = await getServerSession(authOptions);
-    const isGoogleAdmin = session?.user?.email === "jamphy.admin@gmail.com";
-    const isPasswordAdmin = adminPassword === process.env.ADMIN_PASSWORD;
-    const adminCookie = cookies().get("admin_session");
-    const isCookieAdmin = adminCookie && adminCookie.value === "authenticated";
-
-    if (!isGoogleAdmin && !isPasswordAdmin && !isCookieAdmin) {
+    if (!(await isAdminRequest())) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+
+    const { base64Data, mimeType } = await req.json();
 
     if (!base64Data || !mimeType) {
       return NextResponse.json({ error: "Missing file data" }, { status: 400 });

@@ -1,22 +1,14 @@
 import { NextResponse } from 'next/server';
-import { getServerSession } from "next-auth/next";
-import { cookies } from "next/headers";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { isAdminRequest } from "@/lib/requireAdmin";
 import { prisma } from '@/lib/prisma';
 
 export async function POST(req) {
   try {
-    const { questions, adminPassword } = await req.json();
-
-    const session = await getServerSession(authOptions);
-    const isGoogleAdmin = session?.user?.email === "jamphy.admin@gmail.com";
-    const isPasswordAdmin = adminPassword === process.env.ADMIN_PASSWORD;
-    const adminCookie = cookies().get("admin_session");
-    const isCookieAdmin = adminCookie && adminCookie.value === "authenticated";
-
-    if (!isGoogleAdmin && !isPasswordAdmin && !isCookieAdmin) {
+    if (!(await isAdminRequest())) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+
+    const { questions } = await req.json();
 
     if (!Array.isArray(questions) || questions.length === 0) {
       return NextResponse.json({ error: "No questions provided" }, { status: 400 });
@@ -47,18 +39,9 @@ export async function POST(req) {
   }
 }
 
-export async function GET(req) {
+export async function GET() {
   try {
-    const { searchParams } = new URL(req.url);
-    const adminPassword = searchParams.get('adminPassword');
-
-    const session = await getServerSession(authOptions);
-    const isGoogleAdmin = session?.user?.email === "jamphy.admin@gmail.com";
-    const isPasswordAdmin = adminPassword === process.env.ADMIN_PASSWORD;
-    const adminCookie = cookies().get("admin_session");
-    const isCookieAdmin = adminCookie && adminCookie.value === "authenticated";
-
-    if (!isGoogleAdmin && !isPasswordAdmin && !isCookieAdmin) {
+    if (!(await isAdminRequest())) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

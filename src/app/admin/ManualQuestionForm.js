@@ -3,7 +3,7 @@
 import { useState } from "react";
 import MathText from "@/components/MathText";
 
-export default function ManualQuestionForm({ adminPassword, onSuccess }) {
+export default function ManualQuestionForm({ onSuccess }) {
   const [year, setYear] = useState("2024");
   const [subject, setSubject] = useState("");
   const [type, setType] = useState("MCQ");
@@ -69,8 +69,7 @@ export default function ManualQuestionForm({ adminPassword, onSuccess }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          questions: [newQuestion],
-          adminPassword
+          questions: [newQuestion]
         })
       });
 

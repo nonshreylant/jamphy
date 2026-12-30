@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { useSession } from "next-auth/react";
 import MathText from "@/components/MathText";
 import UserTable from "../../components/UserTable";
 import { updateReportStatus } from "./actions";
@@ -10,8 +9,6 @@ import ManualQuestionForm from "./ManualQuestionForm";
 
 export default function AdminTabs({ reports, users }) {
   const [activeTab, setActiveTab] = useState("Dashboard");
-  const [password, setPassword] = useState("");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   // Extract state
   const [file, setFile] = useState(null);
@@ -32,7 +29,7 @@ export default function AdminTabs({ reports, users }) {
   const fetchQuestions = async () => {
     setIsLoadingQuestions(true);
     try {
-      const res = await fetch(`/api/admin/questions?adminPassword=${password}`);
+      const res = await fetch(`/api/admin/questions`);
       if (res.ok) {
         const data = await res.json();
         setQuestionsList(data.questions || []);
@@ -102,11 +99,6 @@ export default function AdminTabs({ reports, users }) {
     return matchesSubject && matchesSearch;
   });
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    if (password) setIsAuthenticated(true);
-  };
-
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
       setFile(e.target.files[0]);
@@ -128,8 +120,7 @@ export default function AdminTabs({ reports, users }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             base64Data,
-            mimeType: file.type,
-            adminPassword: password
+            mimeType: file.type
           })
         });
 
@@ -386,8 +377,7 @@ export default function AdminTabs({ reports, users }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          questions: approved.map(q => ({...q, year})),
-          adminPassword: password
+          questions: approved.map(q => ({...q, year}))
         })
       });
       const data = await res.json();
@@ -404,8 +394,6 @@ export default function AdminTabs({ reports, users }) {
     }
   };
 
-  const { data: session } = useSession();
-  const isGoogleAdmin = session?.user?.email === "jamphy.admin@gmail.com";
   return (
     <div className="space-y-8">
       {/* Tab Navigation */}
@@ -945,7 +933,7 @@ export default function AdminTabs({ reports, users }) {
 
       {activeTab === 'Add Questions' && (
         <div className="space-y-8">
-          <ManualQuestionForm adminPassword={password} onSuccess={() => window.scrollTo(0, 0)} />
+          <ManualQuestionForm onSuccess={() => window.scrollTo(0, 0)} />
         </div>
       )}
     </div>

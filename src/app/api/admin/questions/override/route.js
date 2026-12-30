@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
-import { cookies } from "next/headers";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { prisma } from "@/lib/prisma";
-import { isAdminEmail } from "@/lib/admin";
+import { isAdminRequest } from "@/lib/requireAdmin";
 import { syllabus } from "@/data/syllabus";
 
 export const dynamic = "force-dynamic";
@@ -11,12 +10,8 @@ export const dynamic = "force-dynamic";
 export async function PATCH(req) {
   try {
     const session = await getServerSession(authOptions);
-    const cookieStore = await cookies();
-    const adminCookie = cookieStore.get("admin_session");
-    const isCookieAdmin = adminCookie && adminCookie.value === "authenticated";
-    const isGoogleAdmin = isAdminEmail(session?.user?.email);
 
-    if (!isGoogleAdmin && !isCookieAdmin) {
+    if (!(await isAdminRequest())) {
       return NextResponse.json({ error: "Admin access required." }, { status: 403 });
     }
 
