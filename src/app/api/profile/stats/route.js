@@ -1,11 +1,16 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { prisma } from '@/lib/prisma';
+import { prisma } from "@/lib/prisma";
+import {
+  buildHeatmapMap,
+  computeCurrentStreak,
+  heatmapMapToSortedArray,
+} from "@/lib/streak";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-export async function GET(req) {
+export async function GET() {
   try {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) {
@@ -17,26 +22,40 @@ export async function GET(req) {
     const ninetyDaysAgo = new Date();
     ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
 
-    // Run all profile queries in parallel (1 roundtrip instead of 7 serial roundtrips)
+    // Run all profile queries in parallel (1 roundtrip instead of serial roundtrips)
     const [
       userScore,
-      followersCount,
-      followingCount,
+      followerEdges,
+      followingEdges,
       recentActivity,
       subjectCorrectGroups,
       attemptsLast90Days,
     ] = await Promise.all([
-      prisma.userScore.findUnique({ where: { userId } }),
-      prisma.follow.count({ where: { followingId: userId } }),
-      prisma.follow.count({ where: { followerId: userId } }),
+      prisma.userScore.findUnique({
+        where: { userId },
+        select: {
+          questionsAttempted: true,
+          correctAnswers: true,
+          currentLeague: true,
+          totalPoints: true,
+        },
+      }),
+      prisma.follow.findMany({
+        where: { followingId: userId, follower: { isBlocked: false } },
+        select: { followerId: true },
+      }),
+      prisma.follow.findMany({
+        where: { followerId: userId, following: { isBlocked: false } },
+        select: { followingId: true },
+      }),
       prisma.attempt.findMany({
         where: { userId },
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: "desc" },
         take: 10,
         select: { id: true, subject: true, isCorrect: true, timeTaken: true, createdAt: true },
       }),
       prisma.attempt.groupBy({
-        by: ['subject', 'isCorrect'],
+        by: ["subject", "isCorrect"],
         where: { userId },
         _count: { _all: true },
       }),
@@ -48,6 +67,12 @@ export async function GET(req) {
         select: { createdAt: true },
       }),
     ]);
+
+    const followerIds = new Set(followerEdges.map((e) => e.followerId));
+    const followingIds = new Set(followingEdges.map((e) => e.followingId));
+    const followersCount = followerIds.size;
+    const followingCount = followingIds.size;
+    const friendsCount = Array.from(followingIds).filter((id) => followerIds.has(id)).length;
 
     const totalQuestions = userScore?.questionsAttempted || 0;
     const totalCorrect = userScore?.correctAnswers || 0;
@@ -69,45 +94,9 @@ export async function GET(req) {
       accuracy: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0,
     }));
 
-    const getISTDateStr = (d) => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-
-    const heatmapMap = {};
-    attemptsLast90Days.forEach(a => {
-      const d = getISTDateStr(a.createdAt);
-      heatmapMap[d] = (heatmapMap[d] || 0) + 1;
-    });
-
-    const heatmap = Object.keys(heatmapMap).map(date => ({
-      date,
-      count: heatmapMap[date]
-    })).sort((a,b) => a.date.localeCompare(b.date));
-
-    // Calculate current streak (days)
-    let currentStreak = 0;
-    const todayStr = getISTDateStr(new Date());
-    
-    const getPrevDateStr = (dateStr) => {
-      const d = new Date(dateStr + "T12:00:00Z");
-      d.setUTCDate(d.getUTCDate() - 1);
-      return d.toISOString().split('T')[0];
-    };
-
-    let checkDateStr = todayStr;
-    if (heatmapMap[checkDateStr]) {
-      currentStreak = 1;
-      checkDateStr = getPrevDateStr(checkDateStr);
-    } else {
-      checkDateStr = getPrevDateStr(todayStr);
-      if (heatmapMap[checkDateStr]) {
-        currentStreak = 1;
-        checkDateStr = getPrevDateStr(checkDateStr);
-      }
-    }
-
-    while (currentStreak > 0 && heatmapMap[checkDateStr]) {
-      currentStreak++;
-      checkDateStr = getPrevDateStr(checkDateStr);
-    }
+    const heatmapMap = buildHeatmapMap(attemptsLast90Days);
+    const heatmap = heatmapMapToSortedArray(heatmapMap);
+    const currentStreak = computeCurrentStreak(heatmapMap);
 
     return NextResponse.json({
       stats: {
@@ -116,13 +105,15 @@ export async function GET(req) {
         accuracy,
         currentStreak,
         followersCount,
-        followingCount
+        followingCount,
+        friendsCount,
+        totalPoints: userScore?.totalPoints || 0,
+        currentLeague: userScore?.currentLeague || "Bronze",
       },
       breakdown,
       heatmap,
-      recentActivity
+      recentActivity,
     });
-
   } catch (error) {
     console.error("Error fetching profile stats:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
