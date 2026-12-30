@@ -11,6 +11,7 @@ import {
   PRO_PLAN_CURRENCY,
   PRO_PLAN_PRICE_PAISE,
 } from "@/lib/razorpay";
+import { syncUnpaidOrders } from "@/lib/proAccess";
 
 export const dynamic = "force-dynamic";
 
@@ -43,6 +44,15 @@ export async function POST() {
         { error: "Order amount must be at least 100 paise." },
         { status: 400 }
       );
+    }
+
+    // They may have paid already without us hearing about it. Don't charge them twice.
+    try {
+      if (await syncUnpaidOrders(user.id)) {
+        return NextResponse.json({ alreadyPaid: true });
+      }
+    } catch (syncError) {
+      console.error("Could not check earlier orders:", syncError);
     }
 
     const razorpay = getRazorpayClient();

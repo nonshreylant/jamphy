@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { isUserPro } from "@/lib/razorpay";
 import { prisma } from "@/lib/prisma";
 import { questions as staticQuestions } from "../../../../data/questions";
 import { advancedQuestions } from "../../../../data/advancedQuestions";
@@ -12,7 +15,11 @@ export async function GET(req) {
     const rawCount = Number.parseInt(searchParams.get("count") || "10", 10);
     const count = Number.isInteger(rawCount) ? Math.min(Math.max(rawCount, 5), 30) : 10;
     const subjectId = searchParams.get("subjectId") || "all";
-    const includeAdvanced = searchParams.get("includeAdvanced") === "true";
+    let includeAdvanced = searchParams.get("includeAdvanced") === "true";
+    if (includeAdvanced) {
+      const session = await getServerSession(authOptions);
+      includeAdvanced = await isUserPro(session?.user?.id);
+    }
 
     let dbQuestions = [];
     try {

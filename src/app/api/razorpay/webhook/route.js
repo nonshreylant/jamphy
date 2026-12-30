@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyWebhookSignature } from "@/lib/razorpay";
+import {
+  markPaymentPaid,
+  markPaymentRefunded,
+  undoPaymentRefund,
+} from "@/lib/proAccess";
 
 export const dynamic = "force-dynamic";
 
@@ -18,53 +23,34 @@ export async function POST(req) {
     const paymentEntity = event?.payload?.payment?.entity;
     const orderEntity = event?.payload?.order?.entity;
 
+    const refundEntity = event?.payload?.refund?.entity;
     const orderId = paymentEntity?.order_id || orderEntity?.id;
-    const paymentId = paymentEntity?.id || null;
+    const paymentId = paymentEntity?.id || refundEntity?.payment_id || null;
 
-    if (!orderId) {
-      return NextResponse.json({ received: true });
-    }
-
-    const paymentRecord = await prisma.payment.findUnique({
-      where: { razorpayOrderId: orderId },
-    });
+    const paymentRecord = orderId
+      ? await prisma.payment.findUnique({ where: { razorpayOrderId: orderId } })
+      : paymentId
+        ? await prisma.payment.findUnique({ where: { razorpayPaymentId: paymentId } })
+        : null;
 
     if (!paymentRecord) {
       return NextResponse.json({ received: true });
     }
 
     if (eventType === "payment.captured" || eventType === "order.paid") {
-      await prisma.$transaction([
-        prisma.payment.update({
-          where: { id: paymentRecord.id },
-          data: {
-            status: "PAID",
-            razorpayPaymentId: paymentId || paymentRecord.razorpayPaymentId,
-          },
-        }),
-        prisma.user.update({
-          where: { id: paymentRecord.userId },
-          data: {
-            isPro: true,
-            proPurchasedAt: new Date(),
-          },
-        }),
-      ]);
+      await markPaymentPaid(paymentRecord, { paymentId });
     } else if (eventType === "payment.failed") {
-      if (paymentRecord.status !== "PAID") {
-        await prisma.payment.update({
-          where: { id: paymentRecord.id },
-          data: {
-            status: "FAILED",
-            razorpayPaymentId: paymentId || paymentRecord.razorpayPaymentId,
-          },
-        });
-      }
-    } else if (eventType === "refund.created" || eventType === "payment.refunded") {
-      await prisma.payment.update({
-        where: { id: paymentRecord.id },
-        data: { status: "REFUNDED" },
+      // A later attempt on the same order can still succeed, so never overwrite PAID.
+      await prisma.payment.updateMany({
+        where: { id: paymentRecord.id, status: "CREATED" },
+        data: { status: "FAILED" },
       });
+    } else if (eventType === "refund.created" || eventType === "refund.processed") {
+      // Partial refunds keep Pro.
+      const refunded = paymentEntity?.amount_refunded ?? refundEntity?.amount ?? 0;
+      if (refunded >= paymentRecord.amount) await markPaymentRefunded(paymentRecord);
+    } else if (eventType === "refund.failed") {
+      await undoPaymentRefund(paymentRecord);
     }
 
     return NextResponse.json({ received: true });
