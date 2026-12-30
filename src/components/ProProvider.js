@@ -147,6 +147,23 @@ export function ProProvider({ children }) {
     [isPro, status, openUpgradeModal]
   );
 
+  const finishUnlock = async () => {
+    setOptimisticPro(true);
+    await update();
+    setPaymentSuccess(true);
+    setIsProcessing(false);
+
+    const actionToRun = pendingAction;
+    setTimeout(() => {
+      setIsModalOpen(false);
+      setPaymentSuccess(false);
+      setPendingAction(null);
+      if (typeof actionToRun === "function") {
+        actionToRun();
+      }
+    }, 1400);
+  };
+
   const handleCheckout = async () => {
     if (status !== "authenticated" || !session?.user) {
       signIn("google");
@@ -170,6 +187,11 @@ export function ProProvider({ children }) {
 
       if (!orderRes.ok) {
         throw new Error(orderData.error || "Unable to create payment order.");
+      }
+
+      if (orderData.alreadyPaid) {
+        await finishUnlock();
+        return;
       }
 
       const options = {
@@ -209,20 +231,7 @@ export function ProProvider({ children }) {
               throw new Error(verifyData.error || "Payment verification failed.");
             }
 
-            setOptimisticPro(true);
-            await update();
-            setPaymentSuccess(true);
-            setIsProcessing(false);
-
-            const actionToRun = pendingAction;
-            setTimeout(() => {
-              setIsModalOpen(false);
-              setPaymentSuccess(false);
-              setPendingAction(null);
-              if (typeof actionToRun === "function") {
-                actionToRun();
-              }
-            }, 1400);
+            await finishUnlock();
           } catch (verifyErr) {
             console.error("Verification error:", verifyErr);
             setErrorMessage(
