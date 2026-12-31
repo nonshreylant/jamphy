@@ -239,7 +239,7 @@ export default function HomePage({ children }) {
                     JAM {year}
                   </Link>
                 ))}
-                <Link href="/questions" className="text-zinc-200 hover:text-white transition-colors">
+                <Link href="/questions?tab=year" className="text-zinc-200 hover:text-white transition-colors">
                   All Papers
                 </Link>
                 <Link

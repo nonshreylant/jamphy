@@ -317,6 +317,7 @@ function IITJamPhysicsHubInner() {
   const paramSubject = searchParams.get("subject");
   const paramYear = searchParams.get("year");
   const paramAdvanced = searchParams.get("advanced");
+  const paramTab = searchParams.get("tab");
 
   const resolvedParamSubject = useMemo(
     () => resolveSubjectParam(paramSubject),
@@ -330,9 +331,10 @@ function IITJamPhysicsHubInner() {
   }, [paramYear, questionsList]);
 
   const resolvedParamAdvanced = paramAdvanced === "1" || paramAdvanced === "true";
+  const resolvedParamYearTab = paramTab === "year";
 
   const [browseMode, setBrowseMode] = useState(() =>
-    resolvedParamYear && isPro ? "year" : "subject"
+    (resolvedParamYear || resolvedParamYearTab) && isPro ? "year" : "subject"
   );
   const [selectedBrowseYear, setSelectedBrowseYear] = useState(() =>
     !resolvedParamSubject && resolvedParamYear && isPro ? resolvedParamYear : null
@@ -563,7 +565,7 @@ function IITJamPhysicsHubInner() {
     return [...new Set(questionsList.map((q) => q.year))].sort((a, b) => b - a);
   }, [questionsList]);
 
-  const deepLinkStateKey = `${paramSubject || ""}|${paramYear || ""}|${paramAdvanced || ""}|${isPro ? "1" : "0"}`;
+  const deepLinkStateKey = `${paramSubject || ""}|${paramYear || ""}|${paramAdvanced || ""}|${paramTab || ""}|${isPro ? "1" : "0"}`;
   const [appliedDeepLinkKey, setAppliedDeepLinkKey] = useState(() =>
     isProLoading ? "" : deepLinkStateKey
   );
@@ -609,23 +611,30 @@ function IITJamPhysicsHubInner() {
       setSelectedSubSubtopic("All");
       setSelectedType("All");
       setSelectedDifficulty("All");
+    } else if (resolvedParamYearTab && isPro) {
+      setBrowseMode("year");
+      setSelectedSubject(null);
+      setSelectedBrowseYear(null);
+      setSelectedAdvanced(false);
+      setActiveQuestion(null);
     }
   }
 
   useEffect(() => {
+    const requestedYearTarget = resolvedParamYear || (resolvedParamYearTab ? "tab" : null);
     if (
       status === "authenticated" &&
       session?.user?.username &&
       !isProLoading &&
       !isPro &&
-      resolvedParamYear &&
+      requestedYearTarget &&
       !resolvedParamSubject &&
-      promptedYearRef.current !== resolvedParamYear
+      promptedYearRef.current !== requestedYearTarget
     ) {
-      promptedYearRef.current = resolvedParamYear;
+      promptedYearRef.current = requestedYearTarget;
       openUpgradeModal("Year-wise PYQ Section", () => {
         setBrowseMode("year");
-        setSelectedBrowseYear(resolvedParamYear);
+        setSelectedBrowseYear(resolvedParamYear || null);
         setSelectedSubject(null);
         setSelectedAdvanced(false);
         setActiveQuestion(null);
@@ -644,6 +653,7 @@ function IITJamPhysicsHubInner() {
     isProLoading,
     isPro,
     resolvedParamYear,
+    resolvedParamYearTab,
     resolvedParamSubject,
     openUpgradeModal,
   ]);
@@ -1482,7 +1492,12 @@ function IITJamPhysicsHubInner() {
               <div className="flex justify-center mb-6 mt-1 sm:mt-2">
                 <div className="bg-white/[0.02] backdrop-blur-xl p-1 sm:p-1.5 rounded-full flex gap-1 inline-flex border border-white/5 shadow-xl max-w-full">
                   <button
-                    onClick={() => setBrowseMode('subject')}
+                    onClick={() => {
+                      setBrowseMode('subject');
+                      if (typeof window !== "undefined" && window.location.search) {
+                        router.replace("/questions", { scroll: false });
+                      }
+                    }}
                     className={`px-4 sm:px-6 py-2 rounded-full font-medium text-xs tracking-wide transition-all duration-300 whitespace-nowrap ${browseMode === 'subject' ? 'bg-white/10 text-white shadow-md' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
                     Choose by Subject
