@@ -109,10 +109,10 @@ export default async function PyqSlugPage({ params }) {
 
   const practiceHref =
     data.kind === "year"
-      ? `/questions?year=${data.year}`
+      ? `/questions/year/${data.year}`
       : data.kind === "subject"
-        ? `/questions?subject=${data.subjectMeta.subjectId}`
-        : "/questions?advanced=1";
+        ? `/questions/subject/${data.subjectMeta.slug}`
+        : "/questions/advanced";
 
   const jsonLd = {
     "@context": "https://schema.org",

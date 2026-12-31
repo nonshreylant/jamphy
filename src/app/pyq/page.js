@@ -44,7 +44,7 @@ export default function PyqArchiveHub() {
               Formula Sheet
             </Link>
             <Link
-              href="/questions?tab=year"
+              href="/questions/year"
               className="px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition"
             >
               Open Practice Hub →
