@@ -113,6 +113,13 @@ export default function UserMenu() {
               Profile
             </Link>
             <Link
+              href="/purchases"
+              onClick={() => setIsOpen(false)}
+              className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+            >
+              My Purchases
+            </Link>
+            <Link
               href="/analytics"
               onClick={() => setIsOpen(false)}
               className="flex items-center justify-between px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"

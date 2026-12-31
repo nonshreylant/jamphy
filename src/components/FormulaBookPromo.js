@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
+import Link from "next/link";
+import Image from "next/image";
 
 const TARGET_YEARS = ["2027", "2028", "2029+", "Just exploring"];
 const STAGES = [
@@ -94,14 +96,44 @@ export default function FormulaBookPromo() {
           className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#f4c275]/10 blur-3xl"
         />
 
-        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-2.5 max-w-xl">
-            <div className="flex flex-wrap items-center gap-2">
+        <div className="relative flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-7">
+          {/* Amazon-style 3D Book Cover Mockup */}
+          <div className="shrink-0 self-center sm:self-auto" style={{ perspective: "900px" }}>
+            <div
+              className="relative w-28 sm:w-32 aspect-[3/4.2] rounded-[4px] overflow-hidden shadow-[14px_16px_34px_rgba(0,0,0,0.8)] ring-1 ring-white/15 transition-transform duration-300 hover:scale-[1.03]"
+              style={{ transform: "rotateY(-14deg) rotateX(2deg)" }}
+            >
+              <Image
+                src="/images/formula-book-cover.png"
+                alt="Jamphy IIT JAM Physics Formula Book cover"
+                fill
+                className="object-cover"
+                sizes="128px"
+                priority
+              />
+              {/* Subtle book spine groove & specular edge */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/65 via-white/20 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-3.5 w-px bg-black/35"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.08]"
+              />
+            </div>
+          </div>
+
+          <div className="flex-1 min-w-0 space-y-2.5 text-center sm:text-left">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <span className="px-2.5 py-0.5 rounded-full bg-[#f4c275]/15 border border-[#f4c275]/35 text-[#f4c275] text-[10px] font-medium uppercase tracking-[0.18em]">
                 Best Formula Book
               </span>
               <span className="text-[11px] text-zinc-400 font-light tracking-wide">
-                Printable PDF · 1.6 MB
+                Digital PDF Edition
               </span>
             </div>
 
@@ -109,12 +141,12 @@ export default function FormulaBookPromo() {
               Jamphy IIT JAM Physics Formula Book
             </h2>
 
-            <p className="text-xs sm:text-sm font-light text-zinc-300 leading-relaxed">
+            <p className="text-xs sm:text-sm font-light text-zinc-300 leading-relaxed max-w-lg mx-auto sm:mx-0">
               Every core formula for IIT JAM Physics in one clean, structured PDF — covering all seven syllabus subjects, validity conditions, and exam constants for rapid revision.
             </p>
           </div>
 
-          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
+          <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10">
             <div className="flex items-baseline gap-2.5 tabular-nums">
               <span className="text-sm text-zinc-500 line-through">₹99</span>
               <span className="text-3xl font-light text-white">₹0</span>
@@ -203,16 +235,38 @@ export default function FormulaBookPromo() {
                   <span>↓</span>
                 </a>
 
+                <Link
+                  href="/purchases"
+                  onClick={() => setIsOpen(false)}
+                  className="inline-block text-xs text-zinc-300 hover:text-white underline underline-offset-4 transition"
+                >
+                  View in My Purchases →
+                </Link>
+
                 <p className="text-[11px] text-zinc-500 font-light">
                   Save it to your phone or laptop for offline revision. Thank you for helping us shape future Jamphy resources.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-5">
-                {/* Price Summary */}
-                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 flex items-center justify-between text-xs tabular-nums">
-                  <span className="text-zinc-300">Formula Book PDF · All 7 Subjects</span>
-                  <div className="flex items-center gap-2">
+                {/* Price Summary with Cover Thumbnail */}
+                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3 flex items-center justify-between gap-3 text-xs tabular-nums">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="relative w-10 aspect-[3/4.2] rounded-[2px] overflow-hidden shrink-0 ring-1 ring-white/15">
+                      <Image
+                        src="/images/formula-book-cover.png"
+                        alt="Formula Book cover"
+                        fill
+                        className="object-cover"
+                        sizes="40px"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-white font-medium truncate">Formula Book PDF</div>
+                      <div className="text-[11px] text-zinc-500">All 7 Subjects</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
                     <span className="text-zinc-500 line-through">₹99</span>
                     <span className="text-base font-medium text-emerald-400">₹0</span>
                   </div>
