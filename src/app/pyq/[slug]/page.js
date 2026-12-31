@@ -107,6 +107,13 @@ export default async function PyqSlugPage({ params }) {
   // Show first 25 questions publicly as rich crawlable preview, and drive interactive solving + full 3-Hr CBT mock to /questions
   const previewItems = data.items.slice(0, 25);
 
+  const practiceHref =
+    data.kind === "year"
+      ? `/questions?year=${data.year}`
+      : data.kind === "subject"
+        ? `/questions?subject=${data.subjectMeta.subjectId}`
+        : "/questions?advanced=1";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
@@ -157,7 +164,7 @@ export default async function PyqSlugPage({ params }) {
               Formula Sheet
             </Link>
             <Link
-              href="/questions"
+              href={practiceHref}
               className="px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition"
             >
               Practice Interactively →
@@ -229,7 +236,7 @@ export default async function PyqSlugPage({ params }) {
               Questions ({previewItems.length} of {data.items.length} shown)
             </h2>
             <Link
-              href="/questions"
+              href={practiceHref}
               className="text-xs text-zinc-300 hover:text-white underline underline-offset-4 transition"
             >
               Solve all {data.items.length} with full solutions →
@@ -299,7 +306,7 @@ export default async function PyqSlugPage({ params }) {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link
-              href="/questions"
+              href={practiceHref}
               className="px-7 py-3 rounded-xl bg-white text-black text-xs font-semibold uppercase tracking-[0.14em] hover:bg-zinc-200 transition"
             >
               Start Solving on Jamphy →

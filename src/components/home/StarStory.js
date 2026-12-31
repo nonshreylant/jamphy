@@ -110,7 +110,7 @@ export default function StarStory({ stars, subjects, topics, lead, question }) {
           {YEARS.map((year, i) => (
             <Link
               key={year}
-              href={`/questions?year=${year}`}
+              href={`/pyq/${year}`}
               style={{ top: `${((i + 0.5) / 12) * 100}%` }}
               className="absolute left-0 -translate-y-1/2 py-1 text-[13px] leading-none tabular-nums text-zinc-400 transition-colors hover:text-white"
             >
@@ -130,7 +130,7 @@ export default function StarStory({ stars, subjects, topics, lead, question }) {
           {subjects.map((subject, i) => (
             <Link
               key={subject.id}
-              href={`/questions?subject=${subject.id}`}
+              href={`/pyq/${subject.slug}`}
               onPointerEnter={() => highlight(i)}
               onPointerLeave={() => highlight(-1)}
               onFocus={() => highlight(i)}

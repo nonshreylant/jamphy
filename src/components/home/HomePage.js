@@ -233,17 +233,17 @@ export default function HomePage({ children }) {
                 {PYQ_YEARS.map((year) => (
                   <Link
                     key={year}
-                    href={`/questions?year=${year}`}
+                    href={`/pyq/${year}`}
                     className="text-zinc-400 hover:text-white transition-colors"
                   >
                     JAM {year}
                   </Link>
                 ))}
-                <Link href="/questions?tab=year" className="text-zinc-200 hover:text-white transition-colors">
+                <Link href="/pyq" className="text-zinc-200 hover:text-white transition-colors">
                   All Papers
                 </Link>
                 <Link
-                  href="/questions?advanced=1"
+                  href="/pyq/tifr-jest"
                   className="col-span-2 text-zinc-200 hover:text-white transition-colors"
                 >
                   TIFR &amp; JEST
@@ -259,7 +259,7 @@ export default function HomePage({ children }) {
                 {SUBJECT_SLUGS.map((sub) => (
                   <li key={sub.slug}>
                     <Link
-                      href={`/questions?subject=${sub.subjectId}`}
+                      href={`/pyq/${sub.slug}`}
                       className="text-zinc-400 hover:text-white transition-colors"
                     >
                       {sub.shortName}
