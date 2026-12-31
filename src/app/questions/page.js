@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import useSWR from "swr";
 import Image from "next/image";
 import Link from "next/link";
 import { useSession, signIn, signOut } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import UserMenu from "../../components/UserMenu";
 import InvitesMenu from "../../components/InvitesMenu";
 import { questions as staticQuestions } from "../../data/questions";
 import { advancedQuestions as staticAdvancedQuestions } from "../../data/advancedQuestions";
 import { syllabus } from "../../data/syllabus";
+import { SUBJECT_SLUGS } from "../../lib/pyqPages";
 import TestManager from "../../components/test/TestManager";
 import TestModal from "../../components/test/TestModal";
 import PracticeManager from "../../components/test/PracticeManager";
@@ -47,10 +48,20 @@ const icons = {
   solid: "⌁",
 };
 
-export default function IITJamPhysicsHub() {
+function resolveSubjectParam(param) {
+  if (!param) return null;
+  const slugMatch = SUBJECT_SLUGS.find((s) => s.slug === param);
+  const targetId = slugMatch ? slugMatch.subjectId : param;
+  return syllabus.find((s) => s.id === targetId) || null;
+}
+
+function IITJamPhysicsHubInner() {
   const { data: session, status, update } = useSession();
-  const { isPro, openUpgradeModal, requirePro } = usePro();
+  const { isPro, isProLoading, openUpgradeModal, requirePro } = usePro();
   const { navigateWithTransition } = useTransitionContext();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const promptedYearRef = useRef(null);
   const isAdmin = Boolean(session?.user?.isAdmin);
   const [editingQuestion, setEditingQuestion] = useState(null);
   const [isOptionsMenuOpen, setIsOptionsMenuOpen] = useState(false);
@@ -303,15 +314,38 @@ export default function IITJamPhysicsHub() {
   const [isCalcOpen, setIsCalcOpen] = useState(false);
   const [isConstantsOpen, setIsConstantsOpen] = useState(false);
 
-  const [browseMode, setBrowseMode] = useState("subject");
-  const [selectedBrowseYear, setSelectedBrowseYear] = useState(null);
+  const paramSubject = searchParams.get("subject");
+  const paramYear = searchParams.get("year");
+  const paramAdvanced = searchParams.get("advanced");
+
+  const resolvedParamSubject = useMemo(
+    () => resolveSubjectParam(paramSubject),
+    [paramSubject]
+  );
+
+  const resolvedParamYear = useMemo(() => {
+    const yearNum = Number(paramYear);
+    if (!Number.isInteger(yearNum)) return null;
+    return questionsList.some((q) => q.year === yearNum) ? yearNum : null;
+  }, [paramYear, questionsList]);
+
+  const resolvedParamAdvanced = paramAdvanced === "1" || paramAdvanced === "true";
+
+  const [browseMode, setBrowseMode] = useState(() =>
+    resolvedParamYear && isPro ? "year" : "subject"
+  );
+  const [selectedBrowseYear, setSelectedBrowseYear] = useState(() =>
+    !resolvedParamSubject && resolvedParamYear && isPro ? resolvedParamYear : null
+  );
   const [selectedSubjectFilter, setSelectedSubjectFilter] = useState("All");
 
-  const [selectedSubject, setSelectedSubject] =
-    useState(null);
+  const [selectedSubject, setSelectedSubject] = useState(() =>
+    resolvedParamSubject || null
+  );
 
-  const [selectedAdvanced, setSelectedAdvanced] =
-    useState(false);
+  const [selectedAdvanced, setSelectedAdvanced] = useState(() =>
+    !resolvedParamSubject && !resolvedParamYear && resolvedParamAdvanced
+  );
 
   const [selectedExam, setSelectedExam] =
     useState("All");
@@ -528,6 +562,91 @@ export default function IITJamPhysicsHub() {
   const availableYears = useMemo(() => {
     return [...new Set(questionsList.map((q) => q.year))].sort((a, b) => b - a);
   }, [questionsList]);
+
+  const deepLinkStateKey = `${paramSubject || ""}|${paramYear || ""}|${paramAdvanced || ""}|${isPro ? "1" : "0"}`;
+  const [appliedDeepLinkKey, setAppliedDeepLinkKey] = useState(() =>
+    isProLoading ? "" : deepLinkStateKey
+  );
+
+  if (!isProLoading && deepLinkStateKey !== appliedDeepLinkKey) {
+    setAppliedDeepLinkKey(deepLinkStateKey);
+    if (resolvedParamSubject) {
+      setBrowseMode("subject");
+      setSelectedSubject(resolvedParamSubject);
+      setSelectedBrowseYear(null);
+      setSelectedAdvanced(false);
+      setActiveQuestion(null);
+      setSelectedExam("All");
+      setSelectedYear("All");
+      setSelectedSubtopic("All");
+      setSelectedSubSubtopic("All");
+      setSelectedSubjectFilter("All");
+      setSelectedType("All");
+      setSelectedDifficulty("All");
+    } else if (resolvedParamYear && isPro) {
+      setBrowseMode("year");
+      setSelectedBrowseYear(resolvedParamYear);
+      setSelectedSubject(null);
+      setSelectedAdvanced(false);
+      setActiveQuestion(null);
+      setSelectedExam("All");
+      setSelectedYear("All");
+      setSelectedSubjectFilter("All");
+      setSelectedSubtopic("All");
+      setSelectedSubSubtopic("All");
+      setSelectedType("All");
+      setSelectedDifficulty("All");
+    } else if (resolvedParamAdvanced) {
+      setBrowseMode("subject");
+      setSelectedAdvanced(true);
+      setSelectedSubject(null);
+      setSelectedBrowseYear(null);
+      setActiveQuestion(null);
+      setSelectedExam("All");
+      setSelectedYear("All");
+      setSelectedSubjectFilter("All");
+      setSelectedSubtopic("All");
+      setSelectedSubSubtopic("All");
+      setSelectedType("All");
+      setSelectedDifficulty("All");
+    }
+  }
+
+  useEffect(() => {
+    if (
+      status === "authenticated" &&
+      session?.user?.username &&
+      !isProLoading &&
+      !isPro &&
+      resolvedParamYear &&
+      !resolvedParamSubject &&
+      promptedYearRef.current !== resolvedParamYear
+    ) {
+      promptedYearRef.current = resolvedParamYear;
+      openUpgradeModal("Year-wise PYQ Section", () => {
+        setBrowseMode("year");
+        setSelectedBrowseYear(resolvedParamYear);
+        setSelectedSubject(null);
+        setSelectedAdvanced(false);
+        setActiveQuestion(null);
+        setSelectedExam("All");
+        setSelectedYear("All");
+        setSelectedSubjectFilter("All");
+        setSelectedSubtopic("All");
+        setSelectedSubSubtopic("All");
+        setSelectedType("All");
+        setSelectedDifficulty("All");
+      });
+    }
+  }, [
+    status,
+    session?.user?.username,
+    isProLoading,
+    isPro,
+    resolvedParamYear,
+    resolvedParamSubject,
+    openUpgradeModal,
+  ]);
 
   const availableExams = useMemo(() => {
     return [...new Set(advancedQuestionsList.map((q) => q.examTag).filter(Boolean))];
@@ -1549,6 +1668,9 @@ export default function IITJamPhysicsHub() {
                   setSelectedBrowseYear(null);
                   setSelectedAdvanced(false);
                   setSelectedExam("All");
+                  if (typeof window !== "undefined" && window.location.search) {
+                    router.replace("/questions", { scroll: false });
+                  }
                 }}
                 className="text-zinc-500 hover:text-white mb-5 sm:mb-8 transition font-medium flex items-center gap-2 text-sm sm:text-base"
               >
@@ -2773,5 +2895,23 @@ export default function IITJamPhysicsHub() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function IITJamPhysicsHub() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-transparent text-white flex items-center justify-center relative z-0">
+          <div
+            className="fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat pointer-events-none"
+            style={{ backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.66)), url('/bgpicdarker.png')" }}
+          />
+          <div className="w-8 h-8 border border-white/20 border-t-white rounded-full animate-spin"></div>
+        </div>
+      }
+    >
+      <IITJamPhysicsHubInner />
+    </Suspense>
   );
 }
