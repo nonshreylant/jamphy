@@ -7,6 +7,7 @@ import UserTable from "../../components/UserTable";
 import { updateReportStatus } from "./actions";
 import ManualQuestionForm from "./ManualQuestionForm";
 import PaymentsPanel from "./PaymentsPanel";
+import FormulaBookPanel from "./FormulaBookPanel";
 
 export default function AdminTabs({ reports, users }) {
   const [activeTab, setActiveTab] = useState("Dashboard");
@@ -399,7 +400,7 @@ export default function AdminTabs({ reports, users }) {
     <div className="space-y-8">
       {/* Tab Navigation */}
       <div className="flex gap-4 border-b border-zinc-800 overflow-x-auto whitespace-nowrap">
-        {['Dashboard', 'Payments', 'Manage Questions', 'Add Questions', 'Image / PDF Extraction'].map(tab => (
+        {['Dashboard', 'Payments', 'Formula Book', 'Manage Questions', 'Add Questions', 'Image / PDF Extraction'].map(tab => (
           <button
             key={tab}
             onClick={() => handleTabChange(tab)}
@@ -497,6 +498,8 @@ export default function AdminTabs({ reports, users }) {
       )}
 
       {activeTab === 'Payments' && <PaymentsPanel />}
+
+      {activeTab === 'Formula Book' && <FormulaBookPanel />}
 
       {activeTab === 'Manage Questions' && (
         <div className="space-y-6">

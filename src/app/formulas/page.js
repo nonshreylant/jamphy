@@ -8,6 +8,7 @@ import MathText from "@/components/MathText";
 import FormulaDiagram from "@/components/FormulaDiagram";
 import UserMenu from "@/components/UserMenu";
 import InlineLofiPlayer from "@/components/InlineLofiPlayer";
+import FormulaBookPromo from "@/components/FormulaBookPromo";
 import { useTransitionContext } from "@/components/TransitionProvider";
 import { OFFICIAL_CONSTANTS, FORMULA_SHEETS } from "@/data/formulaSheet";
 
@@ -168,6 +169,9 @@ export default function FormulaSheetPage() {
             Core equations, validity conditions, and reference constants across all seven subjects.
           </p>
         </header>
+
+        {/* Formula Book Product & ₹0 Launch Offer */}
+        <FormulaBookPromo />
 
         {/* Quiet Search + Underlined Subject Tabs */}
         <div className="space-y-4">
