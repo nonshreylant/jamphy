@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Providers } from "../components/Providers";
 import { TransitionProvider } from "../components/TransitionProvider";
 import AdminShortcut from "../components/AdminShortcut";
+import MobileBar from "../components/MobileBar";
 import { getSiteUrl } from "../lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -205,6 +206,7 @@ export default function RootLayout({ children }) {
         <Providers>
           <TransitionProvider>
             {children}
+            <MobileBar />
             <AdminShortcut />
           </TransitionProvider>
         </Providers>
