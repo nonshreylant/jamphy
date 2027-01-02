@@ -244,8 +244,8 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
       
       {/* Top Bar */}
       <div className="h-14 sm:h-16 border-b border-zinc-800 bg-transparent flex items-center justify-between px-3 sm:px-6 md:px-10 shrink-0 gap-2">
-        <div className="flex gap-4 md:gap-6 items-center min-w-0">
-          <div className="font-light text-sm sm:text-xl tracking-wide text-white truncate max-w-[140px] sm:max-w-[280px]">{testTitle}</div>
+        <div className="hidden sm:flex gap-4 md:gap-6 items-center min-w-0">
+          <div className="font-light text-sm sm:text-xl tracking-wide text-white truncate max-w-[280px] hidden sm:block">{testTitle}</div>
           
           {/* Legend Overview */}
           <div className="hidden xl:flex gap-4 text-xs font-medium text-zinc-400">
@@ -264,7 +264,7 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+        <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-1.5 sm:gap-3.5 shrink-0">
           <div className="hidden lg:block">
             <InlineLofiPlayer />
           </div>
@@ -272,7 +272,7 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
             type="button"
             onClick={() => setIsCalcOpen((prev) => !prev)}
             title="IIT JAM Scientific Virtual Calculator"
-            className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-medium transition cursor-pointer flex items-center gap-1.5 ${
+            className={`h-10 min-w-10 sm:h-auto sm:min-w-0 justify-center px-2.5 sm:py-1.5 rounded-xl border text-[11px] font-medium transition cursor-pointer flex items-center gap-1.5 ${
               isCalcOpen
                 ? "bg-white text-black border-white"
                 : "bg-white/[0.05] border-white/10 text-zinc-200 hover:bg-white/10"
@@ -294,7 +294,7 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
             type="button"
             onClick={() => setIsConstantsOpen(true)}
             title="Useful Constants & Formula Sheet"
-            className="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-[11px] font-medium text-zinc-200 transition cursor-pointer flex items-center gap-1.5"
+            className="h-10 min-w-10 sm:h-auto sm:min-w-0 justify-center px-2.5 sm:py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-[11px] font-medium text-zinc-200 transition cursor-pointer flex items-center gap-1.5"
           >
             <span className="font-serif italic text-xs">ħ</span>
             <span className="hidden sm:inline">Constants</span>
@@ -305,14 +305,14 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
           <button
             type="button"
             onClick={() => setIsPaletteOpen((prev) => !prev)}
-            className="md:hidden px-2.5 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-200"
+            className="md:hidden h-10 min-w-10 sm:h-auto sm:min-w-0 justify-center px-2.5 sm:py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-200"
           >
             {currentIndex + 1}/{questions.length}
           </button>
           <button 
             type="button"
             onClick={() => setShowSubmitModal(true)}
-            className="text-xs sm:text-sm font-medium sm:font-light tracking-wider sm:tracking-widest text-zinc-300 sm:text-zinc-400 uppercase hover:text-white transition border border-zinc-700 sm:border-0 sm:border-b sm:border-transparent sm:hover:border-white px-2.5 py-1.5 sm:px-0 sm:py-0 sm:pb-1 rounded-xl sm:rounded-none cursor-pointer"
+            className="text-xs sm:text-sm font-medium sm:font-light tracking-wider sm:tracking-widest text-zinc-300 sm:text-zinc-400 uppercase hover:text-white transition border border-zinc-700 sm:border-0 sm:border-b sm:border-transparent sm:hover:border-white h-10 sm:h-auto px-3 sm:px-0 sm:pb-1 rounded-xl sm:rounded-none cursor-pointer"
           >
             Submit<span className="hidden sm:inline"> Test</span>
           </button>
@@ -456,23 +456,23 @@ export default function TestInterface({ questions, durationMins, testTitle = "Te
 
           </div>
           {/* Action Buttons Fixed at Bottom of Main Area */}
-          <div className="sticky bottom-0 left-0 right-0 py-4 sm:py-6 md:py-8 pb-[max(1rem,env(safe-area-inset-bottom))] bg-black/90 backdrop-blur-3xl border-t border-zinc-800/60 flex items-center justify-between gap-2 sm:gap-8 mt-auto z-10 -mx-4 sm:-mx-6 md:-mx-24 px-4 sm:px-6 md:px-24">
+          <div className="sticky bottom-0 left-0 right-0 pt-3 sm:py-6 md:py-8 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-black/90 backdrop-blur-3xl border-t border-zinc-800/60 flex items-center justify-between gap-2 sm:gap-8 mt-auto z-10 -mx-4 sm:-mx-6 md:-mx-24 px-4 sm:px-6 md:px-24">
             <button 
               onClick={handleClearResponse}
-              className="text-xs sm:text-base md:text-lg font-medium sm:font-light tracking-wider sm:tracking-widest text-zinc-400 sm:text-zinc-500 uppercase hover:text-white transition"
+              className="h-12 sm:h-auto px-3.5 sm:px-0 rounded-xl sm:rounded-none border border-zinc-700 sm:border-0 bg-white/[0.05] sm:bg-transparent text-xs sm:text-base md:text-lg font-medium sm:font-light tracking-wider sm:tracking-widest text-zinc-200 sm:text-zinc-500 uppercase hover:text-white transition"
             >
               Clear
             </button>
-            <div className="flex gap-4 sm:gap-8 md:gap-12 items-center">
+            <div className="flex flex-1 sm:flex-none gap-2 sm:gap-8 md:gap-12 items-center">
               <button 
                 onClick={handleMarkForReview}
-                className="text-xs sm:text-base md:text-lg font-medium sm:font-light tracking-wider sm:tracking-widest text-zinc-400 sm:text-zinc-500 uppercase hover:text-white transition whitespace-nowrap"
+                className="h-12 sm:h-auto px-3.5 sm:px-0 rounded-xl sm:rounded-none border border-zinc-700 sm:border-0 bg-white/[0.05] sm:bg-transparent text-xs sm:text-base md:text-lg font-medium sm:font-light tracking-wider sm:tracking-widest text-zinc-200 sm:text-zinc-500 uppercase hover:text-white transition whitespace-nowrap"
               >
                 Review<span className="hidden sm:inline"> Later</span>
               </button>
               <button 
                 onClick={handleSaveAndNext}
-                className="text-sm sm:text-xl md:text-2xl font-semibold sm:font-light tracking-wider sm:tracking-widest text-white uppercase hover:text-zinc-300 transition flex items-center gap-2 sm:gap-4 group whitespace-nowrap"
+                className="h-12 sm:h-auto flex-1 sm:flex-none justify-center rounded-xl sm:rounded-none bg-white sm:bg-transparent text-black sm:text-white text-[13px] sm:text-xl md:text-2xl font-semibold sm:font-light tracking-wide sm:tracking-widest uppercase sm:hover:text-zinc-300 transition flex items-center gap-2 sm:gap-4 group whitespace-nowrap"
               >
                 Save & Next
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5 sm:w-7 sm:h-7 group-hover:translate-x-1 transition-transform">

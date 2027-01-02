@@ -552,7 +552,7 @@ export default function TestModal({
                   onClick={() =>
                     setNumQuestionsInput(String(Math.max(1, (parsedNumQuestions || 1) - 1)))
                   }
-                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-11 h-11 sm:w-8 sm:h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
                 >
                   -
                 </button>
@@ -593,7 +593,7 @@ export default function TestModal({
                       String(Math.min(availableCount, (parsedNumQuestions || 0) + 1))
                     )
                   }
-                  className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-11 h-11 sm:w-8 sm:h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
                 >
                   +
                 </button>
@@ -615,7 +615,7 @@ export default function TestModal({
                     onClick={() =>
                       setDurationInput(String(Math.max(1, (parsedDuration || 5) - 5)))
                     }
-                    className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-11 h-11 sm:w-8 sm:h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
                   >
                     -
                   </button>
@@ -647,7 +647,7 @@ export default function TestModal({
                     onClick={() =>
                       setDurationInput(String(Math.min(360, (parsedDuration || 0) + 5)))
                     }
-                    className="w-8 h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-11 h-11 sm:w-8 sm:h-8 rounded-full border border-zinc-800 hover:border-zinc-600 text-zinc-400 hover:text-white transition flex items-center justify-center text-lg disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
                   >
                     +
                   </button>
@@ -783,7 +783,7 @@ export default function TestModal({
         <div className="mt-10 pt-5 border-t border-white/10 flex items-center justify-between">
           <button
             onClick={onClose}
-            className="text-sm font-light tracking-widest uppercase text-zinc-400 hover:text-white transition cursor-pointer"
+            className="h-12 sm:h-auto pr-4 sm:pr-0 text-sm font-light tracking-widest uppercase text-zinc-400 hover:text-white transition cursor-pointer"
           >
             Cancel
           </button>
@@ -791,7 +791,7 @@ export default function TestModal({
           <button 
             onClick={handleGenerate}
             disabled={types.length === 0 || (syllabusMode === "specific" && selectedSubSubtopics.size === 0) || availableCount === 0 || parsedNumQuestions < 1 || (!hideDuration && parsedDuration < 1)}
-            className="text-base sm:text-lg font-light tracking-widest text-white uppercase hover:text-zinc-300 transition disabled:opacity-20 disabled:cursor-not-allowed group flex items-center gap-2.5 cursor-pointer"
+            className="h-12 sm:h-auto px-6 sm:px-0 rounded-xl sm:rounded-none bg-white sm:bg-transparent text-sm sm:text-lg font-medium sm:font-light tracking-widest text-black sm:text-white uppercase sm:hover:text-zinc-300 transition disabled:opacity-20 disabled:cursor-not-allowed group flex items-center gap-2.5 cursor-pointer"
           >
             {submitLabel}
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5 group-hover:translate-x-1 transition-transform">
