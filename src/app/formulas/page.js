@@ -146,7 +146,7 @@ export default function FormulaSheetPage() {
                 e.preventDefault();
                 navigateWithTransition("/questions");
               }}
-              className="text-xs text-zinc-400 hover:text-white transition font-light tracking-wide"
+              className="hidden md:inline text-xs text-zinc-400 hover:text-white transition font-light tracking-wide"
             >
               ← Practice Hub
             </Link>
@@ -202,7 +202,7 @@ export default function FormulaSheetPage() {
                   key={sheet.id}
                   type="button"
                   onClick={() => setActiveTab(sheet.id)}
-                  className={`pb-3 text-xs tracking-wide whitespace-nowrap border-b-2 transition cursor-pointer ${
+                  className={`pt-3 pb-3.5 sm:pt-0 sm:pb-3 text-[13px] sm:text-xs tracking-wide whitespace-nowrap border-b-2 transition cursor-pointer ${
                     active
                       ? "text-white border-white font-medium"
                       : "text-zinc-500 border-transparent hover:text-zinc-300 font-light"
@@ -215,7 +215,7 @@ export default function FormulaSheetPage() {
             <button
               type="button"
               onClick={() => setActiveTab("constants")}
-              className={`pb-3 text-xs tracking-wide whitespace-nowrap border-b-2 transition cursor-pointer ${
+              className={`pt-3 pb-3.5 sm:pt-0 sm:pb-3 text-[13px] sm:text-xs tracking-wide whitespace-nowrap border-b-2 transition cursor-pointer ${
                 activeTab === "constants"
                   ? "text-white border-white font-medium"
                   : "text-zinc-500 border-transparent hover:text-zinc-300 font-light"
