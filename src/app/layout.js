@@ -45,9 +45,6 @@ export const metadata = {
   publisher: "Jamphy",
   applicationName: "Jamphy",
   category: "Education",
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,

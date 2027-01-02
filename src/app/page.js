@@ -4,6 +4,12 @@ import MathText from "@/components/MathText";
 import HomePage from "@/components/home/HomePage";
 import StarStory from "@/components/home/StarStory";
 
+export const metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 // The full question bank is large, so the browser only gets what the star map needs.
 const topics = [...new Set(questions.map((q) => q.subject))];
 const topicIndex = new Map(topics.map((topic, i) => [topic, i]));

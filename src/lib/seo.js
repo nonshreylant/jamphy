@@ -6,5 +6,6 @@ export function getSiteUrl() {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : null);
 
-  return (explicit || "https://jamphy.com").replace(/\/+$/, "");
+  const raw = (explicit || "https://www.jamphy.com").replace(/\/+$/, "");
+  return raw.replace(/^https?:\/\/jamphy\.com$/i, "https://www.jamphy.com");
 }
