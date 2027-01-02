@@ -40,12 +40,12 @@ export default function PyqArchiveHub() {
             />
           </Link>
           <div className="flex items-center gap-4 text-xs text-zinc-400">
-            <Link href="/formulas" className="hover:text-white transition">
+            <Link href="/formulas" className="hidden sm:inline hover:text-white transition">
               Formula Sheet
             </Link>
             <Link
               href="/questions/year"
-              className="px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition"
+              className="whitespace-nowrap px-4 py-3 sm:py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition"
             >
               Open Practice Hub →
             </Link>
@@ -53,7 +53,7 @@ export default function PyqArchiveHub() {
         </div>
       </nav>
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 space-y-14">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 space-y-10 sm:space-y-14">
         <header className="space-y-3">
           <p className="text-[11px] uppercase tracking-[0.22em] text-zinc-500">
             Complete Archive · {questions.length + advancedQuestions.length} Verified Questions
