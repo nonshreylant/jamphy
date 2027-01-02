@@ -229,7 +229,7 @@ export default function HomePage({ children }) {
               <h2 className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
                 Year-wise PYQ Papers
               </h2>
-              <div className="grid w-fit grid-cols-3 gap-x-6 gap-y-1.5 tabular-nums">
+              <div className="grid w-fit grid-cols-3 gap-x-7 gap-y-3.5 sm:gap-x-6 sm:gap-y-1.5 tabular-nums">
                 {PYQ_YEARS.map((year) => (
                   <Link
                     key={year}
@@ -255,7 +255,7 @@ export default function HomePage({ children }) {
               <h2 className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
                 Subject-wise PYQ Bank
               </h2>
-              <ul className="space-y-1.5">
+              <ul className="space-y-3 sm:space-y-1.5">
                 {SUBJECT_SLUGS.map((sub) => (
                   <li key={sub.slug}>
                     <Link
@@ -273,7 +273,7 @@ export default function HomePage({ children }) {
               <h2 className="whitespace-nowrap text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-normal">
                 Study Tools &amp; Info
               </h2>
-              <ul className="space-y-1.5">
+              <ul className="space-y-3 sm:space-y-1.5">
                 <li>
                   <Link href="/formulas" className="text-zinc-400 hover:text-white transition-colors">
                     IIT JAM Physics Formula Sheet
@@ -299,7 +299,7 @@ export default function HomePage({ children }) {
                     About Jamphy
                   </Link>
                 </li>
-                <li className="pt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
+                <li className="pt-2 flex flex-wrap gap-x-5 gap-y-3 sm:gap-x-4 sm:gap-y-1 text-xs text-zinc-500">
                   <Link href="/contact" className="hover:text-zinc-300 transition-colors">
                     Contact
                   </Link>
@@ -308,9 +308,6 @@ export default function HomePage({ children }) {
                   </Link>
                   <Link href="/terms" className="hover:text-zinc-300 transition-colors">
                     Terms
-                  </Link>
-                  <Link href="/admin" className="hover:text-zinc-300 transition-colors">
-                    Admin
                   </Link>
                 </li>
               </ul>

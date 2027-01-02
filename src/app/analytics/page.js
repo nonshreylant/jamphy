@@ -853,7 +853,7 @@ function AnalyticsContent() {
                               e.preventDefault();
                               navigateWithTransition("/questions");
                             }}
-                            className="text-xs text-zinc-500 hover:text-white transition"
+                            className="-my-3 -mr-3 flex h-11 w-11 items-center justify-center text-sm text-zinc-400 hover:text-white transition sm:m-0 sm:h-auto sm:w-auto sm:text-xs sm:text-zinc-500"
                             aria-label={`Practice ${topic.name}`}
                           >
                             →

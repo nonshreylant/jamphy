@@ -52,7 +52,6 @@ export default function IITJamPhysicsHub() {
   const isAdmin = Boolean(session?.user?.isAdmin);
   const [editingQuestion, setEditingQuestion] = useState(null);
   const [isOptionsMenuOpen, setIsOptionsMenuOpen] = useState(false);
-  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [vaultDueCount, setVaultDueCount] = useState(0);
   const optionsMenuRef = useRef(null);
 
@@ -578,6 +577,9 @@ export default function IITJamPhysicsHub() {
     return { subjects, subtopicGroups, subSubtopicGroups };
   }, [questionsList, selectedYear, selectedSubjectFilter, selectedSubtopic]);
 
+  const [areFiltersOpen, setAreFiltersOpen] = useState(false);
+  const activeFilterCount = [selectedYear, selectedSubtopic, selectedSubSubtopic, selectedSubjectFilter, selectedType, selectedDifficulty].filter((value) => value !== "All").length;
+
   const filteredQuestions = useMemo(() => {
     let list = questionsList;
 
@@ -927,21 +929,6 @@ export default function IITJamPhysicsHub() {
               />
             )}
 
-            {/* Mobile Search Toggle Button */}
-            {session?.user && (
-              <button
-                type="button"
-                onClick={() => setIsMobileSearchOpen((prev) => !prev)}
-                aria-label="Search friends"
-                className="flex md:hidden items-center justify-center w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition shrink-0"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </button>
-            )}
-
             {session?.user && (
               <div className="hidden md:block relative w-44 lg:w-48 z-[60]">
                 <input
@@ -1148,65 +1135,6 @@ export default function IITJamPhysicsHub() {
             )}
           </div>
         </div>
-
-        {/* Collapsible Mobile Friend Search Bar */}
-        {session?.user && isMobileSearchOpen && (
-          <div className="md:hidden px-3 pb-3 pt-1 border-t border-white/5">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search friends..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => { if (searchQuery.length >= 1) setShowSearchDropdown(true); }}
-                autoFocus
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-500/50 transition-colors"
-              />
-              {isSearching && (
-                <div className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 border border-white/20 border-t-white rounded-full animate-spin"></div>
-              )}
-              {showSearchDropdown && searchResults.length > 0 && (
-                <div className="mt-2 w-full bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-64 overflow-y-auto text-left">
-                  {searchResults.map(user => (
-                    <div key={user.id} className="flex items-center justify-between p-3 border-b border-zinc-800/50">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-full overflow-hidden bg-zinc-800 relative flex-shrink-0">
-                          {user.image ? (
-                            <Image src={user.image} alt={user.name} fill className="object-cover" sizes="32px" />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-xs font-bold bg-gradient-to-br from-indigo-500 to-purple-500">
-                              {user.name?.[0]?.toUpperCase()}
-                            </div>
-                          )}
-                        </div>
-                        <div className="min-w-0">
-                          <Link href={`/profile/${user.id}`} className="block font-bold text-xs text-white truncate">{user.name}</Link>
-                          <div className="text-[10px] text-zinc-500" style={{ color: LEAGUE_COLORS[user.currentLeague] }}>{user.currentLeague}</div>
-                        </div>
-                      </div>
-                      {!user.isSelf && (
-                        <button
-                          onClick={() => toggleFollow(user.id)}
-                          className={`text-[11px] px-3 py-1 rounded-lg font-bold border transition ${myFollows.has(user.id)
-                            ? "border-zinc-700 bg-zinc-800 text-white"
-                            : "border-cyan-500/50 bg-cyan-500/10 text-cyan-400"
-                            }`}
-                        >
-                          {myFollows.has(user.id) ? "Following" : "Follow"}
-                        </button>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-              {showSearchDropdown && searchQuery.length >= 1 && searchResults.length === 0 && !isSearching && (
-                <div className="mt-2 w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-3 text-center text-xs text-zinc-500">
-                  No users found
-                </div>
-              )}
-            </div>
-          </div>
-        )}
       </nav>
 
       {/* Auth Overlay */}
@@ -1261,7 +1189,19 @@ export default function IITJamPhysicsHub() {
                 Saved Questions
               </h2>
 
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 mb-6 sm:mb-8 items-center">
+              <button
+                type="button"
+                aria-expanded={areFiltersOpen}
+                onClick={() => setAreFiltersOpen((open) => !open)}
+                className="sm:hidden mb-3 flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-zinc-800 bg-zinc-950 px-4 text-sm font-medium text-white"
+              >
+                <span>
+                  Filters{activeFilterCount > 0 && ` (${activeFilterCount})`}
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`text-zinc-400 transition-transform ${areFiltersOpen ? "rotate-180" : ""}`}><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+
+              <div className={`${areFiltersOpen ? "grid" : "hidden"} grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 mb-6 sm:mb-8 items-center`}>
 
                 <select
                   value={isPro ? selectedYear : "All"}
@@ -1465,7 +1405,7 @@ export default function IITJamPhysicsHub() {
                   </p>
                 </div>
               ) : (
-                <div className="grid gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 gap-3 sm:gap-6">
 
                   {filteredQuestions.map((question) => (
 
@@ -1481,7 +1421,23 @@ export default function IITJamPhysicsHub() {
                         className={`w-full rounded-2xl sm:rounded-3xl border border-zinc-800 bg-zinc-950 p-5 sm:p-8 text-left hover:bg-zinc-900 active:scale-[0.995] transition ${isAdmin ? "pr-14 sm:pr-16" : ""}`}
                       >
 
-                        <div className="flex gap-2 mb-4 flex-wrap items-center">
+                        <div className="mb-3 flex items-center gap-2 text-xs text-zinc-400 sm:hidden">
+                          <span className="min-w-0 truncate">
+                            {[
+                              question.year,
+                              question.type,
+                              question.marks && `${question.marks} ${question.marks === 1 ? "mark" : "marks"}`,
+                              question.subject,
+                            ].filter(Boolean).join(" · ")}
+                          </span>
+                          {question.difficulty && (
+                            <span className={`ml-auto shrink-0 ${question.difficulty === "Easy" ? "text-emerald-400" : question.difficulty === "Medium" ? "text-amber-400" : "text-rose-400"}`}>
+                              {question.difficulty}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="hidden sm:flex gap-2 mb-4 flex-wrap items-center">
 
                           <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300">
                             {question.year}
@@ -1520,7 +1476,7 @@ export default function IITJamPhysicsHub() {
 
                         </div>
 
-                        <MathText className="question-preview text-base sm:text-lg leading-relaxed text-zinc-200 line-clamp-3 overflow-hidden">
+                        <MathText className="question-preview text-base sm:text-lg leading-relaxed text-zinc-200 question-clip">
                           {question.question}
                         </MathText>
 
@@ -1680,7 +1636,7 @@ export default function IITJamPhysicsHub() {
                   </span>
 
                   {activeQuestion.subSubtopic && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-medium text-zinc-200">
+                    <span className="hidden sm:inline px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-medium text-zinc-200">
                       {activeQuestion.subSubtopic}
                     </span>
                   )}

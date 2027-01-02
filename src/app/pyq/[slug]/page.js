@@ -165,7 +165,7 @@ export default async function PyqSlugPage({ params }) {
             </Link>
             <Link
               href={practiceHref}
-              className="px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition"
+              className="whitespace-nowrap px-4 py-3 sm:py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition"
             >
               Practice Interactively →
             </Link>
@@ -231,7 +231,7 @@ export default async function PyqSlugPage({ params }) {
 
         {/* Questions Preview List */}
         <section className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <h2 className="text-[11px] uppercase tracking-[0.2em] text-zinc-500 font-light">
               Questions ({previewItems.length} of {data.items.length} shown)
             </h2>
@@ -244,7 +244,16 @@ export default async function PyqSlugPage({ params }) {
           </div>
 
           <div className="bg-black/45 backdrop-blur-xl border border-white/[0.08] rounded-2xl divide-y divide-white/[0.07]">
-            {previewItems.map((q, idx) => (
+            {previewItems.map((q, idx) => {
+              const figureSrc = q.imageUrl || q.questionImage || q.image;
+              const options = Array.isArray(q.options) ? q.options : [];
+              const optionImages = Array.isArray(q.optionImages) ? q.optionImages : [];
+              const optionCount = Math.max(options.length, optionImages.length);
+              const hasOptions =
+                options.some((o) => o && o.trim()) ||
+                optionImages.some(Boolean);
+
+              return (
               <article key={`${q.year}-${q.id}-${idx}`} className="p-5 sm:p-6 space-y-3">
                 <div className="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
                   <span className="text-zinc-200 font-medium">
@@ -254,8 +263,8 @@ export default async function PyqSlugPage({ params }) {
                   <span>{q.subject}</span>
                   {q.subSubtopic && (
                     <>
-                      <span>·</span>
-                      <span className="text-zinc-500">{q.subSubtopic}</span>
+                      <span className="hidden sm:inline">·</span>
+                      <span className="hidden sm:inline text-zinc-500">{q.subSubtopic}</span>
                     </>
                   )}
                   <span>·</span>
@@ -272,27 +281,58 @@ export default async function PyqSlugPage({ params }) {
                   <MathText>{q.question}</MathText>
                 </div>
 
-                {Array.isArray(q.options) && q.options.some((o) => o && o.trim()) && (
+                {figureSrc && (
+                  <div className="flex justify-center pt-1">
+                    <div className="bg-white rounded-xl border border-white/10 p-2 sm:p-3 max-w-full">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={figureSrc}
+                        alt={`Figure for ${q.examTag ? `${q.examTag} (${q.sourceId})` : `IIT JAM ${q.year} Q${q.id}`}`}
+                        loading="lazy"
+                        className="block h-auto max-h-96 max-w-full w-auto object-contain mx-auto"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {hasOptions && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm text-zinc-300">
-                    {q.options.map((opt, oi) =>
-                      opt ? (
+                    {Array.from({ length: optionCount }).map((_, oi) => {
+                      const opt = options[oi];
+                      const optImg = optionImages[oi];
+                      if ((!opt || !opt.trim()) && !optImg) return null;
+                      return (
                         <div
                           key={oi}
-                          className="rounded-xl bg-white/[0.02] border border-white/[0.06] px-3.5 py-2 flex gap-2"
+                          className="rounded-xl bg-white/[0.02] border border-white/[0.06] px-3.5 py-2.5 flex items-start gap-2 min-w-0"
                         >
-                          <span className="text-zinc-500 font-medium">
+                          <span className="text-zinc-500 font-medium shrink-0">
                             ({String.fromCharCode(65 + oi)})
                           </span>
-                          <div className="min-w-0 overflow-x-auto">
-                            <MathText>{opt}</MathText>
+                          <div className="min-w-0 flex-1 space-y-2 overflow-x-auto">
+                            {optImg && (
+                              <div className="bg-white rounded-lg border border-white/10 p-1.5 inline-block max-w-full">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={optImg}
+                                  alt={`Option ${String.fromCharCode(65 + oi)} for ${q.examTag ? `${q.examTag} (${q.sourceId})` : `IIT JAM ${q.year} Q${q.id}`}`}
+                                  loading="lazy"
+                                  className="block h-auto max-h-48 max-w-full w-auto object-contain"
+                                />
+                              </div>
+                            )}
+                            {opt && opt.trim() && (
+                              <MathText>{opt}</MathText>
+                            )}
                           </div>
                         </div>
-                      ) : null
-                    )}
+                      );
+                    })}
                   </div>
                 )}
               </article>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -322,7 +362,7 @@ export default async function PyqSlugPage({ params }) {
 
         {/* Internal Cross-Links for Crawlers & Navigation */}
         <footer className="pt-6 border-t border-white/10 space-y-4 text-xs text-zinc-500">
-          <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <div className="flex flex-wrap gap-x-5 gap-y-4 sm:gap-x-4 sm:gap-y-2">
             {PYQ_YEARS.map((y) => (
               <Link
                 key={y}
@@ -336,7 +376,7 @@ export default async function PyqSlugPage({ params }) {
               TIFR &amp; JEST
             </Link>
           </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <div className="flex flex-wrap gap-x-5 gap-y-4 sm:gap-x-4 sm:gap-y-2">
             {SUBJECT_SLUGS.map((s) => (
               <Link
                 key={s.slug}

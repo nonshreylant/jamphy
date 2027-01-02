@@ -369,7 +369,7 @@ export function createStarStory({ canvas, slots, skyText, stars, subjectCount, l
         size += (plan.size[i] - size) * t;
         alpha += (plan.alpha[i] - alpha) * t;
         // On narrow screens the stars pass over text, so they stay faint until they land.
-        if (width < 1024 && k >= PENDULUM && !lead) alpha *= 1 - 0.75 * Math.sin(Math.PI * t);
+        if (width < 1024 && k >= YEARS && !lead) alpha *= 1 - 0.85 * Math.sin(Math.PI * t);
       }
       px[i] = x;
       py[i] = y;

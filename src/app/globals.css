@@ -161,3 +161,58 @@ body {
   box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.8), 0 0 4px 1px rgba(255, 255, 255, 0.5);
   animation: orbit 0.7s linear infinite;
 }
+
+/* "hidden" turns the page into its own scroll box, and then the header stops sticking to the top of the screen. */
+.min-h-screen.overflow-x-hidden {
+  overflow-x: clip;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The start of a question in a list. Cut by height and not by line-clamp: Safari on iPhone keeps the space of
+   the whole question when it clamps lines, which left big gaps between the cards. */
+.question-clip {
+  max-height: 6.5rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 4.9rem, transparent 6.5rem);
+  mask-image: linear-gradient(#000 4.9rem, transparent 6.5rem);
+}
+
+@media (min-width: 640px) {
+  .question-clip {
+    max-height: 7.25rem;
+    -webkit-mask-image: linear-gradient(#000 5.5rem, transparent 7.25rem);
+    mask-image: linear-gradient(#000 5.5rem, transparent 7.25rem);
+  }
+}
+
+/* Tests, practice sets, the calculator and pop-ups sit inside the page, so the bar would cover their buttons. */
+body:has(.fixed[class*="z-[1"]) .mobile-bar,
+body:has(.fixed[class*="z-[2"]) .mobile-bar,
+body:has(.fixed[class*="z-[9999"]:not(.pointer-events-none)) .mobile-bar {
+  display: none;
+}
+
+@supports not selector(:has(*)) {
+  .mobile-bar {
+    display: none;
+  }
+}
+
+/* iPhones zoom the whole page into any field with text under 16px. */
+@media (max-width: 767px) {
+  input.text-xs,
+  input.text-sm,
+  select.text-xs,
+  select.text-sm,
+  textarea.text-xs,
+  textarea.text-sm {
+    font-size: 16px;
+  }
+}

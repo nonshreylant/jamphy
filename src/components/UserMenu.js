@@ -127,6 +127,15 @@ export default function UserMenu() {
               <span>Analytics</span>
               {!isPro && <ProLockBadge />}
             </Link>
+            {session.user?.isAdmin && (
+              <Link
+                href="/admin"
+                onClick={() => setIsOpen(false)}
+                className="block px-4 py-2.5 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white transition-colors"
+              >
+                Admin
+              </Link>
+            )}
 
             <div className="my-1 border-t border-white/10" />
 
